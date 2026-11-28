@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Test your microphone and room in 30 seconds: background noise, signal-to-noise, clipping, echo and hum. Get a short report you can send to a project coordinator. Free, no upload.">
+<link rel="canonical" href="https://convert.sayvoi.com/mic-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sayvoi">
+<meta property="og:title" content="Microphone and Room Check">
+<meta property="og:description" content="Test your microphone and room in 30 seconds: background noise, signal-to-noise, clipping, echo and hum. Get a short report you can send to a project coordinator. Free, no upload.">
+<meta property="og:url" content="https://convert.sayvoi.com/mic-check/">
+<meta property="og:image" content="https://convert.sayvoi.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<title>Microphone and Room Check: Test Your Recording Setup | Sayvoi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.dc .row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.dc .col{flex:1 1 150px;min-width:0}
+.dc label{display:block;font-weight:700;margin-bottom:6px}
+.dc select,.dc input[type=number]{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit;box-sizing:border-box}
+.dc select option{color:#111;background:#fff}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;background:rgba(124,77,255,.06);margin:14px 0}
+.dc .drop.over{background:rgba(124,77,255,.18)}
+.dc .b{padding:11px 20px;border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c4dff,#ff8a3d)}
+.dc .b.sec{background:transparent;color:inherit;border:2px solid rgba(128,128,128,.5)}
+.dc .b:disabled{opacity:.5;cursor:not-allowed}
+.dc .btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.dc .note{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(124,77,255,.5);background:rgba(124,77,255,.08)}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.dc .card{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.35)}
+.dc .card small{display:block;opacity:.75}
+.dc .card strong{font-size:1.25em;direction:ltr;display:inline-block}
+.dc .prog{height:8px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:8px 0;display:none}
+.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+.dc .tw{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid rgba(128,128,128,.35);border-radius:12px}
+.dc table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;min-width:760px}
+.dc th,.dc td{padding:7px 9px;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap}
+.dc th{position:sticky;top:0;background:#7c4dff;color:#fff;cursor:pointer;user-select:none}
+.dc td.nm{white-space:normal;word-break:break-all;max-width:260px}
+.dc tr.bad td{background:rgba(224,160,48,.18)}
+.dc .flag{color:#b35c00;font-weight:700}
+.dc .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
+.dc .chk label{margin:0;font-weight:600}
+.langsw{float:right;margin:0 0 8px}
+[dir=rtl] .langsw{float:left}
+.dc .stagebox{margin:16px 0;padding:18px;border-radius:16px;border:2px solid rgba(124,77,255,.5);text-align:center}
+.dc .stagebox h2{margin:0 0 6px}
+.dc .stagebox .cd{font-size:2.4em;font-weight:800;direction:ltr}
+.dc .sent{font-size:1.15em;font-weight:700;margin:10px 0}
+.dc .meter{height:16px;border-radius:12px;background:rgba(128,128,128,.22);overflow:hidden;direction:ltr;margin:10px auto;max-width:520px}
+.dc .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3cb371,#ff8a3d)}
+.dc .ver{padding:16px;border-radius:16px;font-weight:800;font-size:1.2em;text-align:center;margin:14px 0}
+.dc .ver.good{background:rgba(60,170,90,.16);border:2px solid rgba(60,170,90,.7)}
+.dc .ver.ok{background:rgba(224,160,48,.16);border:2px solid rgba(224,160,48,.8)}
+.dc .ver.bad{background:rgba(217,48,37,.14);border:2px solid #d93025}
+.dc .res{display:grid;gap:8px;margin:12px 0}
+.dc .it{padding:10px 12px;border-radius:12px;border:1px solid rgba(128,128,128,.35)}
+.dc .it b{display:flex;justify-content:space-between;gap:10px}
+.dc .it span.v{direction:ltr}
+.dc .it.good{border-inline-start:6px solid #3cb371}.dc .it.ok{border-inline-start:6px solid #e0a030}.dc .it.bad{border-inline-start:6px solid #d93025}
+.dc .it small{display:block;opacity:.85;margin-top:4px}
+.dc textarea{width:100%;box-sizing:border-box;direction:ltr;font-family:monospace;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;background:transparent;color:inherit;min-height:210px}
+.dc input[type=text]{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit;box-sizing:border-box}
+.dc .hide{display:none}
+</style>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" id="nav"></nav>
+<article class="dc">
+<button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
+<h1 data-i="h1"></h1>
+<p data-i="lead"></p>
+<div class="note" data-i="beta"></div>
+<div class="row"><div class="col"><label for="nm" data-i="nm"></label><input type="text" id="nm" maxlength="40" autocomplete="off"></div></div>
+<div class="btns"><button class="b" id="go" type="button"></button></div>
+
+<div class="stagebox hide" id="stage"><h2 id="stT"></h2><p id="stS"></p><p class="sent hide" id="stSent"></p><div class="cd" id="stCd"></div>
+<div class="meter"><i id="mtr"></i></div><div class="prog" id="pbar" style="display:block"><i id="pfill"></i></div></div>
+
+<div class="hide" id="resBox"><h2 data-i="hRes"></h2>
+<div class="ver" id="ver"></div><div class="res" id="res"></div>
+<h2 data-i="hRep"></h2><textarea id="rep" readonly></textarea>
+<div class="btns"><button class="b" id="shareB" type="button"></button><button class="b sec" id="copyB" type="button"></button><button class="b sec hide" id="dlB" type="button"></button><button class="b sec" id="again" type="button"></button></div></div>
+
+<h2 data-i="h2n"></h2>
+<ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li><li data-h="n5"></li></ul>
+<p style="margin-top:22px"><a href="/" data-i="back"></a></p>
+</article>
+<style>.rel{max-width:860px;margin:28px auto;padding:0 16px}.rel h2{font-size:1.1rem;margin:0 0 10px}.rel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.rel a{display:block;padding:10px 14px;border:1px solid rgba(127,127,127,.3);border-radius:10px;text-decoration:none;color:inherit}.rel a:hover{border-color:#6366f1}html[lang="ar"] .rel-en,html[lang="en"] .rel-ar{display:none}</style>
+<section class="rel rel-ar" lang="ar" dir="rtl"><h2>مقالات متعلقة</h2><ul><li><a href="/articles/ar/record-clean-audio-phone.html">كيف تسجّل صوتًا نظيفًا بهاتفك: دليل عملي</a></li><li><a href="/articles/ar/reduce-echo-and-noise-in-recordings.html">كيف تقلّل الصدى والضوضاء في تسجيلاتك الصوتية</a></li><li><a href="/articles/ar/noise-floor-snr.html">مستوى الضوضاء ونسبة الإشارة إلى الضوضاء: ماذا تعني لتسجيلاتك</a></li></ul></section>
+<section class="rel rel-en" lang="en" dir="ltr"><h2>Related articles</h2><ul><li><a href="/articles/en/record-clean-audio-phone.html">How to Record Clean Audio With Your Phone: A Practical Guide</a></li><li><a href="/articles/en/reduce-echo-and-noise-in-recordings.html">How to Reduce Echo and Background Noise in Your Recordings</a></li><li><a href="/articles/en/noise-floor-snr.html">Noise Floor and Signal-to-Noise Ratio: What They Mean for Your Recordings</a></li></ul></section>
+
+<footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"Microphone and Room Check",lead:"Test your microphone and room in about 30 seconds. The page measures background noise, voice level, clipping, echo and hum, and gives you a short report you can send to a project coordinator.",
+ beta:"Everything runs in your browser. Your voice is not uploaded or stored anywhere. Do the test with the same microphone and in the same place where you will record.",
+ nm:"Your name (optional)",start:"Start the test",again:"Test again",
+ pReady:"Allow the microphone",pReadyS:"Your browser will ask for permission. Tap Allow.",
+ p1:"1. Stay completely quiet",p1s:"Do not speak or move. We are measuring the background noise.",
+ p2:"2. Read this sentence in your normal voice",p2s:"Speak as you will in the project. Keep a normal distance from the microphone.",
+ sent:"I am testing my microphone in my normal voice. One, two, three, four, five, six, seven.",
+ p3:"3. Clap once, strongly",p3s:"Clap your hands one time, then stay quiet. We are measuring the echo of the room.",
+ sec:"s",busy:"Analysing…",
+ errMic:"Could not use the microphone. Allow it in the browser settings and try again.",
+ vgood:"Excellent. Your setup is ready.",vok:"Acceptable. Some points can be improved.",vbad:"Not suitable yet. Fix the red items and test again.",
+ hRes:"Your results",hRep:"Report to send",share:"Share",copy:"Copy",copied:"Copied",dlw:"Download my test recording",
+ kNoise:"Background noise",kSpk:"Voice peak",kRms:"Voice level",kSnr:"Voice vs noise",kClip:"Clipping",kEcho:"Room echo",kHum:"Electrical hum",kDev:"Microphone",kRate:"Sample rate",
+ none:"None",found:"Detected",nospk:"We heard almost no speech. Speak louder or closer to the microphone, then test again.",noclap:"We could not hear a clear clap. Clap harder and test again.",tnoisy:"The room is too noisy to measure the echo.",
+ aNoise:"Find a quieter place, turn off fans and air conditioners, and close windows.",
+ aPeakLow:"Your voice is very quiet. Move closer to the microphone or raise the input level.",aPeakHigh:"Your voice is very strong. Move a little away or lower the input level.",
+ aRms:"The voice level is low. Move closer to the microphone or raise the input level.",aSnr:"The voice is not much louder than the noise. Move closer to the microphone and reduce the noise.",
+ aClip:"The sound is distorted (clipping). Lower the input level or move away from the microphone.",aEcho:"The room echoes. Record in a small room with soft things (curtains, sofa, bed), or put a blanket behind the microphone.",
+ aHum:"There is an electrical hum. Move away from chargers and power cables, or unplug the charger while recording.",aBt:"This looks like a Bluetooth microphone. It lowers the quality. Use the phone microphone or a wired headset.",
+ rTitle:"Sayvoi microphone and room check",rName:"Name",rDate:"Date",rVerdict:"Result",rGood:"EXCELLENT",rOk:"ACCEPTABLE",rBad:"NOT SUITABLE",
+ h2n:"What the results mean",
+ n1:"<strong>Background noise:</strong> the level of the room when nobody speaks. Lower is better. Below -55 dBFS is excellent.",
+ n2:"<strong>Voice peak and level:</strong> how loud your voice is. Too low sounds weak. Too high distorts.",
+ n3:"<strong>Voice vs noise:</strong> how much louder your voice is than the noise. 35 dB or more is excellent.",
+ n4:"<strong>Room echo:</strong> an estimate from one clap. It is approximate, but it shows whether the room sounds hollow.",
+ n5:"The limits here are common for voice recording projects. Your client may ask for different values.",
+ back:"Back to the converter"},
+ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"فحص الميكروفون والغرفة",lead:"اختبر ميكروفونك وغرفتك في نحو 30 ثانية. تقيس الصفحة ضوضاء الخلفية ومستوى الصوت والتقطيع والصدى والطنين، وتعطيك تقريرًا قصيرًا يمكنك إرساله لمنسّق المشروع.",
+ beta:"كل شيء يعمل داخل متصفحك. صوتك لا يُرفع ولا يُحفظ في أي مكان. أجرِ الاختبار بنفس الميكروفون وفي نفس المكان الذي ستسجل فيه.",
+ nm:"اسمك (اختياري)",start:"ابدأ الاختبار",again:"اختبر مجددًا",
+ pReady:"اسمح بالميكروفون",pReadyS:"سيطلب المتصفح إذنك. اضغط سماح.",
+ p1:"١. التزم الصمت التام",p1s:"لا تتكلم ولا تتحرك. نقيس ضوضاء الخلفية.",
+ p2:"٢. اقرأ هذه الجملة بصوتك الطبيعي",p2s:"تكلم كما ستفعل في المشروع. حافظ على مسافة عادية من الميكروفون.",
+ sent:"أختبر الميكروفون بصوتي الطبيعي. واحد، اثنان، ثلاثة، أربعة، خمسة، ستة، سبعة.",
+ p3:"٣. صفّق مرة واحدة بقوة",p3s:"صفّق بيديك مرة واحدة ثم اصمت. نقيس صدى الغرفة.",
+ sec:"ث",busy:"جارٍ التحليل…",
+ errMic:"تعذّر استخدام الميكروفون. اسمح به من إعدادات المتصفح وحاول مجددًا.",
+ vgood:"ممتاز. إعدادك جاهز.",vok:"مقبول. يمكن تحسين بعض النقاط.",vbad:"غير مناسب بعد. أصلح البنود الحمراء واختبر مجددًا.",
+ hRes:"نتائجك",hRep:"التقرير للإرسال",share:"مشاركة",copy:"انسخ",copied:"تم النسخ",dlw:"نزّل تسجيل الاختبار",
+ kNoise:"ضوضاء الخلفية",kSpk:"ذروة الصوت",kRms:"مستوى الصوت",kSnr:"الصوت مقابل الضوضاء",kClip:"التقطيع",kEcho:"صدى الغرفة",kHum:"طنين الكهرباء",kDev:"الميكروفون",kRate:"معدل العينات",
+ none:"لا يوجد",found:"مكتشف",nospk:"لم نسمع كلامًا تقريبًا. تكلم بصوت أعلى أو أقرب إلى الميكروفون ثم اختبر مجددًا.",noclap:"لم نسمع تصفيقة واضحة. صفّق بقوة أكبر واختبر مجددًا.",tnoisy:"الغرفة صاخبة جدًا لقياس الصدى.",
+ aNoise:"ابحث عن مكان أهدأ، وأطفئ المراوح والمكيفات، وأغلق النوافذ.",
+ aPeakLow:"صوتك هادئ جدًا. اقترب من الميكروفون أو ارفع مستوى الإدخال.",aPeakHigh:"صوتك قوي جدًا. ابتعد قليلًا أو اخفض مستوى الإدخال.",
+ aRms:"مستوى الصوت منخفض. اقترب من الميكروفون أو ارفع مستوى الإدخال.",aSnr:"الصوت ليس أعلى كثيرًا من الضوضاء. اقترب من الميكروفون وقلّل الضوضاء.",
+ aClip:"الصوت مشوّه (تقطيع). اخفض مستوى الإدخال أو ابتعد عن الميكروفون.",aEcho:"الغرفة فيها صدى. سجّل في غرفة صغيرة فيها أشياء ناعمة (ستائر وكنبة وسرير)، أو ضع بطانية خلف الميكروفون.",
+ aHum:"يوجد طنين كهربائي. ابتعد عن الشواحن وأسلاك الكهرباء، أو افصل الشاحن أثناء التسجيل.",aBt:"يبدو أنه ميكروفون بلوتوث، وهو يقلل الجودة. استخدم ميكروفون الهاتف أو سماعة بسلك.",
+ rTitle:"فحص الميكروفون والغرفة من Sayvoi",rName:"الاسم",rDate:"التاريخ",rVerdict:"النتيجة",rGood:"ممتاز",rOk:"مقبول",rBad:"غير مناسب",
+ h2n:"معنى النتائج",
+ n1:"<strong>ضوضاء الخلفية:</strong> مستوى الغرفة عندما لا يتكلم أحد. كلما قلّ كان أفضل. أقل من -55 dBFS ممتاز.",
+ n2:"<strong>ذروة الصوت ومستواه:</strong> مدى ارتفاع صوتك. المنخفض جدًا يبدو ضعيفًا، والعالي جدًا يتشوّه.",
+ n3:"<strong>الصوت مقابل الضوضاء:</strong> كم صوتك أعلى من الضوضاء. 35 ديسيبل أو أكثر ممتاز.",
+ n4:"<strong>صدى الغرفة:</strong> تقدير من تصفيقة واحدة. هو تقريبي لكنه يبيّن هل الغرفة تبدو مجوّفة.",
+ n5:"الحدود هنا شائعة في مشاريع التسجيل الصوتي. وقد يطلب عميلك قيمًا مختلفة.",
+ back:"العودة إلى المحوّل"}};
+
+var $=function(i){return document.getElementById(i);};
+var L="en";try{if(localStorage.getItem("sayvoi_lang")==="ar")L="ar";}catch(e){}
+function t(){return T[L];}
+var stream=null,actx=null,proc=null,srcN=null,an=null,ph=-1,bufs=[[],[],[]],sr=44100,last=null,wavUrl=null,running=false;
+function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
+ var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
+ var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];
+ $("go").textContent=x.start;$("again").textContent=x.again;$("shareB").textContent=x.share;$("copyB").textContent=x.copy;$("dlB").textContent=x.dlw;
+ document.title="Microphone and Room Check: Test Your Recording Setup | Sayvoi";if(last)showResults();}
+$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
+function db(p){return p>1e-12?10*Math.log(p)/Math.LN10:-120;}
+function cat(list){var n=0,i;for(i=0;i<list.length;i++)n+=list[i].length;var o=new Float32Array(n),p=0;for(i=0;i<list.length;i++){o.set(list[i],p);p+=list[i].length;}return o;}
+function frames(x,w){var n=Math.floor(x.length/w),o=new Float32Array(n);for(var i=0;i<n;i++){var s=0,b=i*w;for(var k=0;k<w;k++){var v=x[b+k];s+=v*v;}o[i]=db(s/w);}return o;}
+function pct(a,p){var c=Array.prototype.slice.call(a).sort(function(x,y){return x-y;});return c[Math.min(c.length-1,Math.floor(c.length*p))];}
+function goertz(x,f){var w=2*Math.PI*f/sr,c=2*Math.cos(w),s1=0,s2=0;for(var i=0;i<x.length;i++){var s=x[i]+c*s1-s2;s2=s1;s1=s;}var re=s1-s2*Math.cos(w),im=s2*Math.sin(w),P=re*re+im*im,N=x.length;return P/(N*N);}
+function analyse(){
+ var q=cat(bufs[0]).subarray(Math.round(sr*1)),i,s=0,qp=0;
+ for(i=0;i<q.length;i++){var v=q[i];s+=v*v;var a=v<0?-v:v;if(a>qp)qp=a;}
+ var noise=db(s/Math.max(1,q.length));
+ var hz=0,hzr=0,seg=q.subarray(0,Math.min(q.length,sr*4)),cand=[50,60,100,120];
+ cand.forEach(function(f){var p=goertz(seg,f),nb=(goertz(seg,f-20)+goertz(seg,f+20)+goertz(seg,f-35)+goertz(seg,f+35))/4,r=10*Math.log((p+1e-20)/(nb+1e-20))/Math.LN10,lvl=db(p*2);if(r>hzr&&lvl>-70){hzr=r;hz=f;}});
+ var hum=hzr>15?hz:0;
+ var sp=cat(bufs[1]).subarray(Math.round(sr*0.8)),w10=Math.max(1,Math.round(sr*0.01)),fr=frames(sp,w10),p95=pct(fr,0.95),thr=Math.max(p95-30,noise+10),vc=0,vp=0;
+ for(i=0;i<fr.length;i++)if(fr[i]>thr){vc++;vp+=Math.pow(10,fr[i]/10);}
+ var voicedFrac=vc/Math.max(1,fr.length),rms=vc?db(vp/vc):-120,pk=0,clip=0;
+ for(i=0;i<sp.length;i++){var u=sp[i]<0?-sp[i]:sp[i];if(u>pk)pk=u;if(u>=0.999)clip++;}
+ var pkDb=20*Math.log(pk+1e-9)/Math.LN10;
+ var cl=cat(bufs[2]),cp=0,ci=0;for(i=0;i<cl.length;i++){var z=cl[i]<0?-cl[i]:cl[i];if(z>cp){cp=z;ci=i;}}
+ var cpDb=20*Math.log(cp+1e-9)/Math.LN10,echo=null,echoState="ok";
+ if(cpDb<noise+25){echoState="noclap";}
+ else{var w5=Math.max(1,Math.round(sr*0.005)),from=Math.max(0,ci-w5*2),env=frames(cl.subarray(from),w5),k0=0,mx=-999;for(i=0;i<Math.min(env.length,12);i++){if(env[i]>mx){mx=env[i];k0=i;}}
+  if(noise>mx-22){echoState="noisy";}
+  else{var k=k0,tgt=mx-20;while(k<env.length&&env[k]>tgt)k++;if(k>=env.length)k=env.length-1;echo=3*(k-k0)*0.005;}}
+ var track=stream&&stream.getAudioTracks()[0],label=track&&track.label||"",setg=track&&track.getSettings?track.getSettings():{};
+ return {noise:noise,noisePk:20*Math.log(qp+1e-9)/Math.LN10,hum:hum,hzr:hzr,voiced:voicedFrac,rms:rms,pk:pkDb,clip:clip,snr:rms-noise,echo:echo,echoState:echoState,label:label,bt:/bluetooth|airpods|buds|hands-?free|headset|\bbt\b/i.test(label),rate:sr,srcRate:setg.sampleRate||null};}
+function grade(r){var items=[],x=t();
+ function add(key,val,st,adv){items.push({k:key,v:val,s:st,a:adv||""});}
+ if(r.voiced<0.15){return {err:"nospk",items:[]};}
+ add("kNoise",r.noise.toFixed(1)+" dBFS",r.noise<=-55?"good":(r.noise<=-45?"ok":"bad"),r.noise>-55?x.aNoise:"");
+ var ps=r.clip>0?"bad":(r.pk<-20?"bad":(r.pk<-12?"ok":(r.pk>-1?"ok":"good")));
+ add("kSpk",r.pk.toFixed(1)+" dBFS",ps,r.pk<-12?x.aPeakLow:(r.pk>-1?x.aPeakHigh:""));
+ var rs=r.rms<-34?"bad":(r.rms<-28?"ok":(r.rms>-14?"ok":"good"));
+ add("kRms",r.rms.toFixed(1)+" dBFS",rs,r.rms<-28?x.aRms:(r.rms>-14?x.aPeakHigh:""));
+ add("kSnr",r.snr.toFixed(1)+" dB",r.snr>=35?"good":(r.snr>=25?"ok":"bad"),r.snr<35?x.aSnr:"");
+ add("kClip",r.clip>0?r.clip+"":x.none,r.clip>0?"bad":"good",r.clip>0?x.aClip:"");
+ if(r.echoState==="ok")add("kEcho",r.echo.toFixed(2)+" s",r.echo<=0.30?"good":(r.echo<=0.50?"ok":"bad"),r.echo>0.30?x.aEcho:"");
+ else add("kEcho","–","ok",r.echoState==="noclap"?x.noclap:x.tnoisy);
+ add("kHum",r.hum?x.found+" ("+r.hum+" Hz)":x.none,r.hum?"ok":"good",r.hum?x.aHum:"");
+ add("kDev",r.label||"–",r.bt?"ok":"good",r.bt?x.aBt:"");
+ var rate=r.srcRate&&r.srcRate!==r.rate?r.rate+" Hz ("+r.srcRate+")":r.rate+" Hz";
+ add("kRate",rate,"good","");
+ var bad=items.some(function(i){return i.s==="bad"&&i.k!=="kRate";}),ok=items.some(function(i){return i.s==="ok";});
+ return {items:items,verdict:bad?"bad":(ok?"ok":"good")};}
+function showResults(){var x=t(),g=last.g;$("resBox").classList.remove("hide");var ver=$("ver"),res=$("res");res.innerHTML="";
+ if(g.err){ver.className="ver bad";ver.textContent=x[g.err];$("rep").value="";return;}
+ ver.className="ver "+g.verdict;ver.textContent=g.verdict==="good"?x.vgood:(g.verdict==="ok"?x.vok:x.vbad);
+ g.items.forEach(function(i){var d=document.createElement("div");d.className="it "+i.s;var b=document.createElement("b"),k=document.createElement("span"),v=document.createElement("span");k.textContent=x[i.k];v.className="v";v.textContent=i.v;b.appendChild(k);b.appendChild(v);d.appendChild(b);if(i.a){var sm=document.createElement("small");sm.textContent=i.a;d.appendChild(sm);}res.appendChild(d);});
+ var nm=($("nm").value||"").trim(),lines=[x.rTitle,"",(nm?x.rName+": "+nm+"\n":"")+x.rDate+": "+new Date().toISOString().slice(0,10),x.rVerdict+": "+(g.verdict==="good"?x.rGood:(g.verdict==="ok"?x.rOk:x.rBad)),""];
+ g.items.forEach(function(i){lines.push(x[i.k]+": "+i.v+" ["+(i.s==="good"?"OK":(i.s==="ok"?"!":"X"))+"]");});
+ var adv=g.items.filter(function(i){return i.a;}).map(function(i){return "- "+i.a;});if(adv.length){lines.push("");lines.push.apply(lines,adv);}
+ lines.push("");lines.push("convert.sayvoi.com/mic-check/");
+ $("rep").value=lines.join("\n");}
+function wavOf(x,rate){var n=x.length,h=new ArrayBuffer(44),v=new DataView(h);function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+ w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+ var o=new Int16Array(n);for(var i=0;i<n;i++){var s=Math.max(-1,Math.min(1,x[i]));o[i]=s<0?s*32768:s*32767;}return new Blob([h,o],{type:"audio/wav"});}
+/* run */
+var PH=[{k:"p1",d:6},{k:"p2",d:10},{k:"p3",d:6}];
+function setStage(title,sub,sent){$("stT").textContent=title;$("stS").textContent=sub;var s=$("stSent");if(sent){s.textContent=sent;s.classList.remove("hide");}else s.classList.add("hide");}
+function runPhase(i){
+ if(i>=PH.length){finish();return;}
+ var p=PH[i],x=t();ph=i;bufs[i]=[];setStage(x[p.k],x[p.k+"s"],i===1?x.sent:"");
+ var t0=performance.now(),dur=p.d*1000;
+ var iv=setInterval(function(){var e=performance.now()-t0,left=Math.max(0,Math.ceil((dur-e)/1000));$("stCd").textContent=left+" "+t().sec;$("pfill").style.width=Math.min(100,e/dur*100)+"%";
+  if(an){var d=new Uint8Array(an.fftSize);an.getByteTimeDomainData(d);var m=0;for(var j=0;j<d.length;j++){var q=Math.abs(d[j]-128)/128;if(q>m)m=q;}$("mtr").style.width=Math.min(100,m*140)+"%";}
+  if(e>=dur){clearInterval(iv);runPhase(i+1);}},100);}
+function finish(){ph=-1;running=false;$("stage").classList.add("hide");try{stream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}
+ var g;try{var r=analyse();g=grade(r);}catch(e){g={err:"errMic",items:[]};}
+ last={g:g};showResults();$("go").disabled=false;
+ if(wavUrl){URL.revokeObjectURL(wavUrl);wavUrl=null;}
+ if(!g.err){wavUrl=URL.createObjectURL(wavOf(cat(bufs[1]),sr));$("dlB").classList.remove("hide");}else $("dlB").classList.add("hide");
+ try{$("resBox").scrollIntoView({behavior:"smooth"});}catch(e){}}
+$("go").addEventListener("click",function(){
+ if(running)return;
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){alert(t().errMic);return;}
+ $("go").disabled=true;
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}}).then(function(s){
+  stream=s;running=true;last=null;$("resBox").classList.add("hide");$("stage").classList.remove("hide");
+  var C=window.AudioContext||window.webkitAudioContext;actx=new C();if(actx.state==="suspended")actx.resume();sr=actx.sampleRate;
+  srcN=actx.createMediaStreamSource(stream);an=actx.createAnalyser();an.fftSize=1024;srcN.connect(an);
+  proc=actx.createScriptProcessor(4096,1,1);var mute=actx.createGain();mute.gain.value=0;
+  proc.onaudioprocess=function(e){if(ph<0)return;bufs[ph].push(new Float32Array(e.inputBuffer.getChannelData(0)));};
+  srcN.connect(proc);proc.connect(mute);mute.connect(actx.destination);
+  setStage(t().pReady,t().pReadyS,"");$("stCd").textContent="";
+  setTimeout(function(){runPhase(0);},1200);
+ }).catch(function(){$("go").disabled=false;alert(t().errMic);});});
+$("again").addEventListener("click",function(){$("resBox").classList.add("hide");$("go").click();});
+$("copyB").addEventListener("click",function(){var b=this,v=$("rep").value,ok=function(){b.textContent=t().copied;setTimeout(function(){b.textContent=t().copy;},1200);};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,function(){$("rep").select();});else{$("rep").select();try{document.execCommand("copy");ok();}catch(e){}}});
+$("shareB").addEventListener("click",function(){var v=$("rep").value;if(navigator.share){navigator.share({text:v}).catch(function(){});}else window.open("https://wa.me/?text="+encodeURIComponent(v),"_blank");});
+$("dlB").addEventListener("click",function(){if(!wavUrl)return;var a=document.createElement("a");a.href=wavUrl;var n=($("nm").value||"mic-test").trim().replace(/[^A-Za-z0-9_\-؀-ۿ]+/g,"_")||"mic-test";a.download=n+"_mic-test.wav";document.body.appendChild(a);a.click();document.body.removeChild(a);});
+applyLang();
+})();
+</script>
+</body>
+</html>
