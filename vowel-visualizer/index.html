@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="twitter:card" content="summary_large_image">
+<title>Vowel Sound Visualizer | Sayvoi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.dc .row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.dc .col{flex:1 1 150px;min-width:0}
+.dc label{display:block;font-weight:700;margin-bottom:6px}
+.dc select,.dc input[type=number]{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit;box-sizing:border-box}
+.dc select option{color:#111;background:#fff}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;background:rgba(124,77,255,.06);margin:14px 0}
+.dc .drop.over{background:rgba(124,77,255,.18)}
+.dc .b{padding:11px 20px;border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c4dff,#ff8a3d)}
+.dc .b.sec{background:transparent;color:inherit;border:2px solid rgba(128,128,128,.5)}
+.dc .b:disabled{opacity:.5;cursor:not-allowed}
+.dc .btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.dc .note{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(124,77,255,.5);background:rgba(124,77,255,.08)}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.dc .card{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.35)}
+.dc .card small{display:block;opacity:.75}
+.dc .card strong{font-size:1.25em;direction:ltr;display:inline-block}
+.dc .prog{height:8px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:8px 0;display:none}
+.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+.dc .tw{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid rgba(128,128,128,.35);border-radius:12px}
+.dc table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;min-width:760px}
+.dc th,.dc td{padding:7px 9px;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap}
+.dc th{position:sticky;top:0;background:#7c4dff;color:#fff;cursor:pointer;user-select:none}
+.dc td.nm{white-space:normal;word-break:break-all;max-width:260px}
+.dc tr.bad td{background:rgba(224,160,48,.18)}
+.dc .flag{color:#b35c00;font-weight:700}
+.dc .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
+.dc .chk label{margin:0;font-weight:600}
+.langsw{float:right;margin:0 0 8px}
+[dir=rtl] .langsw{float:left}
+.dc .cv{width:100%;max-width:640px;aspect-ratio:1/1;display:block;margin:12px auto;border:1px solid rgba(128,128,128,.4);border-radius:16px;background:rgba(128,128,128,.06)}
+.dc .ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0}
+.dc .ctl label{display:block;font-weight:700;margin-bottom:4px}
+.dc select{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
+.dc .big{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0}
+.dc .big div{padding:10px 16px;border-radius:14px;border:1px solid rgba(128,128,128,.4);min-width:120px;text-align:center}
+.dc .big b{display:block;font-size:1.6em;direction:ltr}
+.dc .coach{padding:12px 14px;border-radius:14px;border:2px solid rgba(124,77,255,.5);text-align:center;font-weight:700;min-height:1.5em}
+.dc .hide{display:none}
+</style>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" id="nav"></nav>
+<article class="dc">
+<button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
+<h1 data-i="h1"></h1><p data-i="lead"></p><div class="note" data-i="beta"></div>
+<div class="ctl"><div><label for="vt" data-i="vt"></label><select id="vt"><option value="m" data-o="vtm"></option><option value="w" data-o="vtw"></option><option value="c" data-o="vtc"></option></select></div>
+<div><label for="vs" data-i="set"></label><select id="vs"><option value="en" data-o="sEn"></option><option value="ar" data-o="sAr"></option></select></div>
+<div><label for="tg" data-i="tg"></label><select id="tg"></select></div></div>
+<div class="btns"><button class="b" id="go" type="button"></button><button class="b sec" id="markB" type="button"></button><button class="b sec" id="clrB" type="button"></button></div>
+<div class="coach" id="coach"></div>
+<canvas class="cv" id="cv" width="640" height="640"></canvas>
+<div class="big"><div><span data-i="f1"></span><b id="vF1">–</b></div><div><span data-i="f2"></span><b id="vF2">–</b></div><div><span data-i="near"></span><b id="vNear">–</b></div></div>
+<h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li></ul>
+<p style="margin-top:22px"><a href="/" data-i="back"></a></p>
+</article>
+<footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"Vowel Sound Visualizer",lead:"Say a vowel and hold it. The page draws where your voice lands on the vowel chart, and compares it with a target vowel.",
+ beta:"Private test page. The result is approximate and meant for learning, not scientific measurement. It runs in your browser and your voice is not uploaded.",
+ vt:"Voice type",vtm:"Man",vtw:"Woman",vtc:"Child",set:"Vowel set",sEn:"English",sAr:"Arabic",tg:"Practice vowel",tgn:"(none)",
+ start:"Start the microphone",stop:"Stop",mark:"Mark my vowel",clear:"Clear marks",
+ f1:"F1 (mouth opening)",f2:"F2 (tongue position)",near:"Closest vowel",
+ idle:"Press Start, then say a vowel such as “ah” or “ee” and hold it for 1 to 2 seconds.",
+ listen:"Listening… say a vowel and hold it.",
+ ok:"Very close to the target. Well done.",
+ c1hi:"Your mouth is too open. Close it a little.",c1lo:"Your mouth is too closed. Open it a little more.",
+ c2hi:"Your tongue is too far forward. Move it back.",c2lo:"Your tongue is too far back. Move it forward.",
+ axL:"tongue front",axR:"tongue back",axT:"mouth closed",axB:"mouth open",
+ h2n:"How to read the chart",
+ n1:"<strong>Up and down (F1):</strong> the top is a closed mouth, like in “ee” and “oo”. The bottom is an open mouth, like in “ah”.",
+ n2:"<strong>Left and right (F2):</strong> the left side is a tongue that is forward, like in “ee”. The right side is a tongue that is back, like in “oo”. The chart is drawn this way on purpose, as in textbooks.",
+ n3:"<strong>Voice type:</strong> men, women and children have different ranges, so choose the closest one.",
+ n4:"<strong>Accuracy:</strong> the numbers are an estimate and depend on your voice and the microphone. Use them as a guide, and hold the vowel steady in a quiet room.",
+ back:"Back to the converter"},
+ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"مرئي أصوات الحروف المتحركة",lead:"انطق حرفًا متحركًا وأطل فيه. ترسم الصفحة أين يقع صوتك على خريطة الحركات، وتقارنه بالحركة المطلوبة.",
+ beta:"صفحة تجريبية خاصة. النتيجة تقريبية للتعلم وليست قياسًا علميًا. تعمل داخل متصفحك ولا يُرفع صوتك.",
+ vt:"نوع الصوت",vtm:"رجل",vtw:"امرأة",vtc:"طفل",set:"مجموعة الحركات",sEn:"الإنجليزية",sAr:"العربية",tg:"الحركة المطلوبة",tgn:"(لا شيء)",
+ start:"شغّل الميكروفون",stop:"إيقاف",mark:"ثبّت نطقي",clear:"امسح العلامات",
+ f1:"F1 (انفتاح الفم)",f2:"F2 (موضع اللسان)",near:"أقرب حركة",
+ idle:"اضغط تشغيل، ثم انطق حركة مثل «آ» أو «إي» وأطل فيها ثانية أو ثانيتين.",
+ listen:"أسمعك… انطق حركة وأطل فيها.",
+ ok:"قريب جدًا من المطلوب. أحسنت.",
+ c1hi:"فمك مفتوح أكثر من اللازم. أغلقه قليلًا.",c1lo:"فمك مغلق أكثر من اللازم. افتحه قليلًا.",
+ c2hi:"لسانك متقدم أكثر من اللازم. أرجعه للخلف.",c2lo:"لسانك متأخر أكثر من اللازم. قدّمه للأمام.",
+ axL:"لسان أمامي",axR:"لسان خلفي",axT:"فم مغلق",axB:"فم مفتوح",
+ h2n:"كيف تقرأ الخريطة",
+ n1:"<strong>أعلى وأسفل (F1):</strong> الأعلى فم مغلق مثل «إي» و«أو». والأسفل فم مفتوح مثل «آ».",
+ n2:"<strong>يمين ويسار (F2):</strong> اليسار لسان متقدم للأمام مثل «إي». واليمين لسان متأخر للخلف مثل «أو».",
+ n3:"<strong>نوع الصوت:</strong> للرجال والنساء والأطفال نطاقات مختلفة، فاختر الأقرب لك.",
+ n4:"<strong>الدقة:</strong> الأرقام تقدير يتأثر بصوتك والميكروفون. اعتبرها إرشادًا، وأطل الحركة بثبات في غرفة هادئة.",
+ back:"العودة إلى المحوّل"}};
+
+var $=function(i){return document.getElementById(i);};
+var L="en";try{if(localStorage.getItem("sayvoi_lang")==="ar")L="ar";}catch(e){}
+function t(){return T[L];}
+/* reference formants (F1,F2) - adult averages, approximate */
+var EN={m:{"i":[270,2290],"ɪ":[390,1990],"ɛ":[530,1840],"æ":[660,1720],"ɑ":[730,1090],"ɔ":[570,840],"ʊ":[440,1020],"u":[300,870],"ʌ":[640,1190],"ɝ":[490,1350]},
+ w:{"i":[310,2790],"ɪ":[430,2480],"ɛ":[610,2330],"æ":[860,2050],"ɑ":[850,1220],"ɔ":[590,920],"ʊ":[470,1160],"u":[370,950],"ʌ":[760,1400],"ɝ":[500,1640]},
+ c:{"i":[370,3200],"ɪ":[530,2730],"ɛ":[690,2610],"æ":[1010,2320],"ɑ":[1030,1370],"ɔ":[680,1060],"ʊ":[560,1410],"u":[430,1170],"ʌ":[850,1590],"ɝ":[560,1820]}};
+var ARm={"a":[670,1500],"i":[310,2200],"u":[380,950]},ARref={"a":"ʌ","i":"i","u":"u"};
+function table(){var vt=$("vt").value,vs=$("vs").value;if(vs==="en")return EN[vt];var o={};for(var k in ARm){var r=ARref[k],sc=[EN[vt][r][0]/EN.m[r][0],EN[vt][r][1]/EN.m[r][1]];o[k]=[ARm[k][0]*sc[0],ARm[k][1]*sc[1]];}return o;}
+var ARN={"a":"فتحة a","i":"كسرة i","u":"ضمة u"};
+function lab(k){return $("vs").value==="ar"?ARN[k]:"/"+k+"/";}
+function slab(k){return $("vs").value==="ar"?k:"/"+k+"/";}
+var running=false,actx=null,stream=null,proc=null,sr=11025,ring=new Float32Array(768),trail=[],hist=[],marks=[],cur=null,noise=-60,nFrames=0,lastVoiced=0;
+function fillSel(){var tg=$("tg"),keep=tg.value,tb=table();tg.innerHTML="";var o=document.createElement("option");o.value="";o.textContent=t().tgn;tg.appendChild(o);Object.keys(tb).forEach(function(k){var p=document.createElement("option");p.value=k;p.textContent=lab(k);tg.appendChild(p);});if(tb[keep])tg.value=keep;}
+function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
+ var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
+ var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];
+ var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ $("go").textContent=running?x.stop:x.start;$("markB").textContent=x.mark;$("clrB").textContent=x.clear;fillSel();coach();draw();}
+$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
+["vt","vs","tg"].forEach(function(i){$(i).addEventListener("change",function(){if(i!=="tg")fillSel();coach();draw();});});
+/* DSP */
+function lpc(x,p){var n=x.length,r=new Float64Array(p+1),i,k;for(k=0;k<=p;k++){var s=0;for(i=k;i<n;i++)s+=x[i]*x[i-k];r[k]=s;}if(r[0]<=1e-9)return null;r[0]*=1.0001;
+ var a=new Float64Array(p+1),tmp=new Float64Array(p+1),e=r[0];a[0]=1;
+ for(i=1;i<=p;i++){var acc=r[i];for(k=1;k<i;k++)acc+=a[k]*r[i-k];var kk=-acc/e;for(k=1;k<i;k++)tmp[k]=a[k]+kk*a[i-k];for(k=1;k<i;k++)a[k]=tmp[k];a[i]=kk;e*=(1-kk*kk);if(e<=0)break;}
+ return a;}
+function roots(a,p){var re=[],im=[],i,k;for(i=0;i<p;i++){var ang=2*Math.PI*i/p+0.4,rad=0.9;re.push(rad*Math.cos(ang));im.push(rad*Math.sin(ang));}
+ for(var it=0;it<120;it++){var md=0;for(i=0;i<p;i++){var zr=re[i],zi=im[i],pr=1,pi=0;
+   for(k=1;k<=p;k++){var nr=pr*zr-pi*zi+a[k],ni=pr*zi+pi*zr;pr=nr;pi=ni;}
+   var dr=1,di=0;for(k=0;k<p;k++){if(k===i)continue;var ur=zr-re[k],ui=zi-im[k],nr2=dr*ur-di*ui,ni2=dr*ui+di*ur;dr=nr2;di=ni2;}
+   var den=dr*dr+di*di+1e-30,qr=(pr*dr+pi*di)/den,qi=(pi*dr-pr*di)/den;re[i]=zr-qr;im[i]=zi-qi;var m=Math.abs(qr)+Math.abs(qi);if(m>md)md=m;}
+  if(md<1e-7)break;}
+ return [re,im];}
+function formants(win){var n=win.length,x=new Float64Array(n),i;for(i=0;i<n;i++){var pe=i?win[i]-0.97*win[i-1]:win[i];x[i]=pe*(0.54-0.46*Math.cos(2*Math.PI*i/(n-1)));}
+ var p=Math.round(sr/1000)+2,a=lpc(x,p);if(!a)return null;var rr=roots(a,p),fs=[];
+ for(i=0;i<p;i++){var zi=rr[1][i],zr=rr[0][i];if(zi<=0)continue;var mag=Math.sqrt(zr*zr+zi*zi);if(mag>=1.02||mag<0.5)continue;var f=Math.atan2(zi,zr)*sr/(2*Math.PI),bw=-Math.log(mag)*sr/Math.PI;if(f>150&&f<sr/2-150&&bw<400)fs.push(f);}
+ fs.sort(function(u,v){return u-v;});return fs.length>=2?fs:null;}
+function pitchOK(win){var n=win.length,lo=Math.floor(sr/400),hi=Math.floor(sr/70),r0=0,i,best=0;for(i=0;i<n;i++)r0+=win[i]*win[i];if(r0<=0)return false;
+ for(var lag=lo;lag<=hi;lag++){var s=0;for(i=lag;i<n;i++)s+=win[i]*win[i-lag];var v=s/r0;if(v>best)best=v;}return best>0.45;}
+function med(a){var c=a.slice().sort(function(x,y){return x-y;});return c[Math.floor(c.length/2)];}
+function onFrame(){var win=ring.subarray(ring.length-640),s=0,i;for(i=0;i<win.length;i++)s+=win[i]*win[i];var db=10*Math.log(s/win.length+1e-12)/Math.LN10;
+ nFrames++;if(nFrames<6){noise=Math.max(noise,db)||db;return;}
+ if(nFrames===6)noise=Math.min(-45,noise);
+ if(db<Math.max(-50,noise+14)||!pitchOK(win)){if(performance.now()-lastVoiced>400){cur=null;}return;}
+ var f=formants(win);if(!f)return;var f1=f[0],f2=f[1];
+ if(f1<200&&f.length>2){f1=f[1];f2=f[2];}
+ hist.push([f1,f2]);if(hist.length>5)hist.shift();var m1=med(hist.map(function(h){return h[0];})),m2=med(hist.map(function(h){return h[1];}));
+ cur=[m1,m2];lastVoiced=performance.now();trail.push({p:cur,t:lastVoiced});if(trail.length>40)trail.shift();recent.push({p:cur,t:lastVoiced});update();}
+var recent=[];
+function nearest(p){var tb=table(),best=null,bd=1e9;for(var k in tb){var d=Math.hypot(Math.log(p[0]/tb[k][0]),Math.log(p[1]/tb[k][1]));if(d<bd){bd=d;best=k;}}return best;}
+function coach(){var x=t(),c=$("coach");if(!running){c.textContent=x.idle;return;}if(!cur){c.textContent=x.listen;return;}
+ var k=$("tg").value;if(!k){c.textContent=x.listen;return;}var tg=table()[k],r1=cur[0]/tg[0],r2=cur[1]/tg[1];
+ if(Math.abs(r1-1)<0.17&&Math.abs(r2-1)<0.17){c.textContent=x.ok;return;}
+ if(Math.abs(Math.log(r1))>=Math.abs(Math.log(r2)))c.textContent=r1>1?x.c1hi:x.c1lo;else c.textContent=r2>1?x.c2hi:x.c2lo;}
+function update(){if(cur){$("vF1").textContent=Math.round(cur[0])+" Hz";$("vF2").textContent=Math.round(cur[1])+" Hz";$("vNear").textContent=lab(nearest(cur));}coach();}
+/* chart */
+var X0=500,X1=3300,Y0=200,Y1=1150;
+function cx(f2,w){return w-(Math.log(f2)-Math.log(X0))/(Math.log(X1)-Math.log(X0))*(w-60)-30;}
+function cy(f1,h){return 30+(Math.log(f1)-Math.log(Y0))/(Math.log(Y1)-Math.log(Y0))*(h-60);}
+function draw(){var c=$("cv"),g=c.getContext("2d"),w=c.width,h=c.height,cs=getComputedStyle(document.body),fg=cs.color;g.clearRect(0,0,w,h);
+ g.strokeStyle="rgba(128,128,128,.25)";g.lineWidth=1;g.fillStyle=fg;g.font="15px sans-serif";g.textAlign="center";
+ [300,400,500,600,800,1000].forEach(function(v){var y=cy(v,h);g.beginPath();g.moveTo(30,y);g.lineTo(w-30,y);g.stroke();g.globalAlpha=.6;g.textAlign="left";g.fillText(v,34,y-3);g.globalAlpha=1;});
+ [600,800,1000,1500,2000,3000].forEach(function(v){var x=cx(v,w);g.beginPath();g.moveTo(x,30);g.lineTo(x,h-30);g.stroke();g.globalAlpha=.6;g.textAlign="center";g.fillText(v,x,h-12);g.globalAlpha=1;});
+ var tb=table(),sel=$("tg").value;g.textAlign="center";g.font="bold 20px sans-serif";
+ for(var k in tb){var x=cx(tb[k][1],w),y=cy(tb[k][0],h);g.beginPath();g.arc(x,y,k===sel?26:20,0,7);g.fillStyle=k===sel?"rgba(60,170,90,.35)":"rgba(124,77,255,.16)";g.fill();g.strokeStyle=k===sel?"#3cb371":"rgba(124,77,255,.6)";g.lineWidth=k===sel?3:1.5;g.stroke();g.fillStyle=fg;g.fillText(slab(k),x,y+7);}
+ var now=performance.now();trail.forEach(function(q){var age=(now-q.t)/3000;if(age>1)return;g.beginPath();g.arc(cx(q.p[1],w),cy(q.p[0],h),5,0,7);g.fillStyle="rgba(255,138,61,"+(0.7*(1-age))+")";g.fill();});
+ marks.forEach(function(m,i){var x=cx(m[1],w),y=cy(m[0],h);g.beginPath();g.arc(x,y,9,0,7);g.fillStyle="#3b82f6";g.fill();g.fillStyle="#fff";g.font="bold 12px sans-serif";g.fillText(i+1,x,y+4);});
+ if(cur&&now-lastVoiced<400){var x=cx(cur[1],w),y=cy(cur[0],h);g.beginPath();g.arc(x,y,11,0,7);g.fillStyle="#ff8a3d";g.fill();g.strokeStyle="#fff";g.lineWidth=2;g.stroke();}
+ g.direction="ltr";g.fillStyle=fg;g.globalAlpha=.75;g.font="14px sans-serif";g.textAlign="left";g.fillText(t().axL,34,22);g.textAlign="right";g.fillText(t().axR,w-34,22);g.textAlign="center";g.fillText(t().axT,w/2,22);g.fillText(t().axB,w/2,h-30);g.globalAlpha=1;}
+setInterval(draw,80);
+/* mic */
+function stopMic(){running=false;try{if(proc){proc.disconnect();proc.onaudioprocess=null;}}catch(e){}try{stream&&stream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}try{actx&&actx.close();}catch(e){}proc=null;actx=null;stream=null;cur=null;$("go").textContent=t().start;coach();}
+$("go").addEventListener("click",function(){if(running){stopMic();return;}
+ navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}}).then(function(s){
+  stream=s;var C=window.AudioContext||window.webkitAudioContext;try{actx=new C({sampleRate:11025});}catch(e){actx=new C();}if(actx.state==="suspended")actx.resume();sr=actx.sampleRate;
+  var src=actx.createMediaStreamSource(s);proc=actx.createScriptProcessor(512,1,1);var mu=actx.createGain();mu.gain.value=0;nFrames=0;noise=-90;hist=[];
+  ring=new Float32Array(Math.max(768,Math.round(sr*0.07)));
+  proc.onaudioprocess=function(e){var d=e.inputBuffer.getChannelData(0),n=d.length,R=ring.length;ring.copyWithin(0,n);ring.set(d,R-n);try{onFrame();}catch(er){}};
+  src.connect(proc);proc.connect(mu);mu.connect(actx.destination);running=true;$("go").textContent=t().stop;coach();
+ }).catch(function(){alert("Microphone error");});});
+$("markB").addEventListener("click",function(){var now=performance.now(),r=recent.filter(function(q){return now-q.t<1500;});if(r.length<3)return;marks.push([med(r.map(function(q){return q.p[0];})),med(r.map(function(q){return q.p[1];}))]);if(marks.length>8)marks.shift();});
+$("clrB").addEventListener("click",function(){marks=[];trail=[];});
+applyLang();
+if(window.__test)window.__t={formants:formants,setSr:function(v){sr=v;}};
+})();
+</script>
+</body>
+</html>
