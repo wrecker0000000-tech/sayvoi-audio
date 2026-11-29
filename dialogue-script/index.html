@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="twitter:card" content="summary_large_image">
+<title>Dialogue Script Studio | Sayvoi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.dc .row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.dc .col{flex:1 1 150px;min-width:0}
+.dc label{display:block;font-weight:700;margin-bottom:6px}
+.dc select,.dc input[type=number]{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit;box-sizing:border-box}
+.dc select option{color:#111;background:#fff}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;background:rgba(124,77,255,.06);margin:14px 0}
+.dc .drop.over{background:rgba(124,77,255,.18)}
+.dc .b{padding:11px 20px;border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c4dff,#ff8a3d)}
+.dc .b.sec{background:transparent;color:inherit;border:2px solid rgba(128,128,128,.5)}
+.dc .b:disabled{opacity:.5;cursor:not-allowed}
+.dc .btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.dc .note{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(124,77,255,.5);background:rgba(124,77,255,.08)}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.dc .card{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.35)}
+.dc .card small{display:block;opacity:.75}
+.dc .card strong{font-size:1.25em;direction:ltr;display:inline-block}
+.dc .prog{height:8px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:8px 0;display:none}
+.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+.dc .tw{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid rgba(128,128,128,.35);border-radius:12px}
+.dc table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;min-width:760px}
+.dc th,.dc td{padding:7px 9px;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap}
+.dc th{position:sticky;top:0;background:#7c4dff;color:#fff;cursor:pointer;user-select:none}
+.dc td.nm{white-space:normal;word-break:break-all;max-width:260px}
+.dc tr.bad td{background:rgba(224,160,48,.18)}
+.dc .flag{color:#b35c00;font-weight:700}
+.dc .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
+.dc .chk label{margin:0;font-weight:600}
+.langsw{float:right;margin:0 0 8px}
+[dir=rtl] .langsw{float:left}
+.dc .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.dc .tabs button{padding:9px 14px;border-radius:12px;border:1px solid rgba(128,128,128,.45);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.dc .tabs button.on{background:rgba(124,77,255,.18);border-color:rgba(124,77,255,.8)}
+.dc .pane{display:none}.dc .pane.on{display:block}
+.dc .g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:10px 0}
+.dc label.l{display:block;font-weight:700;margin-bottom:4px}
+.dc select,.dc input[type=text],.dc input[type=number],.dc textarea{width:100%;box-sizing:border-box;padding:9px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit}
+.dc textarea{min-height:90px}
+.dc textarea.big{min-height:220px}
+.dc textarea.pr{direction:ltr;font-family:monospace;min-height:260px;font-size:13px}
+.dc .chk{display:flex;gap:8px;align-items:center;margin:6px 0}.dc .chk input{width:auto}
+.dc table.tt{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.dc table.tt th,.dc table.tt td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px;vertical-align:top;text-align:start}
+.dc table.tt td textarea{min-height:44px}
+.dc .tw{overflow-x:auto}
+.dc .num{direction:ltr;white-space:nowrap}
+.dc .sm{padding:5px 9px;font-size:13px;border-radius:9px}
+.dc .spk{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:800;font-size:13px;color:#fff}
+.dc .card{padding:12px;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:10px 0}
+.dc .card.cur{border:2px solid #7c4dff;background:rgba(124,77,255,.1)}
+.dc .card .tx{font-size:1.25em;font-weight:700;margin:6px 0}
+.dc .cue{opacity:.65;font-size:.92em;margin-bottom:6px}
+.dc .okc{color:#1a8f3c;font-weight:700}.dc .badc{color:#d93025;font-weight:700}
+.dc .hide{display:none}
+.dc .clock{font-size:2em;font-weight:800;direction:ltr;text-align:center}
+</style>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" id="nav"></nav>
+<article class="dc">
+<button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
+<h1 data-i="h1"></h1><p data-i="lead"></p><div class="note" data-i="beta"></div>
+<div class="tabs" id="tabs"><button data-p="p1" class="on" data-i="t1"></button><button data-p="p2" data-i="t2"></button><button data-p="p3" data-i="t3"></button><button data-p="p4" data-i="t4"></button></div>
+
+<section class="pane on" id="p1">
+<div class="g2"><div style="grid-column:1/-1"><label class="l" for="topic" data-i="topic"></label><input type="text" id="topic" dir="auto"></div>
+<div><label class="l" for="lang" data-i="lang"></label><select id="lang"></select></div>
+<div><label class="l" for="nspk" data-i="spk"></label><input type="number" id="nspk" min="1" max="6" value="2"></div>
+<div><label class="l" for="mins" data-i="min"></label><input type="number" id="mins" min="0.5" max="60" step="0.5" value="3"></div>
+<div><label class="l" for="speed" data-i="speed"></label><select id="speed"><option value="0.8" data-o="sSlow"></option><option value="1" data-o="sNorm" selected></option><option value="1.2" data-o="sFast"></option></select></div>
+<div><label class="l" for="tone" data-i="tone"></label><select id="tone"><option value="casual and friendly" data-o="tCas"></option><option value="formal and professional" data-o="tFor"></option><option value="a customer service phone call" data-o="tCall"></option><option value="family or close friends" data-o="tFam"></option><option value="an interview" data-o="tInt"></option></select></div></div>
+<div class="chk"><input type="checkbox" id="ovc" checked><label for="ovc" data-i="ov"></label></div>
+<div class="chk"><input type="checkbox" id="pac" checked><label for="pac" data-i="pa"></label></div>
+<label class="l" for="extra" data-i="extra"></label><textarea id="extra" dir="auto"></textarea>
+<h3 data-i="tgt"></h3><div class="g2" id="tg"></div>
+<p><span data-i="totW"></span>: <b class="num" id="totw">0</b> <button class="b sec sm" id="autoB" type="button" data-i="auto"></button></p>
+<div class="btns"><button class="b" id="mkB" type="button" data-i="mk"></button></div>
+<div id="prBox" class="hide"><p data-i="pHint"></p><textarea class="pr" id="pr" readonly></textarea><div class="btns"><button class="b" id="cpB" type="button"></button><button class="b sec" id="goS" type="button" data-i="goS"></button></div></div>
+</section>
+
+<section class="pane" id="p2">
+<h3 data-i="pasteH"></h3><p data-i="pasteP"></p><textarea class="big" id="paste" dir="auto"></textarea>
+<div class="btns"><button class="b" id="parseB" type="button" data-i="parse"></button><button class="b sec" id="addB" type="button" data-i="addT"></button><button class="b sec" id="clrB" type="button" data-i="clr"></button></div>
+<div id="sumBox"></div>
+<div class="g2"><div><label class="l" for="gap" data-i="gap"></label><input type="number" id="gap" min="0" max="5" step="0.1" value="0.4"></div></div>
+<div class="tw"><table class="tt" id="tt"></table></div>
+<p id="empty" data-i="noScript"></p>
+</section>
+
+<section class="pane" id="p3">
+<div class="g2"><div><label class="l" for="recSpk" data-i="recFor"></label><select id="recSpk"></select></div></div>
+<div class="card"><b data-i="instr"></b><p id="instr"></p></div>
+<div class="btns"><button class="b sec" id="rehB" type="button"></button><button class="b sec" id="micOff" type="button" data-i="mic"></button><button class="b" id="zipB" type="button" data-i="zip"></button></div>
+<div class="clock hide" id="clock">0.0 s</div>
+<div id="recList"></div>
+</section>
+
+<section class="pane" id="p4">
+<h2 data-i="eH"></h2>
+<div class="g2"><div><label class="l" for="pfx" data-i="pref"></label><input type="text" id="pfx" value="dialogue"></div><div><label class="l" for="expSpk" data-i="recFor"></label><select id="expSpk"></select></div></div>
+<div class="btns"><button class="b" id="eTxt" type="button" data-i="eTxt"></button><button class="b" id="eTxtT" type="button" data-i="eTxtT"></button><button class="b" id="eSp" type="button" data-i="eSp"></button><button class="b" id="eCsv" type="button" data-i="eCsv"></button><button class="b sec" id="ePdf" type="button" data-i="ePdf"></button></div>
+</section>
+
+<p style="margin-top:22px"><a href="/" data-i="back"></a></p>
+</article>
+<footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"Dialogue Script Studio",lead:"Build a prompt for a natural conversation, bring the script back, get estimated timings for every speaker, then record each line.",
+ beta:"Private test page. Time estimates come from the word count and speaking speed. Real recordings differ, so the page shows the difference after recording. Nothing is uploaded.",
+ t1:"1. Prompt",t2:"2. Script and timing",t3:"3. Recording",t4:"4. Export",
+ topic:"Scenario or topic",topicPh:"Example: a customer calls a clinic to book an appointment",lang:"Language",spk:"Number of speakers",min:"Target length (minutes)",speed:"Speaking speed",sSlow:"Slow",sNorm:"Normal",sFast:"Fast",
+ tone:"Tone",tCas:"Casual and friendly",tFor:"Formal and professional",tCall:"Customer service call",tFam:"Family or friends",tInt:"Interview",
+ ov:"Allow short overlapping interjections",pa:"Allow natural pauses",extra:"Extra instructions (optional)",
+ tgt:"Target words per speaker",auto:"Split equally",totW:"Total words",
+ mk:"Build the prompt",cp:"Copy prompt",cpd:"Copied",pHint:"Copy this prompt, give it to your AI tool, then paste the answer in step 2.",goS:"Go to step 2",
+ pasteH:"Paste the dialogue here",pasteP:"Format: S1: text. One turn per line.",parse:"Read the script",addT:"Add a line",clr:"Clear all",
+ th:"#,Speaker,Text,Words,Est. time,Start,Notes,",
+ oN:"Overlap",pN:"Pause before",
+ sH:"Summary",sSp:"Speaker",sTurns:"Lines",sW:"Words",sTg:"Target",sT:"Est. speech",sWpm:"Words/min",tot:"Total length",gap:"Gap between lines (s)",
+ noScript:"There is no script yet. Paste a dialogue or add lines.",
+ recFor:"Record as",all:"All speakers",instr:"Instructions for this speaker",rehearse:"Run the timeline",stopR:"Stop",
+ rec:"Record",stop:"Stop",play:"Play",redo:"Redo",cue:"Before you, ",act:"Actual speech",est:"estimated",diff:"difference",mic:"Release microphone",
+ zip:"Download all recordings (ZIP)",needMic:"Could not use the microphone.",noRec:"No recordings yet.",
+ instrT:"You are {S}. Read only your lines, in order. Speak naturally at about {W} words per minute. Wait for the other speaker before each of your lines. Lines marked as overlap are short interjections: say them while the other speaker is finishing. Keep the same distance from the microphone, and record in a quiet room.",
+ eH:"Export",eTxt:"Script (TXT)",eTxtT:"Script with times (TXT)",eSp:"Speaker file (TXT)",eCsv:"Table (CSV)",ePdf:"Print or save as PDF",pref:"File prefix",
+ back:"Back to the converter"},
+ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"استوديو سكربت الحوار",lead:"ابنِ برومبت لمحادثة طبيعية، وأعد السكربت إلى هنا، واحصل على توقيتات تقديرية لكل متحدث، ثم سجّل كل جملة.",
+ beta:"صفحة تجريبية خاصة. التوقيتات تقدير من عدد الكلمات وسرعة الكلام. والتسجيل الحقيقي يختلف، لذلك تعرض الصفحة الفرق بعد التسجيل. لا يُرفع أي شيء.",
+ t1:"١. البرومبت",t2:"٢. السكربت والتوقيت",t3:"٣. التسجيل",t4:"٤. التصدير",
+ topic:"السيناريو أو الموضوع",topicPh:"مثال: عميل يتصل بعيادة لحجز موعد",lang:"اللغة",spk:"عدد المتحدثين",min:"المدة المستهدفة (دقائق)",speed:"سرعة الكلام",sSlow:"بطيء",sNorm:"عادي",sFast:"سريع",
+ tone:"النبرة",tCas:"ودّية وغير رسمية",tFor:"رسمية ومهنية",tCall:"مكالمة خدمة عملاء",tFam:"عائلة أو أصدقاء",tInt:"مقابلة",
+ ov:"السماح بمداخلات قصيرة متداخلة",pa:"السماح بوقفات طبيعية",extra:"تعليمات إضافية (اختياري)",
+ tgt:"عدد الكلمات المستهدف لكل متحدث",auto:"قسّم بالتساوي",totW:"إجمالي الكلمات",
+ mk:"ابنِ البرومبت",cp:"انسخ البرومبت",cpd:"تم النسخ",pHint:"انسخ هذا البرومبت وأعطه لأداة الذكاء الاصطناعي، ثم الصق الإجابة في الخطوة ٢.",goS:"اذهب إلى الخطوة ٢",
+ pasteH:"الصق الحوار هنا",pasteP:"الشكل: S1: النص. وكل دور في سطر.",parse:"اقرأ السكربت",addT:"أضف جملة",clr:"امسح الكل",
+ th:"#,المتحدث,النص,الكلمات,الزمن التقديري,البداية,ملاحظات,",
+ oN:"تداخل",pN:"وقفة قبلها",
+ sH:"الملخص",sSp:"المتحدث",sTurns:"الجمل",sW:"الكلمات",sTg:"المستهدف",sT:"زمن الكلام التقديري",sWpm:"كلمة/دقيقة",tot:"المدة الكلية",gap:"الفاصل بين الجمل (ث)",
+ noScript:"لا يوجد سكربت بعد. الصق حوارًا أو أضف جملًا.",
+ recFor:"سجّل بصفة",all:"كل المتحدثين",instr:"تعليمات هذا المتحدث",rehearse:"شغّل الجدول الزمني",stopR:"إيقاف",
+ rec:"سجّل",stop:"إيقاف",play:"تشغيل",redo:"إعادة",cue:"قبلك، ",act:"الكلام الفعلي",est:"تقديري",diff:"الفرق",mic:"أطلق الميكروفون",
+ zip:"نزّل كل التسجيلات (ZIP)",needMic:"تعذّر استخدام الميكروفون.",noRec:"لا توجد تسجيلات بعد.",
+ instrT:"أنت {S}. اقرأ جملك فقط بالترتيب. تكلم بشكل طبيعي بسرعة نحو {W} كلمة في الدقيقة. انتظر المتحدث الآخر قبل كل جملة لك. الجمل المعلّمة كتداخل مداخلات قصيرة: قلها بينما يوشك الآخر على الانتهاء. حافظ على نفس المسافة من الميكروفون، وسجّل في غرفة هادئة.",
+ eH:"التصدير",eTxt:"السكربت (TXT)",eTxtT:"السكربت مع التوقيت (TXT)",eSp:"ملف متحدث (TXT)",eCsv:"الجدول (CSV)",ePdf:"طباعة أو حفظ PDF",pref:"بادئة اسم الملف",
+ back:"العودة إلى المحوّل"}};
+
+var $=function(i){return document.getElementById(i);};
+var L="en";try{if(localStorage.getItem("sayvoi_lang")==="ar")L="ar";}catch(e){}
+function t(){return T[L];}
+var LANGS=[["eg","Egyptian Arabic (colloquial, written in Arabic script)","العربية المصرية","Egyptian Arabic",130],["gulf","Gulf Arabic (Khaleeji colloquial, written in Arabic script)","العربية الخليجية","Gulf Arabic",130],["msa","Modern Standard Arabic","العربية الفصحى","Modern Standard Arabic",120],["en","English","الإنجليزية","English",150],["fr","French","الفرنسية","French",160],["de","German","الألمانية","German",130],["it","Italian","الإيطالية","Italian",150],["es","Spanish","الإسبانية","Spanish",170],["ru","Russian","الروسية","Russian",120]];
+var COL=["#7c4dff","#e8590c","#0b8f6b","#c2255c","#1971c2","#868e00"];
+var turns=[],nSpk=2,wpm=[],targets=[],recs={},stream=null,actx=null,rcur=null;
+function langInfo(){var k=$("lang").value;for(var i=0;i<LANGS.length;i++)if(LANGS[i][0]===k)return LANGS[i];return LANGS[0];}
+function baseWpm(){return Math.round(langInfo()[4]*parseFloat($("speed").value));}
+function words(s){var m=String(s||"").replace(/\[[^\]]*\]/g," ").trim().match(/\S+/g);return m?m.length:0;}
+function fmt(x){return (Math.round(x*10)/10).toFixed(1);}
+function mmss(x){var m=Math.floor(x/60),s=Math.round((x-m*60)*10)/10;return m+":"+(s<10?"0":"")+s.toFixed(1);}
+function save(){try{localStorage.setItem("sayvoi_ds",JSON.stringify({turns:turns,nSpk:nSpk,topic:$("topic").value,lang:$("lang").value,mins:$("mins").value,speed:$("speed").value,gap:$("gap").value}));}catch(e){}}
+function load(){try{var d=JSON.parse(localStorage.getItem("sayvoi_ds")||"null");if(!d)return;turns=d.turns||[];nSpk=d.nSpk||2;$("topic").value=d.topic||"";$("lang").value=d.lang||"eg";$("mins").value=d.mins||3;$("speed").value=d.speed||"1";$("gap").value=d.gap||0.4;$("nspk").value=nSpk;}catch(e){}}
+function fillLang(){var s=$("lang"),keep=s.value;s.innerHTML="";LANGS.forEach(function(l){var o=document.createElement("option");o.value=l[0];o.textContent=(L==="ar"?l[2]:l[3]);s.appendChild(o);});if(keep)s.value=keep;}
+function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
+ var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
+ var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ $("topic").placeholder=x.topicPh;$("cpB").textContent=x.cp;$("rehB").textContent=x.rehearse;fillLang();renderAll();}
+$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
+/* tabs */
+function showPane(id){var b=document.querySelectorAll("#tabs button"),i;for(i=0;i<b.length;i++)b[i].classList.toggle("on",b[i].getAttribute("data-p")===id);var p=document.querySelectorAll(".pane");for(i=0;i<p.length;i++)p[i].classList.toggle("on",p[i].id===id);if(id==="p3")renderRec();if(id==="p4")fillSpkSel("expSpk");}
+$("tabs").addEventListener("click",function(e){var p=e.target.getAttribute&&e.target.getAttribute("data-p");if(p)showPane(p);});
+/* step 1 */
+function totalWords(){return Math.round(parseFloat($("mins").value||0)*baseWpm()*0.88);}
+function renderTargets(){var n=Math.max(1,Math.min(6,parseInt($("nspk").value)||1)),box=$("tg"),old=targets.slice();box.innerHTML="";targets=[];var tw=totalWords();
+ for(var i=0;i<n;i++){var d=document.createElement("div"),lb=document.createElement("label"),inp=document.createElement("input");lb.className="l";lb.textContent="S"+(i+1);inp.type="number";inp.min=0;inp.value=old[i]!==undefined&&old.length===n?old[i]:Math.round(tw/n);inp.setAttribute("data-k",i);inp.addEventListener("input",function(){targets[+this.getAttribute("data-k")]=parseInt(this.value)||0;sumTargets();});d.appendChild(lb);d.appendChild(inp);box.appendChild(d);targets.push(parseInt(inp.value)||0);}
+ sumTargets();}
+function sumTargets(){var s=0;targets.forEach(function(v){s+=v;});$("totw").textContent=s;}
+function autoSplit(){targets=[];renderTargets();var n=Math.max(1,Math.min(6,parseInt($("nspk").value)||1)),tw=totalWords(),inp=$("tg").querySelectorAll("input");for(var i=0;i<n;i++){inp[i].value=Math.round(tw/n);targets[i]=Math.round(tw/n);}sumTargets();}
+["nspk"].forEach(function(i){$(i).addEventListener("input",function(){targets=[];renderTargets();});});
+["mins","speed","lang"].forEach(function(i){$(i).addEventListener("change",autoSplit);$(i).addEventListener("input",autoSplit);});
+$("autoB").addEventListener("click",autoSplit);
+function buildPrompt(){var li=langInfo(),n=Math.max(1,Math.min(6,parseInt($("nspk").value)||1)),mins=parseFloat($("mins").value)||3,w=sumArr(targets),topic=($("topic").value||"").trim()||"an everyday situation",labels=[],i;for(i=1;i<=n;i++)labels.push("S"+i);
+ var o=[];
+ o.push(n===1?"Write a natural spoken monologue in "+li[1]+".":"Write a natural, realistic conversation in "+li[1]+" between "+n+" speakers.");
+ o.push("Scenario: "+topic+".");o.push("Tone: "+$("tone").value+".");
+ o.push("Length: about "+w+" words in total, which is about "+fmt(mins)+" minutes at "+baseWpm()+" words per minute.");
+ if(n>1)o.push("Words per speaker: "+labels.map(function(l,k){return l+" about "+targets[k];}).join("; ")+".");
+ o.push("");o.push("Rules:");
+ o.push("- Output ONLY the "+(n===1?"text":"dialogue")+", one turn per line, in this exact format: "+labels[0]+": text");
+ o.push("- Use only the labels "+labels.join(", ")+". No names, no stage directions, no notes, no translation, no numbering, no markdown, no title.");
+ o.push("- Write in everyday spoken language with short sentences. Keep most turns between 4 and 35 words.");
+ o.push("- Write numbers, dates and abbreviations as they are spoken.");
+ o.push("- Do not use real people, real phone numbers, or other personal data.");
+ if(n>1&&$("ovc").checked)o.push("- Where natural, add a very short interjection (1 to 4 words, for example agreement) that overlaps the other speaker. Start that line with [overlap], for example: "+labels[1]+": [overlap] ...");
+ if($("pac").checked)o.push("- Where a longer silence is natural, start the next line with [pause].");
+ var ex=($("extra").value||"").trim();if(ex)o.push("- "+ex);
+ o.push("- Do not summarize or explain at the end. Output only the lines.");
+ return o.join("\n");}
+function sumArr(a){var s=0;a.forEach(function(v){s+=v;});return s;}
+$("mkB").addEventListener("click",function(){$("pr").value=buildPrompt();$("prBox").classList.remove("hide");});
+$("cpB").addEventListener("click",function(){var b=this,v=$("pr").value,ok=function(){b.textContent=t().cpd;setTimeout(function(){b.textContent=t().cp;},1200);};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(v).then(ok,function(){$("pr").select();});else{$("pr").select();try{document.execCommand("copy");ok();}catch(e){}}});
+$("goS").addEventListener("click",function(){showPane("p2");});
+/* parse */
+function parse(txt){var lines=String(txt||"").replace(/\r/g,"").split("\n"),out=[],map={},cnt=0,pendP=false,re=/^\s*(?:[*#>\-\s]*)\**\s*([A-Za-z؀-ۿ0-9 _.-]{1,24}?)\s*\**\s*[:：]\s*(.*)$/;
+ lines.forEach(function(ln){if(!ln.trim())return;var m=ln.match(re),lab,tx;
+  if(m){lab=m[1].trim().toLowerCase();tx=m[2].replace(/^\*+\s*/,"").replace(/\*+\s*$/,"").trim();var q=lab.match(/^(?:s|speaker\s*|متحدث\s*|spk\s*)(\d+)$/);
+   var idx;if(q){idx=parseInt(q[1])-1;if(!(idx in map))map[idx]=idx;}else{if(!(lab in map)){map[lab]=cnt;}idx=map[lab];}
+   if(q){idx=parseInt(q[1])-1;}else idx=map[lab];if(!q)cnt=Math.max(cnt,idx+1);
+   var ov=false,pa=pendP;pendP=false;
+   for(var k=0;k<3;k++){var mm=tx.match(/^\[(overlap|pause)[^\]]*\]\s*/i);if(!mm)break;if(/overlap/i.test(mm[1]))ov=true;else pa=true;tx=tx.slice(mm[0].length);}
+   out.push({s:idx,t:tx,ov:ov,pa:pa});}
+  else{var pm=ln.trim().match(/^\[pause[^\]]*\]$/i);if(pm){pendP=true;return;}if(out.length)out[out.length-1].t+=" "+ln.trim();}});
+ var mx=0;out.forEach(function(x){if(x.s>mx)mx=x.s;});
+ return {turns:out,n:Math.max(1,Math.min(6,mx+1))};}
+$("parseB").addEventListener("click",function(){var r=parse($("paste").value);if(!r.turns.length)return;turns=r.turns.map(function(x){x.s=Math.min(5,x.s);return x;});nSpk=r.n;wpm=[];recs={};renderAll();save();});
+$("addB").addEventListener("click",function(){turns.push({s:turns.length?(turns[turns.length-1].s+1)%Math.max(2,nSpk):0,t:"",ov:false,pa:false});nSpk=Math.max(nSpk,2);renderAll();save();});
+$("clrB").addEventListener("click",function(){turns=[];recs={};$("paste").value="";renderAll();save();});
+$("gap").addEventListener("input",function(){renderAll();save();});
+/* timing */
+function wpmOf(s){return wpm[s]||baseWpm();}
+function timeline(){var g=parseFloat($("gap").value);if(isNaN(g))g=0.4;var prevEnd=0,prevStart=0,res=[];
+ turns.forEach(function(x,i){var w=words(x.t),dur=Math.max(w?0.6:0,w/wpmOf(x.s)*60),st;
+  if(!i)st=0;else if(x.ov)st=Math.max(prevStart,prevEnd-0.6);else st=prevEnd+(x.pa?Math.max(1.2,g):g);
+  res.push({w:w,dur:dur,st:st,en:st+dur});prevStart=st;prevEnd=Math.max(prevEnd,st+dur);});return res;}
+function spkStats(tl){var st=[],i;for(i=0;i<nSpk;i++)st.push({n:0,w:0,sec:0});turns.forEach(function(x,k){var s=Math.min(x.s,nSpk-1);st[s].n++;st[s].w+=tl[k].w;st[s].sec+=tl[k].dur;});return st;}
+function chip(s){return '<span class="spk" style="background:'+COL[s%6]+'">S'+(s+1)+'</span>';}
+function renderSummary(){var box=$("sumBox"),x=t(),tl=timeline();if(!turns.length){box.innerHTML="";return;}
+ var st=spkStats(tl),end=0;tl.forEach(function(r){if(r.en>end)end=r.en;});
+ var h='<div class="tw"><table class="tt"><tr><th>'+x.sSp+'</th><th>'+x.sTurns+'</th><th>'+x.sW+'</th><th>'+x.sTg+'</th><th>'+x.sT+'</th><th>'+x.sWpm+'</th></tr>';
+ st.forEach(function(r,i){var tg=targets[i];h+='<tr><td>'+chip(i)+'</td><td class="num">'+r.n+'</td><td class="num">'+r.w+'</td><td class="num">'+(tg!==undefined&&tg?tg:"–")+'</td><td class="num">'+fmt(r.sec)+' s</td><td><input type="number" class="num" style="width:80px" min="40" max="300" value="'+wpmOf(i)+'" data-w="'+i+'"></td></tr>';});
+ h+='</table></div><p><b>'+x.tot+':</b> <span class="num">'+mmss(end)+'</span></p>';box.innerHTML=h;
+ box.querySelectorAll("input[data-w]").forEach(function(inp){inp.addEventListener("change",function(){wpm[+this.getAttribute("data-w")]=parseInt(this.value)||baseWpm();renderTable();renderSummary();});});}
+function renderTable(){var tb=$("tt"),x=t(),h=x.th.split(","),tl=timeline();$("empty").classList.toggle("hide",turns.length>0);
+ if(!turns.length){tb.innerHTML="";return;}
+ var s='<tr>'+h.map(function(c){return "<th>"+c+"</th>";}).join("")+'</tr>';
+ turns.forEach(function(r,i){var o="";for(var k=0;k<Math.max(2,nSpk);k++)o+='<option value="'+k+'"'+(k===r.s?" selected":"")+'>S'+(k+1)+'</option>';
+  s+='<tr data-i="'+i+'"><td class="num">'+(i+1)+'</td><td><select data-f="s">'+o+'</select></td><td style="min-width:220px"><textarea dir="auto" data-f="t"></textarea></td><td class="num" data-c="w">'+tl[i].w+'</td><td class="num" data-c="d">'+fmt(tl[i].dur)+' s</td><td class="num" data-c="st">'+fmt(tl[i].st)+' s</td>'+
+  '<td><label class="chk"><input type="checkbox" data-f="ov"'+(r.ov?" checked":"")+'>'+x.oN+'</label><label class="chk"><input type="checkbox" data-f="pa"'+(r.pa?" checked":"")+'>'+x.pN+'</label></td>'+
+  '<td style="white-space:nowrap"><button class="b sec sm" data-a="up">↑</button> <button class="b sec sm" data-a="dn">↓</button> <button class="b sec sm" data-a="ad">＋</button> <button class="b sec sm" data-a="rm">×</button></td></tr>';});
+ tb.innerHTML=s;tb.querySelectorAll("tr[data-i]").forEach(function(tr){tr.querySelector("textarea").value=turns[+tr.getAttribute("data-i")].t;});}
+function refreshCells(){var tl=timeline();document.querySelectorAll("#tt tr[data-i]").forEach(function(tr){var i=+tr.getAttribute("data-i");tr.querySelector('[data-c="w"]').textContent=tl[i].w;tr.querySelector('[data-c="d"]').textContent=fmt(tl[i].dur)+" s";tr.querySelector('[data-c="st"]').textContent=fmt(tl[i].st)+" s";});renderSummary();}
+$("tt").addEventListener("input",function(e){var tr=e.target.closest("tr[data-i]");if(!tr)return;var i=+tr.getAttribute("data-i"),f=e.target.getAttribute("data-f");if(f==="t")turns[i].t=e.target.value;else if(f==="s")turns[i].s=parseInt(e.target.value);else if(f==="ov")turns[i].ov=e.target.checked;else if(f==="pa")turns[i].pa=e.target.checked;else return;refreshCells();save();});
+$("tt").addEventListener("click",function(e){var b=e.target.closest("button[data-a]");if(!b)return;var tr=b.closest("tr"),i=+tr.getAttribute("data-i"),a=b.getAttribute("data-a");
+ if(a==="rm")turns.splice(i,1);else if(a==="ad")turns.splice(i+1,0,{s:(turns[i].s+1)%Math.max(2,nSpk),t:"",ov:false,pa:false});else if(a==="up"&&i>0){var q=turns[i];turns[i]=turns[i-1];turns[i-1]=q;}else if(a==="dn"&&i<turns.length-1){var q2=turns[i];turns[i]=turns[i+1];turns[i+1]=q2;}
+ recs={};renderAll();save();});
+/* recording */
+function fillSpkSel(id){var s=$(id),keep=s.value,h='<option value="all">'+t().all+'</option>';for(var i=0;i<nSpk;i++)h+='<option value="'+i+'">S'+(i+1)+'</option>';s.innerHTML=h;if(keep&&s.querySelector('option[value="'+keep+'"]'))s.value=keep;}
+$("recSpk").addEventListener("change",renderRec);
+var rehT=null;
+function renderRec(){var x=t();fillSpkSel("recSpk");var v=$("recSpk").value,tl=timeline(),list=$("recList");list.innerHTML="";
+ var ins=$("instr");if(v==="all")ins.textContent="";else ins.textContent=x.instrT.replace("{S}","S"+(+v+1)).replace("{W}",wpmOf(+v));
+ if(!turns.length){list.innerHTML="<p>"+x.noScript+"</p>";return;}
+ turns.forEach(function(r,i){if(v!=="all"&&String(r.s)!==v)return;var c=document.createElement("div");c.className="card";c.id="rc"+i;
+  var prev=i>0?turns[i-1]:null,cue=prev&&prev.s!==r.s?'<div class="cue">'+x.cue+chip(prev.s)+" "+esc(prev.t).slice(0,120)+'</div>':"";
+  c.innerHTML=cue+chip(r.s)+' <span class="num">#'+(i+1)+" · "+fmt(tl[i].st)+' s</span>'+(r.ov?' · '+x.oN:"")+(r.pa?' · '+x.pN:"")+'<div class="tx" dir="auto">'+esc(r.t)+'</div><div class="num">'+x.est+': '+fmt(tl[i].dur)+' s</div><div class="btns"><button class="b sm" data-r="rec">'+x.rec+'</button><button class="b sec sm hide" data-r="stop">'+x.stop+'</button><button class="b sec sm hide" data-r="play">'+x.play+'</button></div><div data-r="res"></div>';
+  list.appendChild(c);showRes(i);});}
+function esc(s){return String(s||"").replace(/[&<>]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[m];});}
+function showRes(i){var c=$("rc"+i);if(!c)return;var r=recs[i],res=c.querySelector('[data-r="res"]'),pl=c.querySelector('[data-r="play"]'),x=t();if(!r){res.innerHTML="";pl.classList.add("hide");return;}pl.classList.remove("hide");var d=r.sec-timeline()[i].dur,ok=Math.abs(d)<=Math.max(0.5,timeline()[i].dur*0.25);
+ res.innerHTML='<p class="num '+(ok?"okc":"badc")+'">'+x.act+': '+fmt(r.sec)+' s · '+x.diff+': '+(d>=0?"+":"")+fmt(d)+' s</p>';c.querySelector('[data-r="rec"]').textContent=x.redo;}
+$("recList").addEventListener("click",function(e){var b=e.target.closest("button[data-r]");if(!b)return;var c=b.closest(".card"),i=+c.id.slice(2),a=b.getAttribute("data-r");
+ if(a==="rec")startRec(i,c);else if(a==="stop")stopRec(i,c);else if(a==="play"&&recs[i]){var au=new Audio(URL.createObjectURL(recs[i].blob));au.play();}});
+function openMic(){if(stream)return Promise.resolve();return navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}}).then(function(s){stream=s;var C=window.AudioContext||window.webkitAudioContext;try{actx=new C({sampleRate:16000});}catch(e){actx=new C();}});}
+function startRec(i,c){if(rcur!==null)return;openMic().then(function(){if(actx.state==="suspended")actx.resume();var src=actx.createMediaStreamSource(stream),pr=actx.createScriptProcessor(4096,1,1),mu=actx.createGain();mu.gain.value=0;var ch=[];pr.onaudioprocess=function(ev){ch.push(new Float32Array(ev.inputBuffer.getChannelData(0)));};src.connect(pr);pr.connect(mu);mu.connect(actx.destination);rcur={i:i,ch:ch,pr:pr,src:src};
+  c.querySelector('[data-r="rec"]').classList.add("hide");c.querySelector('[data-r="stop"]').classList.remove("hide");c.classList.add("cur");}).catch(function(){alert(t().needMic);});}
+function stopRec(i,c){if(!rcur)return;var r=rcur;rcur=null;try{r.pr.disconnect();r.src.disconnect();r.pr.onaudioprocess=null;}catch(e){}
+ var n=0,k;r.ch.forEach(function(a){n+=a.length;});var x=new Float32Array(n),p=0;r.ch.forEach(function(a){x.set(a,p);p+=a.length;});
+ var sp=speechOf(x,actx.sampleRate);recs[i]={blob:wavOf(x,actx.sampleRate),sec:sp.speech,lead:sp.lead,trail:sp.trail,dur:n/actx.sampleRate};
+ c.querySelector('[data-r="rec"]').classList.remove("hide");c.querySelector('[data-r="stop"]').classList.add("hide");c.classList.remove("cur");showRes(i);}
+$("micOff").addEventListener("click",function(){try{stream&&stream.getTracks().forEach(function(tr){tr.stop();});}catch(e){}try{actx&&actx.close();}catch(e){}stream=null;actx=null;});
+function speechOf(x,sr){var w=Math.max(1,Math.round(sr*0.01)),n=Math.floor(x.length/w),f=new Float32Array(n),i,k;for(i=0;i<n;i++){var s=0,b=i*w;for(k=0;k<w;k++){var v=x[b+k];s+=v*v;}f[i]=10*Math.log(s/w+1e-12)/Math.LN10;}
+ if(!n)return {speech:0,lead:0,trail:0};var c=Array.prototype.slice.call(f).sort(function(a,b){return a-b;}),p95=c[Math.floor(n*0.95)],p10=c[Math.floor(n*0.1)],thr=Math.max(-65,Math.min(-30,Math.max(p95-30,p10+8))),v2=[];for(i=0;i<n;i++)v2.push(f[i]>thr);
+ i=0;while(i<n){if(v2[i]){var j=i;while(j<n&&v2[j])j++;if(j-i<3)for(k=i;k<j;k++)v2[k]=false;i=j;}else i++;}
+ i=0;var fi=-1,la=-1;for(i=0;i<n;i++)if(v2[i]){if(fi<0)fi=i;la=i;}
+ if(fi<0)return {speech:0,lead:n*0.01,trail:0};i=fi;while(i<=la){if(!v2[i]){var j2=i;while(j2<=la&&!v2[j2])j2++;if(j2-i<=30)for(k=i;k<j2;k++)v2[k]=true;i=j2;}else i++;}
+ var cnt=0;for(i=fi;i<=la;i++)if(v2[i])cnt++;return {speech:cnt*0.01,lead:fi*0.01,trail:(n-1-la)*0.01};}
+function wavOf(x,rate){var n=x.length,h=new ArrayBuffer(44),v=new DataView(h);function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+ w(0,"RIFF");v.setUint32(4,36+n*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*2,true);
+ var o=new Int16Array(n);for(var i=0;i<n;i++){var s=Math.max(-1,Math.min(1,x[i]));o[i]=s<0?s*32768:s*32767;}return new Blob([h,o],{type:"audio/wav"});}
+$("rehB").addEventListener("click",function(){var b=this;if(rehT){clearInterval(rehT);rehT=null;b.textContent=t().rehearse;$("clock").classList.add("hide");document.querySelectorAll(".card.cur").forEach(function(c){c.classList.remove("cur");});return;}
+ var tl=timeline(),t0=performance.now();b.textContent=t().stopR;$("clock").classList.remove("hide");
+ rehT=setInterval(function(){var e=(performance.now()-t0)/1000;$("clock").textContent=fmt(e)+" s";var cur=-1;tl.forEach(function(r,i){if(e>=r.st&&e<r.en)cur=i;});document.querySelectorAll(".card").forEach(function(c){c.classList.toggle("cur",c.id==="rc"+cur);});var end=tl.length?tl[tl.length-1].en:0;tl.forEach(function(r){if(r.en>end)end=r.en;});if(e>end+1){clearInterval(rehT);rehT=null;b.textContent=t().rehearse;$("clock").classList.add("hide");}},100);});
+$("zipB").addEventListener("click",function(){var ks=Object.keys(recs);if(!ks.length){alert(t().noRec);return;}var b=this;
+ function go(){var z=new JSZip(),pf=($("pfx").value||"dialogue").trim().replace(/[^A-Za-z0-9_\-]+/g,"_")||"dialogue";ks.forEach(function(k){var i=+k;z.file(pf+"_S"+(turns[i].s+1)+"_"+("000"+(i+1)).slice(-3)+".wav",recs[k].blob);});
+  var tl=timeline(),csv=csvText();z.file(pf+"_table.csv","﻿"+csv);z.generateAsync({type:"blob"}).then(function(bl){dl(bl,pf+"_recordings.zip");});}
+ if(window.JSZip)go();else{var s=document.createElement("script");s.src="/vendor/jszip.min.js";s.onload=go;document.head.appendChild(s);}});
+/* export */
+function dl(blob,name){var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
+function pfx(){return ($("pfx").value||"dialogue").trim().replace(/[^A-Za-z0-9_\-]+/g,"_")||"dialogue";}
+function lineOf(r,withT,tl,i){return (withT?"["+mmss(tl[i].st)+"] ":"")+"S"+(r.s+1)+": "+(r.pa?"[pause] ":"")+(r.ov?"[overlap] ":"")+r.t;}
+function txtOf(withT,only){var tl=timeline(),o=[];turns.forEach(function(r,i){if(only!==undefined&&only!=="all"&&String(r.s)!==only)return;o.push(lineOf(r,withT,tl,i));});return o.join("\n")+"\n";}
+function csvq(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function csvText(){var tl=timeline(),o=["index,speaker,text,words,est_seconds,start_seconds,end_seconds,overlap,pause_before,actual_speech_seconds,difference_seconds,lead_silence,trail_silence"];
+ turns.forEach(function(r,i){var a=recs[i];o.push([i+1,"S"+(r.s+1),r.t,tl[i].w,fmt(tl[i].dur),fmt(tl[i].st),fmt(tl[i].en),r.ov?1:0,r.pa?1:0,a?fmt(a.sec):"",a?fmt(a.sec-tl[i].dur):"",a?fmt(a.lead):"",a?fmt(a.trail):""].map(csvq).join(","));});return o.join("\n");}
+$("eTxt").addEventListener("click",function(){dl(new Blob([txtOf(false)],{type:"text/plain;charset=utf-8"}),pfx()+"_script.txt");});
+$("eTxtT").addEventListener("click",function(){dl(new Blob([txtOf(true)],{type:"text/plain;charset=utf-8"}),pfx()+"_script_times.txt");});
+$("eSp").addEventListener("click",function(){var v=$("expSpk").value;dl(new Blob([txtOf(true,v)],{type:"text/plain;charset=utf-8"}),pfx()+"_"+(v==="all"?"all":"S"+(+v+1))+".txt");});
+$("eCsv").addEventListener("click",function(){dl(new Blob(["﻿"+csvText()],{type:"text/csv;charset=utf-8"}),pfx()+"_table.csv");});
+$("ePdf").addEventListener("click",function(){var tl=timeline(),v=$("expSpk").value,rows="";turns.forEach(function(r,i){if(v!=="all"&&String(r.s)!==v)return;rows+="<tr><td>"+(i+1)+"</td><td>S"+(r.s+1)+"</td><td dir=\"auto\">"+esc(r.t)+"</td><td>"+tl[i].w+"</td><td>"+fmt(tl[i].st)+"</td><td>"+(r.ov?"overlap ":"")+(r.pa?"pause":"")+"</td></tr>";});
+ var w=window.open("","_blank");if(!w){alert("Popup blocked");return;}w.document.write('<!doctype html><html dir="'+t().dir+'"><head><meta charset="utf-8"><title>'+esc(pfx())+'</title><style>body{font-family:sans-serif;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #999;padding:6px;font-size:14px;text-align:start;vertical-align:top}</style></head><body><h2>'+esc($("topic").value||"Dialogue script")+'</h2><table><tr><th>#</th><th>Speaker</th><th>Text</th><th>Words</th><th>Start (s)</th><th></th></tr>'+rows+'</table><script>window.onload=function(){window.print()}<\/script></body></html>');w.document.close();});
+function renderAll(){renderSummary();renderTable();if($("p3").classList.contains("on"))renderRec();fillSpkSel("expSpk");}
+fillLang();load();renderTargets();applyLang();
+if($("paste")&&turns.length){$("paste").value=turns.map(function(r){return "S"+(r.s+1)+": "+(r.pa?"[pause] ":"")+(r.ov?"[overlap] ":"")+r.t;}).join("\n");}
+window.__ds={parse:parse,timeline:timeline,buildPrompt:buildPrompt};
+})();
+</script>
+</body>
+</html>
