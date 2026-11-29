@@ -72,6 +72,7 @@
 <canvas class="cv" id="cv" width="640" height="640"></canvas>
 <div class="big"><div><span data-i="f1"></span><b id="vF1">–</b></div><div><span data-i="f2"></span><b id="vF2">–</b></div><div><span data-i="near"></span><b id="vNear">–</b></div></div>
 <h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li><li data-h="n5"></li></ul>
+<section class="vd" style="margin:26px 0 8px;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:18px"><h2 data-i="vidH" style="margin:0 0 6px;font-size:20px"></h2><p data-i="vidP" style="margin:0 0 12px;opacity:.85"></p><div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe id="vidFrame" title="Sayvoi vowel visualizer guide" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>
 <p style="margin-top:22px"><a href="/" data-i="back"></a></p>
 </article>
 <style>.rel{max-width:860px;margin:28px auto;padding:0 16px}.rel h2{font-size:1.1rem;margin:0 0 10px}.rel ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.rel a{display:block;padding:10px 14px;border:1px solid rgba(127,127,127,.3);border-radius:10px;text-decoration:none;color:inherit}.rel a:hover{border-color:#6366f1}html[lang="ar"] .rel-en,html[lang="en"] .rel-ar{display:none}</style>
@@ -100,6 +101,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  n3:"<strong>Voice type:</strong> men, women and children have different ranges, so choose the closest one.",
  n4:"<strong>Accuracy:</strong> the numbers are an estimate and depend on your voice and the microphone. Use them as a guide, and hold the vowel steady in a quiet room.",
  n5:"<strong>Not included:</strong> diphthongs (like “ay” and “aw”) and nasal vowels. Their sound moves or is nasal, so one point on the chart cannot describe them.",
+ vidH:"Watch: how it works",vidP:"A 40-second video guide.",
  back:"Back to the converter"},
 ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"مرئي أصوات الحروف المتحركة",lead:"انطق حرفًا متحركًا وأطل فيه. ترسم الصفحة أين يقع صوتك على خريطة الحركات، وتقارنه بالحركة المطلوبة.",
@@ -119,6 +121,7 @@ ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/"
  n3:"<strong>نوع الصوت:</strong> للرجال والنساء والأطفال نطاقات مختلفة، فاختر الأقرب لك.",
  n4:"<strong>الدقة:</strong> الأرقام تقدير يتأثر بصوتك والميكروفون. اعتبرها إرشادًا، وأطل الحركة بثبات في غرفة هادئة.",
  n5:"<strong>غير مشمول:</strong> الحركات المركبة (مثل «ay» و«aw») والحركات الأنفية. صوتها يتحرك أو أنفي، فلا تكفي نقطة واحدة على الخريطة لوصفها.",
+ vidH:"شاهد الشرح",vidP:"فيديو قصير مدته 40 ثانية.",
  back:"العودة إلى المحوّل"}};
 
 var $=function(i){return document.getElementById(i);};
@@ -147,6 +150,7 @@ function applyLang(){var x=t();document.documentElement.lang=L;document.document
  var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
  var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];
  var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ var vf=$("vidFrame");if(vf){var vs="https://www.youtube-nocookie.com/embed/"+(L==="ar"?"38IfP__poZc":"0O6rraHiYlM")+"?rel=0";if(vf.getAttribute("src")!==vs)vf.setAttribute("src",vs);}
  $("go").textContent=running?x.stop:x.start;$("markB").textContent=x.mark;$("clrB").textContent=x.clear;fillSel();coach();draw();}
 $("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
 ["vt","vs","tg"].forEach(function(i){$(i).addEventListener("change",function(){if(i!=="tg")fillSel();coach();draw();});});
