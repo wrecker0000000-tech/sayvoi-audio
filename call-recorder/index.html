@@ -1,12 +1,18 @@
 <!doctype html>
 <html lang="en" dir="ltr">
 <head>
-<meta name="robots" content="noindex,nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Record a conversation between two people in different places. Each person is recorded on their own device, and you get three WAV files: speaker A, speaker B and both together. Free, in your browser.">
+<link rel="canonical" href="https://convert.sayvoi.com/call-recorder/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sayvoi">
+<meta property="og:title" content="Call Recorder">
+<meta property="og:description" content="Record a conversation between two people in different places. Each person is recorded on their own device, and you get three WAV files: speaker A, speaker B and both together. Free, in your browser.">
+<meta property="og:url" content="https://convert.sayvoi.com/call-recorder/">
+<meta property="og:image" content="https://convert.sayvoi.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Call Recorder | Sayvoi</title>
+<title>Call Recorder: Record Two People in Different Places | Sayvoi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
@@ -87,6 +93,10 @@
 .vr .role strong{display:block;font-size:1.1em;margin-bottom:4px}
 .vr .role small{opacity:.8}
 .vr .role.on{border-color:var(--p);background:rgba(124,77,255,.1)}
+.vr .sln{padding:8px 10px;border-radius:10px;margin:6px 0;opacity:.55}
+.vr .sln.me{opacity:1;font-weight:700;border-inline-start:5px solid var(--p)}
+.vr .sln.cur{background:rgba(124,77,255,.18);opacity:1}
+.vr .sln small{display:block;opacity:.7;font-weight:400}
 .vr .lv{display:flex;gap:10px;align-items:center;margin:8px 0;direction:ltr}
 .vr .lv span{flex:0 0 90px;font-size:.88em;opacity:.8}
 .vr .lv .meter{flex:1 1 auto;margin:0;max-width:none}
@@ -97,6 +107,8 @@
 .vr .hide{display:none}
 .vr .warn{border-color:#e0a030;background:rgba(224,160,48,.12)}
 </style>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
 </head>
 <body>
 <div class="wrap">
@@ -153,6 +165,11 @@
 <div class="box hide" id="prog"></div>
 </section>
 
+<section class="card hide" id="scCard"><h2 data-i="hSc"></h2><p class="note" data-i="scN"></p>
+<label for="scMe" data-i="scMe"></label> <select id="scMe"></select>
+<div id="scList" style="max-height:340px;overflow:auto;margin:10px 0"></div>
+<div class="btns"><button class="b sec" id="scClr" type="button" data-i="scClr"></button></div></section>
+
 <section class="card hide" id="resCard"><h2 data-i="hRes"></h2>
 <div class="box ok hide" id="mineBox"></div>
 <div id="outs"></div>
@@ -187,7 +204,7 @@ var T={en:{dir:"ltr",btn:"العربية",
  info:"The files have the same length and start together, so they can be used as separate tracks. The partner is delayed by the measured connection delay (%s ms). If the mix is too loud, it is lowered automatically.",
  errMic:"Could not access the microphone. Allow it in the browser and try again.",errHttps:"This page needs https and a modern browser.",
  hSave:"Saved copies on this device",saveN:"While you record, the page keeps a copy of your own voice on this device, so a refresh or a crash does not lose it. Only the last 5 sessions are kept. Browsers may delete saved data after some days (Safari after about 7), so download your files soon.",sPrep:"Prepare files",sDel:"Delete",sNone:"No saved copies.",sOwn:"Your voice",sPart:"Partner (as received)",sHost:"host",sGuest:"guest",sDelAll:"Delete all saved copies",
- h2n:"Notes",n1:"<strong>Quality:</strong> each voice is recorded at its owner's microphone, not through the call, so internet quality does not affect the files.",n2:"<strong>If the connection does not work:</strong> some company or mobile networks block direct calls. Try another network (Wi-Fi) for one of you.",n3:"<strong>Long calls:</strong> half an hour or more is possible at 16 kHz mono. Higher settings use much more memory, and the partner file takes longer to send, so start the call from a computer. For a very long call, stop and start a new recording without closing the page.",back:"Back to the converter"},
+ hSc:"Dialogue script",scN:"Read only your own lines. The current line is highlighted while you record.",scMe:"I am",scClr:"Remove the script",h2n:"Notes",n1:"<strong>Quality:</strong> each voice is recorded at its owner's microphone, not through the call, so internet quality does not affect the files.",n2:"<strong>If the connection does not work:</strong> some company or mobile networks block direct calls. Try another network (Wi-Fi) for one of you.",n3:"<strong>Long calls:</strong> half an hour or more is possible at 16 kHz mono. Higher settings use much more memory, and the partner file takes longer to send, so start the call from a computer. For a very long call, stop and start a new recording without closing the page.",back:"Back to the converter"},
 ar:{dir:"rtl",btn:"English",
  nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',
  foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
@@ -206,7 +223,7 @@ ar:{dir:"rtl",btn:"English",
  info:"للملفات نفس الطول وتبدأ معًا، فيمكن استخدامها كمسارات منفصلة. يُؤخَّر الشريك بمقدار تأخير الاتصال المقاس (%s ملي ثانية). وإذا كان المزج عاليًا يُخفَّض تلقائيًا.",
  errMic:"تعذّر الوصول للميكروفون. اسمح به من المتصفح وحاول مجددًا.",errHttps:"هذه الصفحة تحتاج https ومتصفحًا حديثًا.",
  hSave:"نسخ محفوظة على هذا الجهاز",saveN:"أثناء التسجيل تحتفظ الصفحة بنسخة من صوتك على هذا الجهاز، فلا يضيع إذا حدّثت الصفحة أو تعطلت. تُحفظ آخر 5 جلسات فقط. وقد تحذف المتصفحات البيانات المحفوظة بعد أيام (سفاري بعد نحو 7)، فنزّل ملفاتك سريعًا.",sPrep:"جهّز الملفات",sDel:"احذف",sNone:"لا توجد نسخ محفوظة.",sOwn:"صوتك",sPart:"الشريك (كما وصل)",sHost:"مضيف",sGuest:"منضم",sDelAll:"احذف كل النسخ المحفوظة",
- h2n:"ملاحظات",n1:"<strong>الجودة:</strong> يُسجَّل كل صوت عند ميكروفون صاحبه لا عبر المكالمة، فلا تتأثر الملفات بجودة الإنترنت.",n2:"<strong>إذا لم يعمل الاتصال:</strong> بعض شبكات الشركات والموبايل تمنع الاتصال المباشر. جرّب شبكة أخرى (واي فاي) لأحدكما.",n3:"<strong>المكالمات الطويلة:</strong> نصف ساعة أو أكثر ممكن على 16 kHz مونو. الإعدادات الأعلى تستهلك ذاكرة أكبر بكثير ويطول إرسال ملف الشريك، فابدأ المكالمة من كمبيوتر. وللمكالمة الطويلة جدًا أوقف التسجيل وابدأ تسجيلًا جديدًا دون إغلاق الصفحة.",back:"العودة إلى المحوّل"}};
+ hSc:"سكربت الحوار",scN:"اقرأ جملك أنت فقط. تُظلَّل الجملة الحالية أثناء التسجيل.",scMe:"أنا",scClr:"احذف السكربت",h2n:"ملاحظات",n1:"<strong>الجودة:</strong> يُسجَّل كل صوت عند ميكروفون صاحبه لا عبر المكالمة، فلا تتأثر الملفات بجودة الإنترنت.",n2:"<strong>إذا لم يعمل الاتصال:</strong> بعض شبكات الشركات والموبايل تمنع الاتصال المباشر. جرّب شبكة أخرى (واي فاي) لأحدكما.",n3:"<strong>المكالمات الطويلة:</strong> نصف ساعة أو أكثر ممكن على 16 kHz مونو. الإعدادات الأعلى تستهلك ذاكرة أكبر بكثير ويطول إرسال ملف الشريك، فابدأ المكالمة من كمبيوتر. وللمكالمة الطويلة جدًا أوقف التسجيل وابدأ تسجيلًا جديدًا دون إغلاق الصفحة.",back:"العودة إلى المحوّل"}};
 
 var $=function(i){return document.getElementById(i);};
 var L="en";try{if(localStorage.getItem("sayvoi_lang")==="ar")L="ar";}catch(e){}
@@ -279,7 +296,7 @@ function setupPC(){
  pc.oniceconnectionstatechange=function(){if(pc.iceConnectionState==="failed")setSt(t().stFail,"bad");};
 }
 function wireDC(ch){dc=ch;dc.binaryType="arraybuffer";dc.bufferedAmountLowThreshold=262144;
- dc.onmessage=onMsg;dc.onopen=function(){if(role==="host"){try{dc.send(JSON.stringify(cfgObj()));}catch(e){}pingT=setInterval(function(){try{dc.send(JSON.stringify({t:"ping",ts:performance.now()}));}catch(e){}},1000);}};}
+ dc.onmessage=onMsg;dc.onopen=function(){if(role==="host"){try{dc.send(JSON.stringify(cfgObj()));if(script)dc.send(JSON.stringify({t:"script",d:script}));}catch(e){}pingT=setInterval(function(){try{dc.send(JSON.stringify({t:"ping",ts:performance.now()}));}catch(e){}},1000);}};}
 $("mkOffer").addEventListener("click",function(){
  $("mkOffer").disabled=true;setupPC();wireDC(pc.createDataChannel("ctl"));
  pc.createOffer().then(function(o){return pc.setLocalDescription(o);}).then(function(){return waitGather(pc);}).then(function(){
@@ -381,6 +398,7 @@ function onMsg(e){
  if(m.t==="ping"){try{dc.send(JSON.stringify({t:"pong",ts:m.ts}));}catch(x){}}
  else if(m.t==="pong"){var r=performance.now()-m.ts;rtts.push(r);if(rtts.length>10)rtts.shift();oneWay=median(rtts)/2;$("rttV").textContent=Math.round(median(rtts))+" ms";}
  else if(m.t==="cfg"){rate=m.rate;chn=m.ch||1;names=m.names;cfgGot=true;if(pc&&pc.connectionState==="connected")startLive();}
+ else if(m.t==="script"){scSet(m.d);}
  else if(m.t==="start"){names=m.names;beginRec();}
  else if(m.t==="stop"){guestFinish();}
  else if(m.t==="file"){rx={len:m.len,rate:m.rate,got:0,parts:[]};}
@@ -438,6 +456,19 @@ function guestFinish(){var pcm=endRec();var x=t();$("prog").textContent=x.prep;s
  $("gNote").textContent=t().guestWait;
  sendFile(pcm,myRate).then(function(){show("prog",false);var s=document.createElement("p");s.textContent=t().sentOk;mb.appendChild(s);});}
 
+
+/* dialogue script */
+var script=null,scTimer=null;
+function scSet(d){if(!d||!d.turns||!d.turns.length)return;script=d;var n=Math.max(1,d.n||1),sel=$("scMe"),h="";for(var i=0;i<n;i++)h+='<option value="'+i+'">S'+(i+1)+'</option>';sel.innerHTML=h;sel.value=String(Math.min(n-1,role==="guest"?1:0));show("scCard",true);scRender(-1);}
+function scRender(cur){if(!script)return;var me=parseInt($("scMe").value)||0,box=$("scList"),h="";
+ script.turns.forEach(function(r,i){h+='<div class="sln'+(r.s===me?" me":"")+(i===cur?" cur":"")+'" id="sl'+i+'" dir="auto"><small>S'+(r.s+1)+" · "+(Math.round(r.st*10)/10)+" s"+(r.ov?" · overlap":"")+(r.pa?" · pause":"")+"</small>"+String(r.t).replace(/[&<>]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[m];})+"</div>";});box.innerHTML=h;}
+$("scMe").addEventListener("change",function(){scRender(-1);});
+$("scClr").addEventListener("click",function(){script=null;try{localStorage.removeItem("sayvoi_ds_send");}catch(e){}show("scCard",false);});
+function scStart(){if(!script)return;var t0=performance.now(),last=-2;clearInterval(scTimer);scTimer=setInterval(function(){var e=(performance.now()-t0)/1000,cur=-1;script.turns.forEach(function(r,i){if(e>=r.st&&e<r.st+r.dur)cur=i;});
+ if(cur!==last){last=cur;var all=document.querySelectorAll("#scList .sln");for(var i=0;i<all.length;i++)all[i].classList.toggle("cur",i===cur);var el=$("sl"+cur);if(el&&el.parentNode){var p=$("scList");p.scrollTop=Math.max(0,el.offsetTop-p.offsetTop-40);}}},150);}
+function scStop(){clearInterval(scTimer);scTimer=null;var all=document.querySelectorAll("#scList .sln");for(var i=0;i<all.length;i++)all[i].classList.remove("cur");}
+var _beginRec=beginRec,_endRec=endRec;beginRec=function(){_beginRec();scStart();};endRec=function(){scStop();return _endRec();};
+try{var _sd=JSON.parse(localStorage.getItem("sayvoi_ds_send")||"null");if(_sd)scSet(_sd);}catch(e){}
 openDb().then(function(){renderSaved();});applyLang();updEst();
 })();
 </script>
