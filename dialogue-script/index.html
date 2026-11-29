@@ -123,6 +123,7 @@
 <h2 data-i="eCr"></h2><p data-i="crH"></p><div class="btns"><button class="b" id="eCr" type="button" data-i="eCr"></button></div>
 </section>
 
+<section class="vd" style="margin:26px 0 8px;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:18px"><h2 data-i="vidH" style="margin:0 0 6px;font-size:20px"></h2><p data-i="vidP" style="margin:0 0 12px;opacity:.85"></p><div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe id="vidFrame" title="Sayvoi dialogue script studio guide" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>
 <p style="margin-top:22px"><a href="/" data-i="back"></a></p>
 </article>
 <footer id="foot"></footer>
@@ -148,6 +149,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  zip:"Download all recordings (ZIP)",needMic:"Could not use the microphone.",noRec:"No recordings yet.",
  instrT:"You are {S}. Read only your lines, in order. Speak naturally at about {W} words per minute. Wait for the other speaker before each of your lines. Lines marked as overlap are short interjections: say them while the other speaker is finishing. Keep the same distance from the microphone, and record in a quiet room.",
  eH:"Export",eTxt:"Script (TXT)",eTxtT:"Script with times (TXT)",eSp:"Speaker file (TXT)",eCsv:"Table (CSV)",eXlsx:"Table (Excel)",eCr:"Use in Call recorder",crH:"Opens Call recorder with this script. The other person receives it automatically when they connect.",csvH:"If Arabic looks wrong in the CSV, use the Excel file.",ePdf:"Print or save as PDF",pref:"File prefix",
+ vidH:"Watch: how it works",vidP:"A 40-second video guide.",
  back:"Back to the converter"},
 ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"استوديو سكربت الحوار",lead:"ابنِ برومبت لمحادثة طبيعية، وأعد السكربت إلى هنا، واحصل على توقيتات تقديرية لكل متحدث، ثم سجّل كل جملة.",
@@ -168,6 +170,7 @@ ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/"
  zip:"نزّل كل التسجيلات (ZIP)",needMic:"تعذّر استخدام الميكروفون.",noRec:"لا توجد تسجيلات بعد.",
  instrT:"أنت {S}. اقرأ جملك فقط بالترتيب. تكلم بشكل طبيعي بسرعة نحو {W} كلمة في الدقيقة. انتظر المتحدث الآخر قبل كل جملة لك. الجمل المعلّمة كتداخل مداخلات قصيرة: قلها بينما يوشك الآخر على الانتهاء. حافظ على نفس المسافة من الميكروفون، وسجّل في غرفة هادئة.",
  eH:"التصدير",eTxt:"السكربت (TXT)",eTxtT:"السكربت مع التوقيت (TXT)",eSp:"ملف متحدث (TXT)",eCsv:"الجدول (CSV)",eXlsx:"الجدول (Excel)",eCr:"استخدمه في مسجّل المكالمات",crH:"يفتح مسجّل المكالمات بهذا السكربت. ويصل الطرف الآخر تلقائيًا عند الاتصال.",csvH:"إذا ظهر العربي خطأ في ملف CSV فاستخدم ملف Excel.",ePdf:"طباعة أو حفظ PDF",pref:"بادئة اسم الملف",
+ vidH:"شاهد الشرح",vidP:"فيديو قصير مدته 40 ثانية.",
  back:"العودة إلى المحوّل"}};
 
 var $=function(i){return document.getElementById(i);};
@@ -187,6 +190,7 @@ function fillLang(){var s=$("lang"),keep=s.value;s.innerHTML="";LANGS.forEach(fu
 function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
  var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
  var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ var vf=$("vidFrame");if(vf){var vs="https://www.youtube-nocookie.com/embed/"+(L==="ar"?"HcElZMpxCJ0":"FjP1tCo9ZT0")+"?rel=0";if(vf.getAttribute("src")!==vs)vf.setAttribute("src",vs);}
  $("topic").placeholder=x.topicPh;$("cpB").textContent=x.cp;$("rehB").textContent=x.rehearse;fillLang();renderAll();}
 $("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
 /* tabs */
