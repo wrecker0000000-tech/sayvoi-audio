@@ -49,6 +49,7 @@
 .dc .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
 .dc .pill.ok{background:#2e9e57}.dc .pill.warn{background:#d98a00}.dc .pill.bad{background:#d93025}.dc .pill.info{background:#6b7280}
 .dc canvas.sp{width:100%;max-width:760px;height:260px;display:block;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:8px 0}
+.dc .g2z{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .dc .hide{display:none}
 .dc .prog{height:10px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:10px 0}.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
 </style>
@@ -61,10 +62,12 @@
 <article class="dc">
 <button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
 <h1 data-i="h1"></h1><p data-i="lead"></p><div class="note" data-i="beta"></div>
-<div class="drop" id="drop"><p data-i="drop"></p><input type="file" id="fin" multiple accept="audio/*,.wav,.flac,.mp3,.m4a,.ogg,.aac,.zip" style="display:none"><div class="btns" style="justify-content:center"><button class="b" id="pickB" type="button" data-i="pick"></button></div></div>
+<div class="g2z"><div class="drop" id="drop"><b data-i="dropCur"></b><p id="curN" class="num"></p><input type="file" id="fin" multiple accept="audio/*,.wav,.flac,.mp3,.m4a,.ogg,.aac,.zip" style="display:none"><div class="btns" style="justify-content:center"><button class="b" id="pickB" type="button" data-i="pick"></button></div></div>
+<div class="drop" id="drop2"><b data-i="dropRef"></b><p data-i="refHint" style="font-size:.9em;opacity:.8"></p><p id="refN" class="num"></p><input type="file" id="fin2" multiple accept="audio/*,.wav,.flac,.mp3,.m4a,.ogg,.aac,.zip" style="display:none"><div class="btns" style="justify-content:center"><button class="b sec" id="pick2B" type="button" data-i="pick"></button></div></div></div>
+<div class="btns"><button class="b" id="goB" type="button" data-i="run" disabled></button><button class="b sec" id="rstB" type="button" data-i="reset"></button></div>
 <div class="prog hide" id="pg"><i id="pgi"></i></div><p id="pgt" class="hide"></p>
 <div id="out" class="hide">
-<div class="cards"><div><span data-i="cF"></span><b id="cF">0</b></div><div><span data-i="cS"></span><b id="cS">0</b></div><div><span data-i="cD"></span><b id="cD">0</b></div><div><span data-i="cU"></span><b id="cU">0</b></div></div>
+<div class="cards"><div><span data-i="cF"></span><b id="cF">0</b></div><div><span data-i="cS"></span><b id="cS">0</b></div><div><span data-i="cD"></span><b id="cD">0</b></div><div><span data-i="cX"></span><b id="cX">0</b></div><div><span data-i="cU"></span><b id="cU">0</b></div></div>
 <div class="btns"><button class="b sec" id="xC" type="button" data-i="expC"></button><button class="b sec" id="xX" type="button" data-i="expX"></button></div>
 <div class="tw"><table class="tt" id="tt"></table></div>
 <h2 data-i="hSel"></h2><canvas class="sp" id="sp" width="760" height="260"></canvas><p id="selTxt"></p>
@@ -80,10 +83,10 @@
 var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"Recording Authenticity Checker",lead:"Find recordings that are not what they claim to be: WAV files converted from MP3, audio stretched from a low sample rate, reduced bit depth, and copies of the same recording submitted twice.",
  beta:"Private test page. These are strong signs, not proof. A real recording made through a phone app or a Bluetooth device can show the same signs. Everything runs in your browser and nothing is uploaded.",
- drop:"Choose audio files or a ZIP file",pick:"Choose files",run:"Start",busy:"Checking",of:"of",
+ dropCur:"Files to check",dropRef:"Earlier files to compare against (optional)",refHint:"For example an earlier delivery or another participant. New files are checked against them.",reset:"Start over",nFiles:"{N} files selected",srcCol:"Source",refTag:"Reference",scopeC:"Within the new files",scopeX:"New file and reference",scopeR:"Within the reference",cX:"Matches with reference",pick:"Choose files",run:"Start",busy:"Checking",of:"of",
  cF:"Files",cS:"Suspicious",cD:"Duplicate pairs",cU:"Not judged",
  th:"#,File,Rate,Bits,Bandwidth,Result,Copies",
- tp:"File A,File B,Similarity,Overlap,Type",
+ tp:"File A,File B,Similarity,Overlap,Type,Scope",
  hPairs:"Copies and near-duplicates",hSel:"Spectrum of the selected file",noPairs:"No copies found.",
  ok:"Looks genuine",lossy:"Lowpass near {F} kHz: typical of MP3 or AAC conversion",up:"Looks upsampled from about {F} kHz",bits:"Effective bit depth is {E} (file says {B})",lossyFmt:"This is already a lossy format",nosig:"Not enough signal to judge",
  cutT:"Sharp cut near {F} kHz (a low-bandwidth source)",bwFull:"Full",kHz:"kHz",
@@ -98,10 +101,10 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
 ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"فاحص أصالة التسجيلات",lead:"اعثر على تسجيلات ليست كما تدّعي: ملفات WAV محوّلة من MP3، وصوت ممدود من معدل عينات منخفض، وعمق بت مخفّض، ونسخ من التسجيل نفسه سُلّمت مرتين.",
  beta:"صفحة تجريبية خاصة. هذه مؤشرات قوية وليست دليلًا قاطعًا. فقد يظهر التسجيل الحقيقي المأخوذ عبر تطبيق هاتف أو جهاز بلوتوث بالعلامات نفسها. كل شيء يعمل داخل متصفحك ولا يُرفع شيء.",
- drop:"اختر ملفات صوتية أو ملف ZIP",pick:"اختر الملفات",run:"ابدأ",busy:"جارٍ الفحص",of:"من",
+ dropCur:"الملفات المراد فحصها",dropRef:"ملفات سابقة للمقارنة (اختياري)",refHint:"مثل تسليم سابق أو مشارك آخر. تُقارَن الملفات الجديدة بها.",reset:"ابدأ من جديد",nFiles:"تم اختيار {N} ملف",srcCol:"المصدر",refTag:"مرجع",scopeC:"داخل الملفات الجديدة",scopeX:"ملف جديد ومرجع",scopeR:"داخل المرجع",cX:"تطابق مع المرجع",pick:"اختر الملفات",run:"ابدأ",busy:"جارٍ الفحص",of:"من",
  cF:"الملفات",cS:"مشبوه",cD:"أزواج مكررة",cU:"لم يُحكم عليه",
  th:"#,الملف,المعدل,البت,عرض الطيف,النتيجة,النسخ",
- tp:"الملف أ,الملف ب,التشابه,التداخل,النوع",
+ tp:"الملف أ,الملف ب,التشابه,التداخل,النوع,النطاق",
  hPairs:"النسخ والمتشابهات",hSel:"طيف الملف المحدد",noPairs:"لم يُعثر على نسخ.",
  ok:"يبدو أصليًا",lossy:"قطع عند نحو {F} كيلوهرتز: مألوف في تحويل MP3 أو AAC",up:"يبدو ممدودًا من نحو {F} كيلوهرتز",bits:"عمق البت الفعلي {E} (والملف يعلن {B})",lossyFmt:"هذه صيغة مضغوطة أصلًا",nosig:"الإشارة لا تكفي للحكم",
  cutT:"قطع حاد قرب {F} كيلوهرتز (مصدر محدود النطاق)",bwFull:"كامل",kHz:"كيلوهرتز",
@@ -194,11 +197,13 @@ function findPairs(){var idx={},i,f,out=[];
  return out;}
 /* run */
 function addIndex(){var idx=window.__idx={};}
-async function handleFiles(list){if(running)return;running=true;res=[];pairs=[];sel=-1;$("out").classList.add("hide");$("pg").classList.remove("hide");$("pgt").classList.remove("hide");
+async function handleFiles(listC,listR){if(running)return;running=true;$("goB").disabled=true;res=[];pairs=[];sel=-1;$("out").classList.add("hide");$("pg").classList.remove("hide");$("pgt").classList.remove("hide");
  var items=[],x=t();
- for(var i=0;i<list.length;i++){var f=list[i];if(/\.zip$/i.test(f.name)){await loadZip();var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&/\.(wav|flac|mp3|m4a|ogg|aac|opus|wma)$/i.test(p)&&p.indexOf("__MACOSX")<0)items.push({name:p.split("/").pop(),zip:e});});}else items.push({name:f.name,file:f});}
+ [[listC,0],[listR,1]].forEach(function(g){g[0].forEach(function(f){f.__g=g[1];});});
+ var all=listC.concat(listR);
+ for(var i=0;i<all.length;i++){var f=all[i],grp=f.__g;if(/\.zip$/i.test(f.name)){await loadZip();var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&/\.(wav|flac|mp3|m4a|ogg|aac|opus|wma)$/i.test(p)&&p.indexOf("__MACOSX")<0)items.push({name:p.split("/").pop(),zip:e,grp:grp,src:f.name});});}else items.push({name:f.name,file:f,grp:grp,src:""});}
  for(var k=0;k<items.length;k++){var it=items[k];$("pgi").style.width=(k/items.length*100)+"%";$("pgt").textContent=t().busy+" "+(k+1)+" "+t().of+" "+items.length+" · "+it.name;await new Promise(function(r){setTimeout(r,0);});
-  var ab=it.file?await it.file.arrayBuffer():await it.zip.async("arraybuffer"),r={name:it.name,size:ab.byteLength,cls:"info",txt:"",bw:"–",rate:"–",bits:"–"};
+  var ab=it.file?await it.file.arrayBuffer():await it.zip.async("arraybuffer"),r={name:it.name,size:ab.byteLength,grp:it.grp,src:it.src,cls:"info",txt:"",bw:"–",rate:"–",bits:"–"};
   try{var u8=new Uint8Array(ab),h=parseHeader(u8,it.name),eb=effBits(u8,h),dec;r.rate=h.rate||"–";r.bits=eb?(eb.eff+"/"+eb.file):(h.bits||"–");
    var mini=h.kind==="wav"&&(h.tag===1||h.tag===3)?miniWav(u8,h,60):null;
    if(mini)dec=await decode(mini,h.rate);else dec=await decode(ab.slice(0),h.rate);
@@ -209,7 +214,7 @@ async function handleFiles(list){if(running)return;running=true;res=[];pairs=[];
   res.push(r);ab=null;}
  /* index for pairs */
  pairs=findPairsFast();
- $("pgi").style.width="100%";$("pg").classList.add("hide");$("pgt").classList.add("hide");running=false;$("out").classList.remove("hide");render();}
+ $("pgi").style.width="100%";$("pg").classList.add("hide");$("pgt").classList.add("hide");running=false;upd();$("out").classList.remove("hide");render();}
 function findPairsFast(){var idx={},order=[];res.forEach(function(r,fi){if(!r.fp||!r.fp.length)return;order.push(fi);});var out=[];
  order.forEach(function(A){var ra=res[A],votes={};
   for(var f=0;f<ra.fp.length;f++){if(!ra.act[f])continue;var v=ra.fp[f],ks=[v&255,256+(v>>8)];for(var q=0;q<2;q++){var lst=idx[ks[q]];if(!lst||lst.length>800)continue;for(var j=0;j<lst.length;j++){var o=lst[j];var key=o[0]+"|"+(f-o[1]);votes[key]=(votes[key]||0)+1;}}}
@@ -222,10 +227,10 @@ function render(){var x=t();if(!res.length)return;var tt=$("tt"),h=x.th.split(",
  pairs.forEach(function(p){(copies[p.a]=copies[p.a]||[]).push(p.b);(copies[p.b]=copies[p.b]||[]).push(p.a);});
  res.forEach(function(r,i){if(r.cls==="warn"||r.cls==="bad")sus++;if(r.cls==="info")unj++;var cp=copies[i]?copies[i].map(function(j){return esc(res[j].name);}).join(", "):"–";
   var txt=r.txt;if(r.kind==="up"||r.kind==="lossy"||r.kind==="cut"||(r.eb&&r.kind&&r.kind.indexOf("bits")>=0)){/* re-render localized */txt=localText(r);}
-  s+='<tr class="clk'+(i===sel?" sel":"")+'" data-i="'+i+'"><td class="num">'+(i+1)+"</td><td dir=\"auto\">"+esc(r.name)+'</td><td class="num">'+r.rate+'</td><td class="num">'+r.bits+'</td><td class="num">'+r.bw+'</td><td><span class="pill '+r.cls+'">'+esc(txt)+"</span></td><td dir=\"auto\">"+cp+"</td></tr>";});
- tt.innerHTML=s;$("cF").textContent=res.length;$("cS").textContent=sus;$("cD").textContent=pairs.length;$("cU").textContent=unj;
+  var srcTxt=(r.grp?'<span class="pill info">'+t().refTag+"</span> ":"")+esc(r.src||"");s+='<tr class="clk'+(i===sel?" sel":"")+'" data-i="'+i+'"><td class="num">'+(i+1)+"</td><td dir=\"auto\">"+esc(r.name)+(srcTxt?'<br><small>'+srcTxt+"</small>":"")+'</td><td class="num">'+r.rate+'</td><td class="num">'+r.bits+'</td><td class="num">'+r.bw+'</td><td><span class="pill '+r.cls+'">'+esc(txt)+"</span></td><td dir=\"auto\">"+cp+"</td></tr>";});
+ tt.innerHTML=s;$("cF").textContent=res.length;var np=pairs.filter(function(p){return !(res[p.a].grp&&res[p.b].grp);}),nx=pairs.filter(function(p){return !!res[p.a].grp!==!!res[p.b].grp;});$("cS").textContent=sus;$("cD").textContent=np.length;$("cX").textContent=nx.length;$("cU").textContent=unj;
  var pt=$("tp"),ph=x.tp.split(","),ps="<tr>"+ph.map(function(c){return "<th>"+c+"</th>";}).join("")+"</tr>";
- if(!pairs.length)ps+='<tr><td colspan="5">'+x.noPairs+"</td></tr>";pairs.forEach(function(p){ps+="<tr><td dir=\"auto\">"+esc(res[p.a].name)+"</td><td dir=\"auto\">"+esc(res[p.b].name)+'</td><td class="num">'+Math.round(p.sim*100)+'%</td><td class="num">'+(Math.round(p.ov*10)/10)+" s</td><td>"+(p.same?x.same:x.mod)+"</td></tr>";});pt.innerHTML=ps;drawSel();}
+ if(!pairs.length)ps+='<tr><td colspan="6">'+x.noPairs+"</td></tr>";pairs.forEach(function(p){var ga=!!res[p.a].grp,gb=!!res[p.b].grp,sc=ga&&gb?x.scopeR:(ga!==gb?x.scopeX:x.scopeC);ps+="<tr"+(ga&&gb?' style="opacity:.55"':"")+"><td dir=\"auto\">"+esc(res[p.a].name)+"</td><td dir=\"auto\">"+esc(res[p.b].name)+'</td><td class="num">'+Math.round(p.sim*100)+'%</td><td class="num">'+(Math.round(p.ov*10)/10)+" s</td><td>"+(p.same?x.same:x.mod)+"</td><td>"+sc+"</td></tr>";});pt.innerHTML=ps;drawSel();}
 function localText(r){var x=t(),parts=[];if(r.kind&&r.kind.indexOf("up")===0)parts.push(x.up.replace("{F}",((r.upS||r.cut)+100)*2/1000));else if(r.kind&&(r.kind.indexOf("lossy")===0))parts.push(x.lossy.replace("{F}",Math.round(r.cut/100)/10));else if(r.kind&&r.kind.indexOf("cut")===0)parts.push(x.cutT.replace("{F}",Math.round(r.cut/100)/10));
  if(r.kind&&r.kind.indexOf("bits")>=0&&r.eb)parts.push(x.bits.replace("{E}",r.eb.eff).replace("{B}",r.eb.file));return parts.join(" · ")||r.txt;}
 function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[m];});}
@@ -237,20 +242,24 @@ function drawSel(){var c=$("sp"),g=c.getContext("2d"),w=c.width,h=c.height;g.cle
  if(r.cut){var xc=r.cut/maxHz*(w-40)+30;g.strokeStyle="#d93025";g.setLineDash([6,4]);g.beginPath();g.moveTo(xc,10);g.lineTo(xc,h-24);g.stroke();g.setLineDash([]);g.fillStyle="#d93025";g.textAlign="left";g.fillText(Math.round(r.cut/100)/10+" kHz",xc+4,22);}
  $("selTxt").textContent=r.name;}
 /* io */
-$("pickB").addEventListener("click",function(){$("fin").click();});
-$("fin").addEventListener("change",function(){if(this.files.length)handleFiles(Array.prototype.slice.call(this.files));});
-["dragover","dragenter"].forEach(function(ev){$("drop").addEventListener(ev,function(e){e.preventDefault();});});
-$("drop").addEventListener("drop",function(e){e.preventDefault();if(e.dataTransfer.files.length)handleFiles(Array.prototype.slice.call(e.dataTransfer.files));});
+var curF=[],refF=[];
+function upd(){$("curN").textContent=curF.length?t().nFiles.replace("{N}",curF.length):"";$("refN").textContent=refF.length?t().nFiles.replace("{N}",refF.length):"";$("goB").disabled=!curF.length||running;}
+function addTo(arr,files){Array.prototype.slice.call(files).forEach(function(f){arr.push(f);});upd();}
+$("pickB").addEventListener("click",function(){$("fin").click();});$("pick2B").addEventListener("click",function(){$("fin2").click();});
+$("fin").addEventListener("change",function(){addTo(curF,this.files);this.value="";});$("fin2").addEventListener("change",function(){addTo(refF,this.files);this.value="";});
+[["drop",curF],["drop2",refF]].forEach(function(z){var el=$(z[0]);["dragover","dragenter"].forEach(function(ev){el.addEventListener(ev,function(e){e.preventDefault();});});el.addEventListener("drop",function(e){e.preventDefault();addTo(z[1],e.dataTransfer.files);});});
+$("goB").addEventListener("click",function(){if(running||!curF.length)return;handleFiles(curF.slice(),refF.slice());});
+$("rstB").addEventListener("click",function(){if(running)return;curF=[];refF=[];res=[];pairs=[];sel=-1;$("out").classList.add("hide");upd();});
 function loadZip(){return new Promise(function(r){if(window.JSZip)return r();var s=document.createElement("script");s.src="/vendor/jszip.min.js";s.onload=r;document.head.appendChild(s);});}
 function dl(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},2000);}
 function rowsOf(){var cp={};pairs.forEach(function(p){(cp[p.a]=cp[p.a]||[]).push(res[p.b].name+" ("+Math.round(p.sim*100)+"%)");(cp[p.b]=cp[p.b]||[]).push(res[p.a].name+" ("+Math.round(p.sim*100)+"%)");});
- var o=[["file","sample_rate","bits_effective_over_declared","bandwidth","status","result","copies"]];res.forEach(function(r,i){o.push([r.name,r.rate,r.bits,r.bw,r.cls,localText(r)||r.txt,(cp[i]||[]).join("; ")]);});return o;}
+ var o=[["file","group","source_zip","sample_rate","bits_effective_over_declared","bandwidth","status","result","copies"]];res.forEach(function(r,i){o.push([r.name,r.grp?"reference":"new",r.src||"",r.rate,r.bits,r.bw,r.cls,localText(r)||r.txt,(cp[i]||[]).join("; ")]);});return o;}
 function cq(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
 $("xC").addEventListener("click",function(){dl(new Blob(["﻿"+rowsOf().map(function(r){return r.map(cq).join(",");}).join("\n")],{type:"text/csv;charset=utf-8"}),"authenticity_results.csv");});
-$("xX").addEventListener("click",function(){function go(){var ws=XLSX.utils.aoa_to_sheet(rowsOf());ws["!cols"]=[{wch:36},{wch:12},{wch:14},{wch:12},{wch:10},{wch:60},{wch:50}];var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Results");dl(new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"authenticity_results.xlsx");}
+$("xX").addEventListener("click",function(){function go(){var ws=XLSX.utils.aoa_to_sheet(rowsOf());ws["!cols"]=[{wch:36},{wch:10},{wch:24},{wch:12},{wch:14},{wch:12},{wch:10},{wch:60},{wch:50}];var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Results");dl(new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}),"authenticity_results.xlsx");}
  if(window.XLSX)go();else{var s=document.createElement("script");s.src="/vendor/xlsx.full.min.js";s.onload=go;document.head.appendChild(s);}});
 applyLang();
-window.__au={getRes:function(){return {res:res.map(function(r){return {name:r.name,cls:r.cls,txt:localText(r)||r.txt,bw:r.bw,rate:r.rate,bits:r.bits,cut:r.cut};}),pairs:pairs.map(function(p){return {a:res[p.a].name,b:res[p.b].name,sim:p.sim,ov:p.ov,same:p.same};})};}};
+window.__au={getRes:function(){return {res:res.map(function(r){return {grp:r.grp,src:r.src,name:r.name,cls:r.cls,txt:localText(r)||r.txt,bw:r.bw,rate:r.rate,bits:r.bits,cut:r.cut};}),pairs:pairs.map(function(p){return {ga:res[p.a].grp,gb:res[p.b].grp,a:res[p.a].name,b:res[p.b].name,sim:p.sim,ov:p.ov,same:p.same};})};}};
 })();
 </script>
 </body>
