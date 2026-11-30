@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Check whether WAV recordings are genuine: detect files converted from MP3 or upsampled from a lower sample rate, fake bit depth, and duplicate or near-duplicate recordings, also against earlier batches. Free, runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://convert.sayvoi.com/authenticity-check/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sayvoi">
+<meta property="og:title" content="Recording Authenticity Checker">
+<meta property="og:description" content="Check whether WAV recordings are genuine: detect files converted from MP3 or upsampled from a lower sample rate, fake bit depth, and duplicate or near-duplicate recordings, also against earlier batches. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:url" content="https://convert.sayvoi.com/authenticity-check/">
+<meta property="og:image" content="https://convert.sayvoi.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Recording Authenticity Checker | Sayvoi</title>
+<title>Recording Authenticity Checker: Detect Fake WAV and Duplicate Recordings | Sayvoi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
@@ -46,7 +53,7 @@
 .dc table.tt th,.dc table.tt td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px;vertical-align:top;text-align:start}
 .dc table.tt tr.clk{cursor:pointer}.dc table.tt tr.clk:hover{background:rgba(124,77,255,.08)}.dc table.tt tr.sel{background:rgba(124,77,255,.16)}
 .dc .tw{overflow-x:auto}.dc .num{direction:ltr;white-space:nowrap}
-.dc .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
+.dc .pill{display:inline-block;white-space:normal;max-width:380px;line-height:1.5;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
 .dc .pill.ok{background:#2e9e57}.dc .pill.warn{background:#d98a00}.dc .pill.bad{background:#d93025}.dc .pill.info{background:#6b7280}
 .dc canvas.sp{width:100%;max-width:760px;height:260px;display:block;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:8px 0}
 .dc .g2z{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -82,7 +89,7 @@
 (function(){
 var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"Recording Authenticity Checker",lead:"Find recordings that are not what they claim to be: WAV files converted from MP3, audio stretched from a low sample rate, reduced bit depth, and copies of the same recording submitted twice.",
- beta:"Private test page. These are strong signs, not proof. A real recording made through a phone app or a Bluetooth device can show the same signs. Everything runs in your browser and nothing is uploaded.",
+ beta:"These are strong signs, not proof. A real recording made through a phone app or a Bluetooth device can show the same signs. Everything runs in your browser and nothing is uploaded.",
  dropCur:"Files to check",dropRef:"Earlier files to compare against (optional)",refHint:"For example an earlier delivery or another participant. New files are checked against them.",reset:"Start over",nFiles:"{N} files selected",srcCol:"Source",refTag:"Reference",scopeC:"Within the new files",scopeX:"New file and reference",scopeR:"Within the reference",cX:"Matches with reference",pick:"Choose files",run:"Start",busy:"Checking",of:"of",
  cF:"Files",cS:"Suspicious",cD:"Duplicate pairs",cU:"Not judged",
  th:"#,File,Rate,Bits,Bandwidth,Result,Copies",
@@ -100,7 +107,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  h2n:"How it works",back:"Back to the converter"},
 ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"فاحص أصالة التسجيلات",lead:"اعثر على تسجيلات ليست كما تدّعي: ملفات WAV محوّلة من MP3، وصوت ممدود من معدل عينات منخفض، وعمق بت مخفّض، ونسخ من التسجيل نفسه سُلّمت مرتين.",
- beta:"صفحة تجريبية خاصة. هذه مؤشرات قوية وليست دليلًا قاطعًا. فقد يظهر التسجيل الحقيقي المأخوذ عبر تطبيق هاتف أو جهاز بلوتوث بالعلامات نفسها. كل شيء يعمل داخل متصفحك ولا يُرفع شيء.",
+ beta:"هذه مؤشرات قوية وليست دليلًا قاطعًا. فقد يظهر التسجيل الحقيقي المأخوذ عبر تطبيق هاتف أو جهاز بلوتوث بالعلامات نفسها. كل شيء يعمل داخل متصفحك ولا يُرفع شيء.",
  dropCur:"الملفات المراد فحصها",dropRef:"ملفات سابقة للمقارنة (اختياري)",refHint:"مثل تسليم سابق أو مشارك آخر. تُقارَن الملفات الجديدة بها.",reset:"ابدأ من جديد",nFiles:"تم اختيار {N} ملف",srcCol:"المصدر",refTag:"مرجع",scopeC:"داخل الملفات الجديدة",scopeX:"ملف جديد ومرجع",scopeR:"داخل المرجع",cX:"تطابق مع المرجع",pick:"اختر الملفات",run:"ابدأ",busy:"جارٍ الفحص",of:"من",
  cF:"الملفات",cS:"مشبوه",cD:"أزواج مكررة",cU:"لم يُحكم عليه",
  th:"#,الملف,المعدل,البت,عرض الطيف,النتيجة,النسخ",
