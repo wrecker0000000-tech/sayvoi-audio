@@ -81,6 +81,7 @@
 <h2 data-i="hPairs"></h2><div class="tw"><table class="tt" id="tp"></table></div>
 </div>
 <h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li><li data-h="n5"></li></ul>
+<section class="vd" style="margin:26px 0 8px;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:18px"><h2 data-i="vidH" style="margin:0 0 6px;font-size:20px"></h2><p data-i="vidP" style="margin:0 0 12px;opacity:.85"></p><div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe id="vidFrame" title="Sayvoi authenticity checker guide" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>
 <p style="margin-top:22px"><a href="/" data-i="back"></a></p>
 </article>
 <footer id="foot"></footer>
@@ -89,6 +90,7 @@
 (function(){
 var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"Recording Authenticity Checker",lead:"Find recordings that are not what they claim to be: WAV files converted from MP3, audio stretched from a low sample rate, reduced bit depth, and copies of the same recording submitted twice.",
+ vidH:"Watch: how it works",vidP:"A 40-second video guide.",
  beta:"These are strong signs, not proof. A real recording made through a phone app or a Bluetooth device can show the same signs. Everything runs in your browser and nothing is uploaded.",
  dropCur:"Files to check",dropRef:"Earlier files to compare against (optional)",refHint:"For example an earlier delivery or another participant. New files are checked against them.",reset:"Start over",nFiles:"{N} files selected",srcCol:"Source",refTag:"Reference",scopeC:"Within the new files",scopeX:"New file and reference",scopeR:"Within the reference",cX:"Matches with reference",pick:"Choose files",run:"Start",busy:"Checking",of:"of",
  cF:"Files",cS:"Suspicious",cD:"Duplicate pairs",cU:"Not judged",
@@ -107,6 +109,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  h2n:"How it works",back:"Back to the converter"},
 ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  h1:"فاحص أصالة التسجيلات",lead:"اعثر على تسجيلات ليست كما تدّعي: ملفات WAV محوّلة من MP3، وصوت ممدود من معدل عينات منخفض، وعمق بت مخفّض، ونسخ من التسجيل نفسه سُلّمت مرتين.",
+ vidH:"شاهد الشرح",vidP:"فيديو قصير مدته 40 ثانية.",
  beta:"هذه مؤشرات قوية وليست دليلًا قاطعًا. فقد يظهر التسجيل الحقيقي المأخوذ عبر تطبيق هاتف أو جهاز بلوتوث بالعلامات نفسها. كل شيء يعمل داخل متصفحك ولا يُرفع شيء.",
  dropCur:"الملفات المراد فحصها",dropRef:"ملفات سابقة للمقارنة (اختياري)",refHint:"مثل تسليم سابق أو مشارك آخر. تُقارَن الملفات الجديدة بها.",reset:"ابدأ من جديد",nFiles:"تم اختيار {N} ملف",srcCol:"المصدر",refTag:"مرجع",scopeC:"داخل الملفات الجديدة",scopeX:"ملف جديد ومرجع",scopeR:"داخل المرجع",cX:"تطابق مع المرجع",pick:"اختر الملفات",run:"ابدأ",busy:"جارٍ الفحص",of:"من",
  cF:"الملفات",cS:"مشبوه",cD:"أزواج مكررة",cU:"لم يُحكم عليه",
@@ -130,6 +133,7 @@ function t(){return T[L];}
 var res=[],pairs=[],sel=-1,running=false,ctxs={};
 function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
  var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
+ var vf=$("vidFrame");if(vf){var vs="https://www.youtube-nocookie.com/embed/"+(L==="ar"?"EcfoLRj7bbY":"HYgLl4UKnkQ")+"?rel=0";if(vf.getAttribute("src")!==vs)vf.setAttribute("src",vs);}
  var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];render();}
 $("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
 /* FFT */
