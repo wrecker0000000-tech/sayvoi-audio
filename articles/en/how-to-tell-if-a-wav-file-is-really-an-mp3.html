@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Tell if a WAV File Is Really a Converted MP3 | Sayvoi</title>
+<meta name="description" content="A WAV file can hide an MP3 or a low sample rate recording. Learn the signs, such as a sharp cut in high frequencies, and check many files free in your browser.">
+<link rel="canonical" href="https://convert.sayvoi.com/articles/en/how-to-tell-if-a-wav-file-is-really-an-mp3.html">
+<link rel="alternate" hreflang="ar" href="https://convert.sayvoi.com/articles/ar/how-to-tell-if-a-wav-file-is-really-an-mp3.html">
+<link rel="alternate" hreflang="en" href="https://convert.sayvoi.com/articles/en/how-to-tell-if-a-wav-file-is-really-an-mp3.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Sayvoi">
+<meta property="og:title" content="How to Tell if a WAV File Is Really a Converted MP3">
+<meta property="og:description" content="A WAV file can hide an MP3 or a low sample rate recording. Learn the signs, such as a sharp cut in high frequencies, and check many files free in your browser.">
+<meta property="og:url" content="https://convert.sayvoi.com/articles/en/how-to-tell-if-a-wav-file-is-really-an-mp3.html">
+<meta property="og:image" content="https://convert.sayvoi.com/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Tell if a WAV File Is Really a Converted MP3", "description": "A WAV file can hide an MP3 or a low sample rate recording. Learn the signs, such as a sharp cut in high frequencies, and check many files free in your browser.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "inLanguage": "en", "author": {"@type": "Organization", "name": "Sayvoi"}, "publisher": {"@type": "Organization", "name": "Sayvoi"}, "mainEntityOfPage": "https://convert.sayvoi.com/articles/en/how-to-tell-if-a-wav-file-is-really-an-mp3.html"}</script>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top"><a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/script-video/">Script to video</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/" class="on">Articles</a><a href="/about.html">About</a></nav>
+<article>
+<h1>How to Tell if a WAV File Is Really a Converted MP3</h1>
+<p class="meta">Last updated: November 30, 2026</p>
+
+
+<p>In voice data projects, the client often asks for real WAV recordings. But a WAV file only tells you the container. Someone can record an MP3, convert it to WAV, and send it. The file opens normally, yet the quality was already lost.</p>
+<h2>The main sign: a sharp cut in high frequencies</h2>
+<p>A real recording at 44100 Hz usually carries sound up to about 20 kHz. MP3 compression removes the high frequencies, often around 16 kHz or lower. When you look at the spectrum, a converted file stops suddenly at one frequency, and above it there is almost nothing.</p>
+<h2>Upsampled files</h2>
+<p>A recording made at 8000 or 16000 Hz and later changed to 44100 Hz has the same problem: the sound stops at half of the original rate (4 kHz or 8 kHz). The file says 44100 Hz, but the information is not there.</p>
+<h2>Fake bit depth</h2>
+<p>A 16-bit file can be an 8-bit recording padded with zeros. The checker looks at the lowest bits of the samples and reports the effective bit depth.</p>
+<h2>What the authenticity checker does</h2>
+<ul>
+<li>Reads many WAV files, or a ZIP, and shows a clear green, orange or red result for each.</li>
+<li>Shows the frequency where the sound stops, the sample rate and the effective bit depth.</li>
+<li>Draws the spectrum of the selected file so you can see the cut yourself.</li>
+<li>Exports the table to CSV or Excel.</li>
+</ul>
+<h2>Strong sign, not proof</h2>
+<p>Some phone apps, Bluetooth headsets and phone calls also cut high frequencies on a genuine recording. So an orange result is a reason to ask the participant about the device and the app, not a reason to reject the file at once.</p>
+<h2>Good to know</h2>
+<ul>
+<li>Only the first 60 seconds of each file are analyzed.</li>
+<li>MP3, M4A and OGG are lossy by nature, so they are only marked as such. FLAC gets a full check.</li>
+<li>Everything runs in your browser and nothing is uploaded.</li>
+</ul>
+
+<div class="cta"><p>Check WAV files for signs of conversion. Free, and nothing is uploaded.</p><a class="btn" href="/authenticity-check/">Open the authenticity checker</a></div>
+<div class="related"><h2>Keep reading</h2><div class="cards"><a class="card" href="lossless-vs-lossy-audio.html"><b>Lossless vs Lossy Audio: When Does the Difference Matter?</b><span>What is the difference between lossy and lossless audio compression? What is actually removed, how much space it saves, and when you need a pristine copy.</span></a><a class="card" href="bit-depth-16-24-32.html"><b>Bit Depth Explained: 16-bit vs 24-bit vs 32-bit Float</b><span>What bit depth really changes in a recording, how much file size it adds, and which one to choose for speech, music and project delivery.</span></a><a class="card" href="mp3-to-wav.html"><b>How to Convert MP3 to WAV, and When You Should</b><span>Why people convert MP3 to WAV, what it does and does not change, how big the files get, and how to do it for free in your browser.</span></a></div></div>
+<p style="margin-top:22px"><a href="/articles/">All articles</a></p>
+</article>
+<footer>
+<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p>
+<p>support@sayvoi.com · hafezseo@gmail.com</p>
+<p>© 2026 Sayvoi</p>
+</footer>
+</div>
+</body>
+</html>
