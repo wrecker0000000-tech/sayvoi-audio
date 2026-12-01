@@ -87,6 +87,7 @@
 <h3 data-i="hList"></h3><div id="clk" class="btns"></div>
 </div>
 <h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li></ul>
+<section class="vd" style="margin:26px 0 8px;padding:18px;border:1px solid rgba(128,128,128,.35);border-radius:18px"><h2 data-i="vidH" style="margin:0 0 6px;font-size:20px"></h2><p data-i="vidP" style="margin:0 0 12px;opacity:.85"></p><div style="position:relative;width:100%;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000"><iframe id="vidFrame" title="Sayvoi audio spot healing guide" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div></section>
 <p data-h="xl"></p>
 <p style="margin-top:22px"><a href="/" data-i="back"></a></p>
 </article>
@@ -107,6 +108,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  hint:"Drag on the spectrogram to select a spot. A very short selection is repaired in the time domain, a selection in a band is filled from the sound around it, and a band across the whole file is reduced (for whistles and hum).",
  hList:"Sounds found (press to go to it)",none:"Nothing found in this file.",selNone:"No selection",
  done:"Done",fixedMsg:"Repaired {N} spots",s:"s",
+ vidH:"Watch: how it works",vidP:"A 40-second video guide.",
  xl:"Only want to check, without changing any file? Open the <a href=\"/mouth-sounds/\">mouth sound checker</a>.",
  n1:"<strong>Clicks and lip smacks:</strong> the damaged samples are replaced by a prediction made from the sound before and after the spot.",
  n2:"<strong>Bumps and larger spots:</strong> the selected band is rebuilt from the frequencies in the frames around it.",
@@ -126,6 +128,7 @@ ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/"
  hint:"اسحب على الطيف لتحديد موضع. التحديد القصير جدًا يُصلح في المجال الزمني، والتحديد في نطاق ترددي يُملأ من الصوت المحيط، والنطاق الممتد على الملف كله يُخفَّض (للصفير والطنين).",
  hList:"الأصوات المكتشفة (اضغط للانتقال إليها)",none:"لم يُعثر على شيء في هذا الملف.",selNone:"لا تحديد",
  done:"تم",fixedMsg:"تم إصلاح {N} موضع",s:"ث",
+ vidH:"شاهد الشرح",vidP:"فيديو قصير مدته 40 ثانية.",
  xl:"تريد الفحص فقط دون تغيير أي ملف؟ افتح <a href=\"/mouth-sounds/\">فاحص أصوات الفم</a>.",
  n1:"<strong>النقرات ومصمصة الشفاه:</strong> تُستبدل العينات التالفة بتوقع مبني على الصوت قبل الموضع وبعده.",
  n2:"<strong>النبضات والمواضع الأكبر:</strong> يُعاد بناء النطاق المحدد من الترددات في الإطارات المحيطة.",
@@ -142,6 +145,7 @@ function msg(s){$("msg").textContent=s||"";}
 function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
  var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
  var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ var vf=$("vidFrame");if(vf){var vs="https://www.youtube-nocookie.com/embed/"+(L==="ar"?"f3qRL94YK34":"rKRcgvayV5g")+"?rel=0";if(vf.getAttribute("src")!==vs)vf.setAttribute("src",vs);}
  var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];upd();render();}
 $("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
 /* FFT */
