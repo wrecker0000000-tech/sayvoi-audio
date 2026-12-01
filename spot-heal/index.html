@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="Remove clicks, lip smacks, sudden bumps and whistles from audio by filling the damaged spot from the sound around it. Repair a whole ZIP of recordings at once, or select a spot on the spectrogram. Free, runs in your browser, nothing is uploaded.">
+<link rel="canonical" href="https://convert.sayvoi.com/spot-heal/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sayvoi">
+<meta property="og:title" content="Audio Spot Healing">
+<meta property="og:description" content="Remove clicks, lip smacks, sudden bumps and whistles from audio by filling the damaged spot from the sound around it. Repair a whole ZIP of recordings at once, or select a spot on the spectrogram. Free, runs in your browser, nothing is uploaded.">
+<meta property="og:url" content="https://convert.sayvoi.com/spot-heal/">
+<meta property="og:image" content="https://convert.sayvoi.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<title>Audio Spot Healing | Sayvoi</title>
+<title>Audio Spot Healing: Remove Clicks, Lip Smacks and Whistles from Recordings | Sayvoi</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/site.css">
 <style>
@@ -46,7 +53,7 @@
 .dc table.tt th,.dc table.tt td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px;vertical-align:top;text-align:start}
 .dc table.tt tr.clk{cursor:pointer}.dc table.tt tr.clk:hover{background:rgba(124,77,255,.08)}.dc table.tt tr.sel{background:rgba(124,77,255,.16)}
 .dc .tw{overflow-x:auto}.dc .num{direction:ltr;white-space:nowrap}
-.dc .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
+.dc .pill{display:inline-block;white-space:normal;max-width:380px;line-height:1.5;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
 .dc .pill.ok{background:#2e9e57}.dc .pill.warn{background:#d98a00}.dc .pill.bad{background:#d93025}.dc .pill.info{background:#6b7280}
 .dc canvas.sp{width:100%;max-width:760px;height:260px;display:block;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:8px 0}
 .dc .g2z{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
@@ -80,6 +87,7 @@
 <h3 data-i="hList"></h3><div id="clk" class="btns"></div>
 </div>
 <h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li></ul>
+<p data-h="xl"></p>
 <p style="margin-top:22px"><a href="/" data-i="back"></a></p>
 </article>
 <footer id="foot"></footer>
@@ -99,6 +107,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  hint:"Drag on the spectrogram to select a spot. A very short selection is repaired in the time domain, a selection in a band is filled from the sound around it, and a band across the whole file is reduced (for whistles and hum).",
  hList:"Sounds found (press to go to it)",none:"Nothing found in this file.",selNone:"No selection",
  done:"Done",fixedMsg:"Repaired {N} spots",s:"s",
+ xl:"Only want to check, without changing any file? Open the <a href=\"/mouth-sounds/\">mouth sound checker</a>.",
  n1:"<strong>Clicks and lip smacks:</strong> the damaged samples are replaced by a prediction made from the sound before and after the spot.",
  n2:"<strong>Bumps and larger spots:</strong> the selected band is rebuilt from the frequencies in the frames around it.",
  n3:"<strong>Whistles and hum:</strong> select the narrow band across the whole file and it is reduced by about 30 dB.",
@@ -117,6 +126,7 @@ ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/"
  hint:"اسحب على الطيف لتحديد موضع. التحديد القصير جدًا يُصلح في المجال الزمني، والتحديد في نطاق ترددي يُملأ من الصوت المحيط، والنطاق الممتد على الملف كله يُخفَّض (للصفير والطنين).",
  hList:"الأصوات المكتشفة (اضغط للانتقال إليها)",none:"لم يُعثر على شيء في هذا الملف.",selNone:"لا تحديد",
  done:"تم",fixedMsg:"تم إصلاح {N} موضع",s:"ث",
+ xl:"تريد الفحص فقط دون تغيير أي ملف؟ افتح <a href=\"/mouth-sounds/\">فاحص أصوات الفم</a>.",
  n1:"<strong>النقرات ومصمصة الشفاه:</strong> تُستبدل العينات التالفة بتوقع مبني على الصوت قبل الموضع وبعده.",
  n2:"<strong>النبضات والمواضع الأكبر:</strong> يُعاد بناء النطاق المحدد من الترددات في الإطارات المحيطة.",
  n3:"<strong>الصفير والطنين:</strong> حدّد النطاق الضيق الممتد على الملف كله ويُخفَّض بنحو 30 ديسيبل.",
