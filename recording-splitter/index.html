@@ -62,11 +62,11 @@
 <article class="dc">
 <button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
 <h1 data-i="h1"></h1><p data-i="lead"></p><div class="note" data-i="note"></div>
-<h3 data-i="aT"></h3><div class="btns"><button class="b sec" id="aB" type="button" data-i="aP"></button><span id="aN" class="num"></span></div><input type="file" id="aIn" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.opus" style="display:none">
+<h3 data-i="aT"></h3><div class="btns"><button class="b sec" id="aB" type="button" data-i="aP"></button><span id="aN" class="num"></span></div><select id="zaSel" class="hide" style="width:auto"></select><input type="file" id="aIn" style="display:none">
 <h3 data-i="modeT"></h3>
 <p><label><input type="radio" name="md" value="script" checked> <span data-i="mS"></span></label><br><label><input type="radio" name="md" value="pause"> <span data-i="mP"></span></label></p>
 <div id="scrBox"><p style="font-size:.92em;opacity:.85" data-i="sT"></p><textarea id="scr" rows="6" style="width:100%;box-sizing:border-box" dir="auto"></textarea>
-<div class="btns"><button class="b sec" id="sB" type="button" data-i="sP"></button><select id="zsel" class="hide" style="width:auto"></select></div><input type="file" id="sIn" accept=".txt,.csv,.zip,text/plain,application/zip" style="display:none"></div>
+<div class="btns"><button class="b sec" id="sB" type="button" data-i="sP"></button><select id="zsel" class="hide" style="width:auto"></select></div><input type="file" id="sIn" style="display:none"><p id="sMsg" style="font-weight:700;color:#c5221f"></p></div>
 <div id="pauseBox" class="hide"><p><label><b data-i="pnT"></b> <input type="number" id="pN" value="2" min="0.5" max="5" step="0.5" style="width:5em"> <span data-i="secL"></span></label></p><p style="font-size:.9em;opacity:.8" data-i="pnH"></p>
 <p><label><b data-i="enT"></b> <input type="number" id="eN" min="1" step="1" style="width:6em"></label></p><p style="font-size:.9em;opacity:.8" data-i="enH"></p></div>
 <h3 data-i="pT"></h3>
@@ -95,7 +95,7 @@ var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi<
  h1:"Long Recording Splitter",lead:"Cut one long recording into one file per sentence. The page finds the pauses, matches the pieces to your script, tells you if a sentence is missing or merged, and gives you a ZIP of named files.",
  note:"Everything runs in your browser and nothing is uploaded. Very long files (over 30 minutes) need a lot of memory, so split them first.",
  aT:"1. The long recording",aP:"Choose audio",noA:"No audio chosen",
- modeT:"2. The sentences",mS:"I have a script",mP:"I have no script: split by the silence between sentences",sT:"One sentence per line. You can paste them, or choose a text file or a ZIP.",sP:"Choose a text file or ZIP",sPh:"Paste the sentences here, one per line",zS:"Script file inside the ZIP",
+ modeT:"2. The sentences",mS:"I have a script",mP:"I have no script: split by the silence between sentences",sT:"One sentence per line. You can paste them, or choose a text file or a ZIP.",sP:"Choose a text file or ZIP",sPh:"Paste the sentences here, one per line",zS:"Script file inside the ZIP",noTxt:"No text, CSV, Excel or Word file was found inside this ZIP. Files found: {F}",zaS:"Recording inside the ZIP",
  pnT:"Silence the speaker leaves between sentences",secL:"seconds",pnH:"Silences a little shorter than this also split, to allow for small differences.",enT:"Number of sentences (optional)",enH:"If you know it, the page checks the count and can match it for you.",stP:"Pieces found: {N}",stPe:"Expected sentences: {M} · Pieces found: {N}",
  pT:"3. Cutting settings",d1:"Silence sensitivity",d1h:"Higher means more of the quiet sound is treated as silence.",d2:"Shortest pause that splits sentences",d3:"Shortest sentence",d4:"Padding around each sentence",ms:"ms",db:"dB",
  auto:"Match the script count automatically",autoOk:"Found settings that give {N} pieces.",autoNo:"No setting gives exactly {N} pieces. The closest was used ({K} pieces).",
@@ -113,7 +113,7 @@ ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/"
  h1:"مقطّع التسجيلات الطويلة",lead:"قطّع تسجيلًا طويلًا واحدًا إلى ملف لكل جملة. تجد الصفحة فترات الصمت، وتطابق القطع مع السكربت، وتخبرك إن كانت جملة ناقصة أو مدموجة، وتعطيك ملف ZIP بملفات مسماة.",
  note:"كل شيء يعمل في المتصفح ولا يُرفع شيء. الملفات الطويلة جدًا (أكثر من 30 دقيقة) تحتاج ذاكرة كبيرة، فقسّمها أولًا.",
  aT:"١. التسجيل الطويل",aP:"اختر ملفًا صوتيًا",noA:"لم يُختر صوت",
- modeT:"٢. الجمل",mS:"لدي سكربت",mP:"ليس لدي سكربت: قسّم حسب الصمت بين الجمل",sT:"جملة في كل سطر. يمكنك لصقها، أو اختيار ملف نصي أو ملف ZIP.",sP:"اختر ملفًا نصيًا أو ZIP",sPh:"الصق الجمل هنا، جملة في كل سطر",zS:"ملف السكربت داخل ZIP",
+ modeT:"٢. الجمل",mS:"لدي سكربت",mP:"ليس لدي سكربت: قسّم حسب الصمت بين الجمل",sT:"جملة في كل سطر. يمكنك لصقها، أو اختيار ملف نصي أو ملف ZIP.",sP:"اختر ملفًا نصيًا أو ZIP",sPh:"الصق الجمل هنا، جملة في كل سطر",zS:"ملف السكربت داخل ZIP",noTxt:"لم يُعثر داخل هذا الـ ZIP على ملف نصي أو CSV أو Excel أو Word. الملفات الموجودة: {F}",zaS:"التسجيل داخل ZIP",
  pnT:"الصمت الذي يتركه المتحدث بين الجمل",secL:"ثانية",pnH:"السكتات الأقصر قليلًا من هذه القيمة تقسم أيضًا، لمراعاة الفروق الصغيرة.",enT:"عدد الجمل (اختياري)",enH:"إن كنت تعرفه تتحقق الصفحة من العدد ويمكنها مطابقته لك.",stP:"القطع المكتشفة: {N}",stPe:"الجمل المتوقعة: {M} · القطع المكتشفة: {N}",
  pT:"٣. إعدادات القطع",d1:"حساسية الصمت",d1h:"كلما زادت، عُدّ جزء أكبر من الصوت الخافت صمتًا.",d2:"أقصر سكتة تفصل الجمل",d3:"أقصر جملة",d4:"هامش حول كل جملة",ms:"مل ث",db:"ديسيبل",
  auto:"طابق عدد الجمل تلقائيًا",autoOk:"وُجدت إعدادات تعطي {N} قطعة.",autoNo:"لا توجد إعدادات تعطي {N} قطعة بالضبط. استُخدمت الأقرب ({K} قطعة).",
@@ -145,10 +145,19 @@ function encodeWav(chs,sr,a,b){var nc=chs.length,n=b-a,buf=new ArrayBuffer(44+n*
  w(0,"RIFF");v.setUint32(4,36+n*nc*2,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,nc,true);v.setUint32(24,sr,true);v.setUint32(28,sr*nc*2,true);v.setUint16(32,nc*2,true);v.setUint16(34,16,true);w(36,"data");v.setUint32(40,n*nc*2,true);
  var o=44;for(var i=0;i<n;i++)for(var k=0;k<nc;k++){var s=Math.max(-1,Math.min(1,chs[k][a+i]));v.setInt16(o,s<0?s*32768:s*32767,true);o+=2;}return new Blob([buf],{type:"audio/wav"});}
 $("aB").addEventListener("click",function(){$("aIn").click();});
-$("aIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;$("warn").textContent="";file=null;ch=null;segs=[];names();render();
- try{var ab=await f.arrayBuffer(),rate=wavRate(new Uint8Array(ab)),c=getCtx(rate),buf=await c.decodeAudioData(ab);ch=[];for(var k=0;k<buf.numberOfChannels;k++)ch.push(buf.getChannelData(k).slice());sr=buf.sampleRate;dur=buf.duration;file=f;analyze();}
+var audioZip=[],zipAll=[];
+async function loadAudio(ab,name){$("warn").textContent="";file=null;ch=null;segs=[];dur=0;names();render();
+ try{var rate=wavRate(new Uint8Array(ab)),c=getCtx(rate),buf=await c.decodeAudioData(ab);ch=[];for(var k=0;k<buf.numberOfChannels;k++)ch.push(buf.getChannelData(k).slice());sr=buf.sampleRate;dur=buf.duration;file={name:name};analyze();}
  catch(e){file=null;ch=null;$("warn").textContent=t().errA;}
- if(dur>1800)$("warn").textContent=t().big.replace("{M}",Math.round(dur/60));names();recompute();});
+ if(dur>1800)$("warn").textContent=t().big.replace("{M}",Math.round(dur/60));names();recompute();}
+async function useAudioZip(i){var e=audioZip[i];if(!e)return;await loadAudio(await e.async("arraybuffer"),e.name.split("/").pop());
+ if(!$("scr").value.trim()&&mode==="script"){var bn=baseName(e.name),ent=null;zipAll.forEach(function(x){if(!ent&&/\.(txt|csv|tsv|xlsx|docx)$/i.test(x.name)&&baseName(x.name)===bn)ent=x;});if(ent)await loadScriptEntry(ent);}}
+$("zaSel").addEventListener("change",function(){useAudioZip(+this.value);});
+$("aIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;$("zaSel").classList.add("hide");audioZip=[];zipAll=[];
+ if(/\.zip$/i.test(f.name)){await loadZip();try{var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&p.indexOf("__MACOSX")<0){zipAll.push(e);if(/\.(wav|mp3|m4a|ogg|flac|aac|opus|webm)$/i.test(p))audioZip.push(e);}});}catch(e){$("warn").textContent=t().errA;return;}
+  audioZip.sort(function(a,b){return a.name<b.name?-1:1;});if(!audioZip.length){$("warn").textContent=t().errA;return;}
+  var sel=$("zaSel");sel.innerHTML=audioZip.map(function(e,i){return '<option value="'+i+'">'+esc(e.name.split("/").pop())+'</option>';}).join("");sel.value=0;if(audioZip.length>1)sel.classList.remove("hide");await useAudioZip(0);return;}
+ await loadAudio(await f.arrayBuffer(),f.name);});
 function analyze(){var n=ch[0].length,hop=Math.round(sr*0.01),win=Math.round(sr*0.02),nf=Math.max(1,Math.floor((n-win)/hop)),m=new Float32Array(n),k,i;
  for(k=0;k<ch.length;k++)for(i=0;i<n;i++)m[i]+=ch[k][i]/ch.length;
  var cs=new Float64Array(n+1);for(i=0;i<n;i++)cs[i+1]=cs[i]+m[i]*m[i];dB=new Float32Array(nf);for(i=0;i<nf;i++){var e=(cs[i*hop+win]-cs[i*hop])/win;dB[i]=10*Math.log(e+1e-12)/Math.LN10;}
@@ -166,12 +175,21 @@ $("scr").addEventListener("input",function(){$("autoMsg").textContent="";render(
 $("sB").addEventListener("click",function(){$("sIn").click();});
 function decText(u8){try{return new TextDecoder("utf-8",{fatal:true}).decode(u8).replace(/^\ufeff/,"");}catch(e){try{return new TextDecoder("windows-1256").decode(u8);}catch(e2){return new TextDecoder("utf-8").decode(u8);}}}
 function baseName(n){return n.split("/").pop().replace(/\.[^.]+$/,"").toLowerCase();}
-async function useZipTxt(i){var e=zipTxt[i];if(!e)return;$("scr").value=decText(await e.async("uint8array"));$("autoMsg").textContent="";render();}
-$("sIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;$("zsel").classList.add("hide");zipTxt=[];
- if(/\.zip$/i.test(f.name)){await loadZip();try{var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&/\.(txt|csv)$/i.test(p)&&p.indexOf("__MACOSX")<0)zipTxt.push(e);});}catch(e){return;}
-  zipTxt.sort(function(a,b){return a.name<b.name?-1:1;});if(!zipTxt.length)return;var pick=0;if(file){var bn=baseName(file.name);for(var i=0;i<zipTxt.length;i++)if(baseName(zipTxt[i].name)===bn){pick=i;break;}}
+function loadXlsx(){return new Promise(function(r){if(window.XLSX)return r();var e=document.createElement("script");e.src="/vendor/xlsx.full.min.js";e.onload=r;document.head.appendChild(e);});}
+function bestCol(rows){var w=0;rows.forEach(function(r){if(r.length>w)w=r.length;});var best=-1,bl=-1;for(var c=0;c<w;c++){var n=0,tot=0;rows.forEach(function(r){var v=r[c];if(v!=null&&String(v).trim()){n++;tot+=String(v).trim().length;}});var av=n?tot/n:0;if(n>=2&&av>bl){bl=av;best=c;}}if(best<0)best=0;var vals=rows.map(function(r){return r[best]==null?"":String(r[best]).trim();}).filter(function(v){return v;});if(vals.length>1&&/^(text|sentence|sentences|script|line|lines|prompt|prompts|transcript|الجملة|الجمل|جملة|نص|النص|السكربت|العبارة)$/i.test(vals[0]))vals.shift();return vals;}
+function splitDelim(line,d){var out=[],cur="",q=false;for(var i=0;i<line.length;i++){var ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else if(ch==='"')q=true;else if(ch===d){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out;}
+async function entryText(name,u8){var ext=(name.split(".").pop()||"").toLowerCase();
+ if(ext==="xlsx"){await loadXlsx();var wb=XLSX.read(u8,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]],aoa=XLSX.utils.sheet_to_json(ws,{header:1,defval:""});return bestCol(aoa).join("\n");}
+ if(ext==="docx"){await loadZip();var z=await JSZip.loadAsync(u8),xml=await z.file("word/document.xml").async("string");return xml.split("</w:p>").map(function(p){return p.replace(/<w:tab\/>/g," ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").trim();}).filter(function(v){return v;}).join("\n");}
+ var txt=decText(u8);if(ext==="csv"||ext==="tsv"){var first=txt.split("\n")[0],d=ext==="tsv"?"\t":(first.indexOf(";")>=0&&first.indexOf(";")>first.indexOf(",")?";":","),rows=txt.split(/\r?\n/).filter(function(l){return l.trim();}).map(function(l){return splitDelim(l,d);});if(rows.length&&rows.some(function(r){return r.length>1;}))return bestCol(rows).join("\n");}
+ return txt;}
+async function loadScriptEntry(e){$("sMsg").textContent="";$("scr").value=await entryText(e.name,await e.async("uint8array"));$("autoMsg").textContent="";render();}
+async function useZipTxt(i){var e=zipTxt[i];if(!e)return;await loadScriptEntry(e);}
+$("sIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;$("zsel").classList.add("hide");$("sMsg").textContent="";zipTxt=[];
+ if(/\.zip$/i.test(f.name)){await loadZip();var names2=[];try{var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&p.indexOf("__MACOSX")<0){names2.push(p.split("/").pop());if(/\.(txt|csv|tsv|md|xlsx|docx)$/i.test(p))zipTxt.push(e);}});}catch(e){$("sMsg").textContent=t().noTxt.replace("{F}","?");return;}
+  zipTxt.sort(function(a,b){return a.name<b.name?-1:1;});if(!zipTxt.length){$("sMsg").textContent=t().noTxt.replace("{F}",names2.slice(0,8).join(", ")||"-");return;}var pick=0;if(file){var bn=baseName(file.name);for(var i=0;i<zipTxt.length;i++)if(baseName(zipTxt[i].name)===bn){pick=i;break;}}
   var sel=$("zsel");sel.innerHTML=zipTxt.map(function(e,i){return '<option value="'+i+'">'+esc(e.name.split("/").pop())+'</option>';}).join("");sel.value=pick;if(zipTxt.length>1)sel.classList.remove("hide");await useZipTxt(pick);return;}
- var buf=new Uint8Array(await f.arrayBuffer());$("scr").value=decText(buf);render();});
+ var u8=new Uint8Array(await f.arrayBuffer());$("scr").value=await entryText(f.name,u8);render();});
 $("zsel").addEventListener("change",function(){useZipTxt(+this.value);});
 Array.prototype.forEach.call(document.querySelectorAll('input[name="md"]'),function(r){r.addEventListener("change",function(){mode=document.querySelector('input[name="md"]:checked').value;$("scrBox").classList.toggle("hide",mode!=="script");$("pauseBox").classList.toggle("hide",mode==="script");$("autoMsg").textContent="";if(mode==="pause")applyPause();else{$("p2").value=400;recompute();}});});
 function applyPause(){var v=Math.max(0.5,Math.min(5,+$("pN").value||2));$("p2").value=Math.max(100,Math.round(v*750/25)*25);recompute();}
