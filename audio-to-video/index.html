@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="twitter:card" content="summary_large_image">
+<title>Audio to Video | Sayvoi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.dc .row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.dc .col{flex:1 1 150px;min-width:0}
+.dc label{display:block;font-weight:700;margin-bottom:6px}
+.dc select,.dc input[type=number]{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit;box-sizing:border-box}
+.dc select option{color:#111;background:#fff}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;background:rgba(124,77,255,.06);margin:14px 0}
+.dc .drop.over{background:rgba(124,77,255,.18)}
+.dc .b{padding:11px 20px;border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c4dff,#ff8a3d)}
+.dc .b.sec{background:transparent;color:inherit;border:2px solid rgba(128,128,128,.5)}
+.dc .b:disabled{opacity:.5;cursor:not-allowed}
+.dc .btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.dc .note{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(124,77,255,.5);background:rgba(124,77,255,.08)}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.dc .card{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.35)}
+.dc .card small{display:block;opacity:.75}
+.dc .card strong{font-size:1.25em;direction:ltr;display:inline-block}
+.dc .prog{height:8px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:8px 0;display:none}
+.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+.dc .tw{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid rgba(128,128,128,.35);border-radius:12px}
+.dc table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;min-width:760px}
+.dc th,.dc td{padding:7px 9px;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap}
+.dc th{position:sticky;top:0;background:#7c4dff;color:#fff;cursor:pointer;user-select:none}
+.dc td.nm{white-space:normal;word-break:break-all;max-width:260px}
+.dc tr.bad td{background:rgba(224,160,48,.18)}
+.dc .flag{color:#b35c00;font-weight:700}
+.dc .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
+.dc .chk label{margin:0;font-weight:600}
+.langsw{float:right;margin:0 0 8px}
+[dir=rtl] .langsw{float:left}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:22px;text-align:center;margin:14px 0}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.dc .cards div{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.4);text-align:center}
+.dc .cards b{display:block;font-size:1.7em;direction:ltr}
+.dc table.tt{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.dc table.tt th,.dc table.tt td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px;vertical-align:top;text-align:start}
+.dc table.tt tr.clk{cursor:pointer}.dc table.tt tr.clk:hover{background:rgba(124,77,255,.08)}.dc table.tt tr.sel{background:rgba(124,77,255,.16)}
+.dc .tw{overflow-x:auto}.dc .num{direction:ltr;white-space:nowrap}
+.dc .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
+.dc .pill.ok{background:#2e9e57}.dc .pill.warn{background:#d98a00}.dc .pill.bad{background:#d93025}.dc .pill.info{background:#6b7280}
+.dc canvas.sp{width:100%;max-width:760px;height:260px;display:block;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:8px 0}
+.dc .g2z{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dc .hide{display:none}
+.dc .prog{height:10px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:10px 0}.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+</style>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" id="nav"></nav>
+<article class="dc">
+<button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
+<h1 data-i="h1"></h1><p data-i="lead"></p><div class="note" data-i="note"></div>
+<h3 data-i="aT"></h3><div class="btns"><button class="b sec" id="aB" type="button" data-i="aP"></button><span id="aN" class="num"></span></div><input type="file" id="aIn" accept="audio/*,.wav,.mp3,.m4a,.ogg,.flac,.aac,.opus" style="display:none">
+<h3 data-i="iT"></h3><div class="btns"><button class="b sec" id="iB" type="button" data-i="iP"></button><span id="iN" class="num"></span></div><input type="file" id="iIn" accept="image/*" style="display:none">
+<h3 data-i="mT"></h3>
+<p><label><input type="radio" name="mode" value="still" checked> <span data-i="mStill"></span></label> &nbsp; <label><input type="radio" name="mode" value="wave"> <span data-i="mWave"></span></label></p>
+<p><label for="size"><b data-i="sizeL"></b></label> <select id="size"><option value="1280x720" data-o="s1"></option><option value="1920x1080" data-o="s2"></option><option value="1080x1080" data-o="s3"></option><option value="1080x1920" data-o="s4"></option></select></p>
+<p><label for="fit"><b data-i="fitL"></b></label> <select id="fit"><option value="contain" data-o="fC"></option><option value="cover" data-o="fV"></option></select></p>
+<p><label for="bg"><b data-i="bgL"></b></label> <input type="color" id="bg" value="#101828"></p>
+<div id="waveOpts" class="hide"><p><label for="wc"><b data-i="wcL"></b></label> <input type="color" id="wc" value="#ffffff"> &nbsp; <label for="ws"><b data-i="wsL"></b></label> <select id="ws"><option value="cline" data-o="w1"></option><option value="line" data-o="w2"></option><option value="p2p" data-o="w3"></option></select></p></div>
+<h3 data-i="pv"></h3><canvas id="pvc" width="640" height="360" style="max-width:100%;height:auto;border-radius:10px;border:1px solid rgba(128,128,128,.3)"></canvas>
+<div class="btns"><button class="b" id="goB" type="button" data-i="go"></button></div>
+<div class="prog hide" id="pg"><i id="pgi"></i></div><p id="pgt" class="hide"></p><p id="warn" style="font-weight:700"></p>
+<div id="out" class="hide"><h3 data-i="done"></h3><video id="vid" controls playsinline style="max-width:100%;border-radius:10px"></video><div class="btns"><button class="b" id="dlB" type="button" data-i="dl"></button><button class="b sec" id="againB" type="button" data-i="again"></button></div></div>
+<h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li></ul>
+<p style="margin-top:22px"><a href="/" data-i="back"></a></p>
+</article>
+<footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"Audio to Video",lead:"Turn an audio file into an MP4 video, ready for YouTube or social media. Use a still image, or an animated sound wave.",
+ note:"Everything runs in your browser and nothing is uploaded. Long files take time, because the video is made on your own device.",
+ aT:"1. Audio file",aP:"Choose audio",iT:"2. Image (optional for waveform)",iP:"Choose image",noA:"No audio chosen",noI:"No image chosen",
+ mT:"3. Video type",mStill:"Still image with audio",mWave:"Animated sound wave",
+ sizeL:"Size",s1:"1280 x 720 (YouTube, HD)",s2:"1920 x 1080 (YouTube, Full HD)",s3:"1080 x 1080 (square)",s4:"1080 x 1920 (vertical)",
+ fitL:"Image fit",fC:"Fit inside (keep the whole image)",fV:"Fill (crop the edges)",bgL:"Background color",wcL:"Wave color",wsL:"Wave style",w1:"Centered line",w2:"Line",w3:"Peaks",
+ go:"Make video",busy:"Making the video",loading:"Loading the video engine, one time only",done:"Your video is ready",dl:"Download MP4",again:"Make another",
+ err:"Something went wrong. Try a shorter file or a smaller size.",needA:"Choose an audio file first.",long:"This file is long ({M} min). It can take a long time, so a shorter file or HD size is better.",
+ pv:"Preview",dur:"Length",
+ n1:"<strong>Still image:</strong> the video is small and quick to make. A good fit for audio on YouTube.",
+ n2:"<strong>Sound wave:</strong> draws a moving wave over your background. It takes longer, so start with HD.",
+ n3:"<strong>Output:</strong> MP4 (H.264 video, AAC audio), which works on YouTube, Facebook, Instagram and phones.",
+ h2n:"How it works",back:"Back to the converter"},
+ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"صوت إلى فيديو",lead:"حوّل ملفًا صوتيًا إلى فيديو MP4 جاهز لليوتيوب أو السوشيال ميديا. استخدم صورة ثابتة أو موجة صوتية متحركة.",
+ note:"كل شيء يعمل في المتصفح ولا يُرفع شيء. الملفات الطويلة تحتاج وقتًا لأن الفيديو يُصنع على جهازك.",
+ aT:"١. الملف الصوتي",aP:"اختر ملفًا صوتيًا",iT:"٢. الصورة (اختيارية مع الموجة)",iP:"اختر صورة",noA:"لم يُختر صوت",noI:"لم تُختر صورة",
+ mT:"٣. نوع الفيديو",mStill:"صورة ثابتة مع الصوت",mWave:"موجة صوتية متحركة",
+ sizeL:"الحجم",s1:"1280 × 720 (يوتيوب HD)",s2:"1920 × 1080 (يوتيوب Full HD)",s3:"1080 × 1080 (مربع)",s4:"1080 × 1920 (طولي)",
+ fitL:"ملاءمة الصورة",fC:"داخل الإطار (تظهر الصورة كاملة)",fV:"ملء الإطار (قص الأطراف)",bgL:"لون الخلفية",wcL:"لون الموجة",wsL:"شكل الموجة",w1:"خط في المنتصف",w2:"خط",w3:"قمم",
+ go:"اصنع الفيديو",busy:"جارٍ صنع الفيديو",loading:"جارٍ تحميل محرك الفيديو، مرة واحدة فقط",done:"الفيديو جاهز",dl:"تنزيل MP4",again:"اصنع فيديو آخر",
+ err:"حدث خطأ. جرّب ملفًا أقصر أو حجمًا أصغر.",needA:"اختر ملفًا صوتيًا أولًا.",long:"هذا الملف طويل ({M} دقيقة). قد يستغرق وقتًا طويلًا، فالأفضل ملف أقصر أو حجم HD.",
+ pv:"معاينة",dur:"المدة",
+ n1:"<strong>الصورة الثابتة:</strong> الفيديو صغير وسريع الصنع. مناسب للصوت على يوتيوب.",
+ n2:"<strong>الموجة الصوتية:</strong> ترسم موجة متحركة فوق خلفيتك. تستغرق وقتًا أطول، فابدأ بحجم HD.",
+ n3:"<strong>الناتج:</strong> MP4 (فيديو H.264 وصوت AAC)، ويعمل على يوتيوب وفيسبوك وإنستغرام والهواتف.",
+ h2n:"كيف تعمل",back:"العودة إلى المحوّل"}};
+
+var $=function(i){return document.getElementById(i);};
+var L="en";try{if(localStorage.getItem("sayvoi_lang")==="ar")L="ar";}catch(e){}
+function t(){return T[L];}
+var audio=null,aDur=0,peaks=null,img=null,ffP=null,running=false,outBlob=null,outUrl=null;
+function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
+ var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
+ var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];names();}
+$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
+function fmt(s){var m=Math.floor(s/60),r=Math.round(s-m*60);return m+":"+(r<10?"0":"")+r;}
+function names(){$("aN").textContent=audio?audio.name+" · "+t().dur+" "+fmt(aDur):t().noA;$("iN").textContent=img?img.name:t().noI;}
+function mode(){return document.querySelector('input[name="mode"]:checked').value;}
+function dims(){var p=$("size").value.split("x");return [+p[0],+p[1]];}
+function drawBase(c,W,H){var g=c.getContext("2d");g.fillStyle=$("bg").value;g.fillRect(0,0,W,H);
+ if(img&&img.el){var iw=img.el.naturalWidth,ih=img.el.naturalHeight,s=$("fit").value==="cover"?Math.max(W/iw,H/ih):Math.min(W/iw,H/ih),w=iw*s,h=ih*s;g.drawImage(img.el,(W-w)/2,(H-h)/2,w,h);}}
+function preview(){var c=$("pvc"),d=dims();c.width=640;c.height=Math.round(640*d[1]/d[0]);drawBase(c,c.width,c.height);
+ if(mode()==="wave"&&peaks){var g=c.getContext("2d"),W=c.width,H=c.height,mid=H/2,amp=H*0.17;g.strokeStyle=$("wc").value;g.lineWidth=1.5;g.beginPath();for(var i=0;i<peaks.length;i+=1){var x=i/peaks.length*W;g.moveTo(x,mid-peaks[i]*amp);g.lineTo(x,mid+peaks[i]*amp);}g.stroke();}
+ $("waveOpts").classList.toggle("hide",mode()!=="wave");}
+["bg","wc","ws","size","fit"].forEach(function(i){$(i).addEventListener("input",preview);$(i).addEventListener("change",preview);});
+Array.prototype.forEach.call(document.querySelectorAll('input[name="mode"]'),function(r){r.addEventListener("change",preview);});
+$("aB").addEventListener("click",function(){$("aIn").click();});$("iB").addEventListener("click",function(){$("iIn").click();});
+$("aIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;audio=f;aDur=0;peaks=null;names();try{var C=window.AudioContext||window.OfflineAudioContext,ctx=new (window.AudioContext||window.webkitAudioContext)(),buf=await ctx.decodeAudioData(await f.arrayBuffer());aDur=buf.duration;var d=buf.getChannelData(0),n=320,per=Math.floor(d.length/n),p=new Float32Array(n),mx=0.0001;for(var i=0;i<n;i++){var m=0;for(var k=i*per;k<(i+1)*per;k++){var v=Math.abs(d[k]);if(v>m)m=v;}p[i]=m;if(m>mx)mx=m;}for(i=0;i<n;i++)p[i]/=mx;peaks=p;ctx.close();}catch(e){}
+ $("warn").textContent=aDur>600?t().long.replace("{M}",Math.round(aDur/60)):"";names();preview();});
+$("iIn").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;var el=new Image();el.onload=function(){img={name:f.name,el:el};names();preview();};el.src=URL.createObjectURL(f);});
+function loadScript(src){return new Promise(function(res,rej){var e=document.createElement("script");e.src=src;e.onload=res;e.onerror=function(){rej(new Error("load "+src));};document.head.appendChild(e);});}
+async function blobFrom(urls,type){var parts=[];for(var i=0;i<urls.length;i++){var r=await fetch(urls[i]);if(!r.ok)throw new Error("HTTP "+r.status);parts.push(await r.arrayBuffer());}return URL.createObjectURL(new Blob(parts,{type:type}));}
+function getFF(){if(!ffP){ffP=(async function(){await loadScript("/vendor/ffmpeg/ffmpeg.js");var c=await blobFrom(["/vendor/ffmpeg/ffmpeg-core.js"],"text/javascript"),w=await blobFrom(["/vendor/ffmpeg/core-a.bin","/vendor/ffmpeg/core-b.bin"],"application/wasm");var ff=new FFmpegWASM.FFmpeg();await ff.load({coreURL:c,wasmURL:w});return ff;})();ffP.catch(function(){ffP=null;});}return ffP;}
+function hex(c){return "0x"+c.replace("#","");}
+$("goB").addEventListener("click",async function(){if(running)return;if(!audio){$("warn").textContent=t().needA;return;}running=true;$("goB").disabled=true;$("out").classList.add("hide");$("warn").textContent="";$("pg").classList.remove("hide");$("pgt").classList.remove("hide");$("pgi").style.width="2%";$("pgt").textContent=t().loading;
+ try{var ff=await getFF(),d=dims(),W=d[0],H=d[1],c=document.createElement("canvas");c.width=W;c.height=H;drawBase(c,W,H);
+  var png=await new Promise(function(r){c.toBlob(r,"image/png");}),ext=(audio.name.split(".").pop()||"wav").replace(/[^a-z0-9]/gi,"").toLowerCase()||"wav",inA="in."+ext;
+  await ff.writeFile("bg.png",new Uint8Array(await png.arrayBuffer()));await ff.writeFile(inA,new Uint8Array(await audio.arrayBuffer()));
+  var args,fps=mode()==="wave"?20:5;
+  if(mode()==="still")args=["-loop","1","-framerate",String(fps),"-i","bg.png","-i",inA,"-c:v","libx264","-tune","stillimage","-preset","ultrafast","-crf","30","-pix_fmt","yuv420p","-r",String(fps),"-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","out.mp4"];
+  else{var wh=Math.round(H*0.34/2)*2;args=["-loop","1","-framerate",String(fps),"-i","bg.png","-i",inA,"-filter_complex","[1:a]showwaves=s="+W+"x"+wh+":mode="+$("ws").value+":rate="+fps+":colors="+hex($("wc").value)+",format=rgba,colorkey=black:0.12:0.1[w];[0:v][w]overlay=(W-w)/2:(H-h)/2:format=auto,format=yuv420p[v]","-map","[v]","-map","1:a","-c:v","libx264","-preset","ultrafast","-crf","27","-r",String(fps),"-c:a","aac","-b:a","192k","-shortest","-movflags","+faststart","out.mp4"];}
+  var onP=function(e){if(e&&typeof e.progress==="number"){var p=Math.max(0,Math.min(1,e.progress));$("pgi").style.width=(5+95*p)+"%";}};ff.on("progress",onP);$("pgt").textContent=t().busy;
+  var code;try{code=await ff.exec(args);}finally{ff.off("progress",onP);}
+  if(code!==0)throw new Error("exit "+code);
+  var data=await ff.readFile("out.mp4");try{await ff.deleteFile("out.mp4");await ff.deleteFile("bg.png");await ff.deleteFile(inA);}catch(e){}
+  outBlob=new Blob([data],{type:"video/mp4"});if(outUrl)URL.revokeObjectURL(outUrl);outUrl=URL.createObjectURL(outBlob);$("vid").src=outUrl;$("out").classList.remove("hide");$("pgi").style.width="100%";}
+ catch(e){console.error(e);$("warn").textContent=t().err;}
+ running=false;$("goB").disabled=false;$("pg").classList.add("hide");$("pgt").classList.add("hide");});
+$("dlB").addEventListener("click",function(){if(!outBlob)return;var a=document.createElement("a");a.href=outUrl;a.download=(audio?audio.name.replace(/\.[^.]+$/,""):"video")+".mp4";document.body.appendChild(a);a.click();document.body.removeChild(a);});
+$("againB").addEventListener("click",function(){$("out").classList.add("hide");window.scrollTo(0,0);});
+applyLang();preview();
+window.__av={state:function(){return {dur:aDur,out:outBlob?outBlob.size:0};}};
+})();
+</script>
+</body>
+</html>
