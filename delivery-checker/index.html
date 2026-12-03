@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Check a ZIP of voice recordings before delivery: find missing, extra, duplicate and misnamed files and wrong WAV settings. Free, in your browser, nothing is uploaded.">
+<meta name="description" content="Check a ZIP of voice recordings before delivery: find missing, extra, duplicate and misnamed files, wrong settings and audio quality problems, and get a client report. Free, in your browser, nothing is uploaded.">
 <link rel="canonical" href="https://convert.sayvoi.com/delivery-checker/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sayvoi">
@@ -95,6 +95,23 @@
 </div>
 <span class="small" data-i="hSpec"></span>
 
+<h2 data-i="h4s"></h2>
+<p><label><input type="checkbox" id="kDeep"> <span data-i="kDeep"></span></label></p>
+<span class="small" data-i="hQ"></span>
+<div id="deepBox" style="display:none">
+<div class="row">
+<div class="col"><label for="qClip" data-i="lClip"></label><input type="number" id="qClip" value="0.05" step="0.01" inputmode="decimal"></div>
+<div class="col"><label for="qPeak" data-i="lPeak"></label><input type="number" id="qPeak" value="-12" step="1" inputmode="decimal"></div>
+<div class="col"><label for="qNoise" data-i="lNoise"></label><input type="number" id="qNoise" value="-50" step="1" inputmode="decimal"></div>
+<div class="col"><label for="qSnr" data-i="lSnr"></label><input type="number" id="qSnr" value="25" step="1" inputmode="decimal"></div>
+<div class="col"><label for="qLead" data-i="lLead"></label><input type="number" id="qLead" min="0" step="0.1" inputmode="decimal"></div>
+<div class="col"><label for="qTrail" data-i="lTrail"></label><input type="number" id="qTrail" min="0" step="0.1" inputmode="decimal"></div>
+<div class="col"><label for="qMouth" data-i="lMouth"></label><input type="number" id="qMouth" value="0.15" step="0.01" inputmode="decimal"></div>
+</div>
+<p><label><input type="checkbox" id="kAuth" checked> <span data-i="kAuth"></span></label><br><label><input type="checkbox" id="kMouth" checked> <span data-i="kMouth"></span></label></p>
+</div>
+<div class="btns"><button class="b sec" id="svS" type="button" data-i="svS"></button><button class="b sec" id="ldS" type="button" data-i="ldS"></button><input type="file" id="ldIn" accept=".json,application/json" style="display:none"></div>
+
 <div class="btns"><button class="b" id="go" type="button" data-i="go"></button><button class="b sec" id="clr" type="button" data-i="clr"></button></div>
 <div class="bar" id="bar"><i></i></div>
 <div class="msg" id="msg"></div>
@@ -104,6 +121,10 @@
 <div id="verdict"></div>
 <div class="pills" id="pills"></div>
 <div id="groups"></div>
+<h2 data-i="h5s"></h2>
+<div class="row"><div class="col"><label for="pProj" data-i="lProj"></label><input type="text" id="pProj" dir="auto" autocomplete="off"></div><div class="col"><label for="pCli" data-i="lCli"></label><input type="text" id="pCli" dir="auto" autocomplete="off"></div><div class="col"><label for="pBy" data-i="lBy"></label><input type="text" id="pBy" dir="auto" autocomplete="off"></div></div>
+<p><label><span data-i="repLang"></span> <select id="rl" style="width:auto"><option value="en">English</option><option value="ar">العربية</option></select></label> &nbsp; <label><input type="checkbox" id="inclW" checked> <span data-i="inclW"></span></label></p>
+<div class="btns"><button class="b" id="dRep" type="button" data-i="dRep"></button><button class="b sec" id="dXls" type="button" data-i="dXls"></button><button class="b sec" id="dZip" type="button" data-i="dZip"></button></div>
 <div class="btns"><button class="b sec" id="csvI" type="button" data-i="csvI"></button><button class="b sec" id="csvM" type="button" data-i="csvM"></button><button class="b sec" id="cpy" type="button" data-i="cpy"></button></div>
 </div>
 
@@ -124,7 +145,7 @@ var VID={en:"9gtjl5T2b1M",ar:"QmOwvx1VrJc"};
 var T={
 en:{dir:"ltr",btn:"العربية",foot:FOOT_EN,
  h1:"Delivery Checker for Voice Recordings",
- lead:"Check a ZIP of recordings before you send it to the client. The page finds missing files, extra files, duplicates, wrong names and wrong WAV settings, and gives you a report. Everything runs on your device and nothing is uploaded.",
+ lead:"Check a ZIP of recordings before you send it to the client. The page finds missing files, extra files, duplicates, wrong names and wrong settings. It can also check the audio quality, and it gives you a complete report to send to the client. Everything runs on your device and nothing is uploaded.",
  h1s:"1. Your recordings",drop1:"Drop a ZIP or audio files here, or click to choose",drop2:"ZIP with WAV, MP3, FLAC, OGG or M4A files. Folders inside the ZIP are fine.",
  h2s:"2. What is expected (all optional)",
  lPat:"File name pattern",phPat:"{speaker}_{country}_{gender}_{age}_{code}_{speed}_{take}",
@@ -154,10 +175,24 @@ en:{dir:"ltr",btn:"العربية",foot:FOOT_EN,
  n2:"Duplicates are found by comparing the audio data, so the same recording saved under two names is caught.",
  n3:"Without an expected list the page cannot tell what is missing. It still checks names, duplicates and settings.",
  n4:"Your files stay on your device and are not uploaded.",
+
+ h4s:"4. Audio quality (optional, slower)",kDeep:"Also check the audio quality (reads every file fully, so it takes longer)",
+ hQ:"Adds clipping, level, noise, silence, fake upsampling or MP3 origin, and mouth sounds. Without it only the file header is read.",
+ lClip:"Max clipped samples (%)",lPeak:"Weakest peak (dBFS)",lNoise:"Highest noise floor (dBFS)",lSnr:"Minimum signal to noise (dB)",lLead:"Minimum silence at start (s)",lTrail:"Minimum silence at end (s)",lMouth:"Max mouth sounds per second",
+ kAuth:"Detect fake upsampling, MP3 origin and fake bit depth",kMouth:"Count mouth sounds (clicks, lip smacks)",
+ svS:"Save settings to a file",ldS:"Load settings from a file",
+ h5s:"5. Report for the client",lProj:"Project name",lCli:"Client name",lBy:"Prepared by",repLang:"Report language",inclW:"Count warnings as accepted in the ZIP",
+ dRep:"Client report (HTML, print to PDF)",dXls:"Client report (Excel)",dZip:"ZIP: accepted, rejected and report",
+ gQual:"Audio quality problems",gAuth:"Fake format signs",gMouth:"Mouth sounds",pQual:"Quality",pAuth:"Fake format",pMouth:"Mouth sounds",
+ dRead:"could not decode the audio",dClip:"clipping %a%",dPeak:"low level, peak %a dBFS",dNoise:"high background noise, %a dBFS",dSnr:"poor signal to noise, %a dB",dNosp:"no clear speech above the noise",dLead:"silence at start %a s, needed %b s",dTrail:"silence at end %a s, needed %b s",dSilent:"practically silent",dFake:"stereo, but both channels are the same",dDc:"noticeable DC offset",
+ dUp:"looks upsampled from about %a kHz",dLossy:"looks like it came from an MP3 or similar, cut at %a kHz",dCut:"frequencies cut above %a kHz",dEff:"real bit depth is %a bits, not %b",dMouth:"%a mouth sounds, %b per second",
+ stOk:"Accepted",stWarn:"Warning",stFail:"Rejected",
+ r_title:"Delivery Quality Report",r_proj:"Project",r_cli:"Client",r_by:"Prepared by",r_date:"Date",r_sum:"Summary",r_spec:"What was checked",r_none:"Nothing specific was set.",r_pr:"Problems by type",r_act:"Files that need action",r_all:"All files",r_cnt:"Count",r_ok:"Every file meets the requirements.",r_note:"Notes: audio values are estimates for triage. Noise, mouth sound and fake format results are indications, not proof.",r_gen:"Generated with Sayvoi in the browser. No file was uploaded.",r_pass:"of the files are accepted",r_miss:"Missing files",r_extra:"Extra files",r_pat:"File name pattern",r_exp:"Expected files",r_status:"Status",r_file:"File",r_notes:"Notes",
+ sl_dName:"Name does not match the pattern",sl_dVal:"Name part not allowed",sl_dSameName:"Same name as another file",sl_dSameData:"Duplicate audio",sl_dFmt:"Wrong format",sl_dSr:"Wrong sample rate",sl_dCh:"Wrong channels",sl_dBit:"Wrong bit depth",sl_dMin:"Shorter than allowed",sl_dMax:"Longer than allowed",sl_dEmpty:"Empty file",sl_dBad:"Not a valid WAV",sl_dCase:"Name differs by letter case",sl_dRead:"Could not decode the audio",sl_dClip:"Clipping",sl_dPeak:"Low level",sl_dNoise:"High background noise",sl_dSnr:"Poor signal to noise",sl_dNosp:"No clear speech",sl_dLead:"Not enough silence at start",sl_dTrail:"Not enough silence at end",sl_dSilent:"Silent file",sl_dFake:"Stereo with identical channels",sl_dDc:"DC offset",sl_dUp:"Looks upsampled",sl_dLossy:"Looks like MP3 origin",sl_dCut:"Frequencies cut",sl_dEff:"Fake bit depth",sl_dMouth:"Mouth sounds",
  back:"Back to the tools"},
 ar:{dir:"rtl",btn:"English",foot:FOOT_AR,
  h1:"فاحص تسليم التسجيلات الصوتية",
- lead:"افحص ملف ZIP للتسجيلات قبل إرساله للعميل. تجد الصفحة الملفات الناقصة والزائدة والمكررة والأسماء الخاطئة وإعدادات WAV الخاطئة، وتعطيك تقريرًا. كل شيء يتم على جهازك ولا يُرفع أي ملف.",
+ lead:"افحص ملف ZIP للتسجيلات قبل إرساله للعميل. تجد الصفحة الملفات الناقصة والزائدة والمكررة والأسماء الخاطئة والإعدادات الخاطئة، ويمكنها فحص جودة الصوت أيضًا، وتعطيك تقريرًا كاملًا لإرساله للعميل. كل شيء يتم على جهازك ولا يُرفع أي ملف.",
  h1s:"1. تسجيلاتك",drop1:"اسحب ملف ZIP أو ملفات صوت هنا، أو اضغط للاختيار",drop2:"ZIP فيه ملفات WAV أو MP3 أو FLAC أو OGG أو M4A. المجلدات داخل الـ ZIP مقبولة.",
  h2s:"2. المطلوب (كله اختياري)",
  lPat:"نمط اسم الملف",phPat:"{speaker}_{country}_{gender}_{age}_{code}_{speed}_{take}",
@@ -187,6 +222,20 @@ ar:{dir:"rtl",btn:"English",foot:FOOT_AR,
  n2:"تُكتشف المكررات بمقارنة بيانات الصوت، فيُكشف التسجيل نفسه المحفوظ باسمين.",
  n3:"بدون قائمة مطلوبة لا تستطيع الصفحة معرفة الناقص. وتفحص مع ذلك الأسماء والمكررات والإعدادات.",
  n4:"ملفاتك تبقى على جهازك ولا تُرفع.",
+
+ h4s:"4. جودة الصوت (اختياري وأبطأ)",kDeep:"افحص جودة الصوت أيضًا (يقرأ كل ملف كاملًا فيستغرق وقتًا أطول)",
+ hQ:"يضيف التشويه والمستوى والضجيج والصمت وتزييف معدل العينة أو أصل MP3 وأصوات الفم. بدونه تُقرأ ترويسة الملف فقط.",
+ lClip:"أقصى تشويه (%)",lPeak:"أضعف ذروة (dBFS)",lNoise:"أعلى ضجيج (dBFS)",lSnr:"أقل إشارة/ضجيج (dB)",lLead:"أقل صمت في البداية (ث)",lTrail:"أقل صمت في النهاية (ث)",lMouth:"أقصى أصوات فم في الثانية",
+ kAuth:"كشف تزييف معدل العينة وأصل MP3 وعمق البت المزيف",kMouth:"عدّ أصوات الفم (طقطقة، تلاصق الشفاه)",
+ svS:"احفظ الإعدادات في ملف",ldS:"حمّل الإعدادات من ملف",
+ h5s:"5. تقرير العميل",lProj:"اسم المشروع",lCli:"اسم العميل",lBy:"أعدّه",repLang:"لغة التقرير",inclW:"اعتبر التنبيهات مقبولة في ملف ZIP",
+ dRep:"تقرير العميل (HTML، اطبعه PDF)",dXls:"تقرير العميل (Excel)",dZip:"ZIP: المقبول والمرفوض والتقرير",
+ gQual:"مشاكل جودة الصوت",gAuth:"علامات صيغة مزيفة",gMouth:"أصوات الفم",pQual:"الجودة",pAuth:"صيغة مزيفة",pMouth:"أصوات الفم",
+ dRead:"تعذّر فك ترميز الصوت",dClip:"تشويه %a%",dPeak:"مستوى منخفض، ذروة %a dBFS",dNoise:"ضجيج خلفية عالٍ، %a dBFS",dSnr:"إشارة/ضجيج ضعيفة، %a dB",dNosp:"لا كلام واضح فوق الضجيج",dLead:"صمت البداية %a ث والمطلوب %b ث",dTrail:"صمت النهاية %a ث والمطلوب %b ث",dSilent:"صامت تقريبًا",dFake:"ستيريو لكن القناتان متطابقتان",dDc:"إزاحة DC ملحوظة",
+ dUp:"يبدو مرفوع المعدل من نحو %a kHz",dLossy:"يبدو أنه جاء من MP3 أو ما يشبهه، قطع عند %a kHz",dCut:"ترددات مقطوعة فوق %a kHz",dEff:"عمق البت الحقيقي %a بت وليس %b",dMouth:"%a صوت فم، %b في الثانية",
+ stOk:"مقبول",stWarn:"تنبيه",stFail:"مرفوض",
+ r_title:"تقرير جودة التسليم",r_proj:"المشروع",r_cli:"العميل",r_by:"أعدّه",r_date:"التاريخ",r_sum:"الملخص",r_spec:"ما تم فحصه",r_none:"لم يُحدد شيء بعينه.",r_pr:"المشاكل حسب النوع",r_act:"الملفات المطلوب معالجتها",r_all:"كل الملفات",r_cnt:"العدد",r_ok:"كل الملفات مطابقة للمطلوب.",r_note:"ملاحظة: قيم الصوت تقديرية للفرز. نتائج الضجيج وأصوات الفم والصيغة المزيفة مؤشرات وليست دليلًا.",r_gen:"أُنشئ بواسطة Sayvoi داخل المتصفح. لم يُرفع أي ملف.",r_pass:"من الملفات مقبولة",r_miss:"ملفات ناقصة",r_extra:"ملفات زائدة",r_pat:"نمط اسم الملف",r_exp:"الملفات المطلوبة",r_status:"الحالة",r_file:"الملف",r_notes:"الملاحظات",
+ sl_dName:"الاسم لا يطابق النمط",sl_dVal:"جزء اسم غير مسموح",sl_dSameName:"نفس اسم ملف آخر",sl_dSameData:"صوت مكرر",sl_dFmt:"صيغة خاطئة",sl_dSr:"معدل عينة خاطئ",sl_dCh:"قنوات خاطئة",sl_dBit:"عمق بت خاطئ",sl_dMin:"أقصر من المسموح",sl_dMax:"أطول من المسموح",sl_dEmpty:"ملف فارغ",sl_dBad:"ليس WAV صالحًا",sl_dCase:"الاسم يختلف في حالة الحروف",sl_dRead:"تعذّر فك ترميز الصوت",sl_dClip:"تشويه",sl_dPeak:"مستوى منخفض",sl_dNoise:"ضجيج خلفية عالٍ",sl_dSnr:"إشارة/ضجيج ضعيفة",sl_dNosp:"لا كلام واضح",sl_dLead:"صمت البداية غير كافٍ",sl_dTrail:"صمت النهاية غير كافٍ",sl_dSilent:"ملف صامت",sl_dFake:"ستيريو بقناتين متطابقتين",sl_dDc:"إزاحة DC",sl_dUp:"يبدو مرفوع المعدل",sl_dLossy:"يبدو أصله MP3",sl_dCut:"ترددات مقطوعة",sl_dEff:"عمق بت مزيف",sl_dMouth:"أصوات فم",
  back:"العودة إلى الأدوات"}};
 function tf(k,a,b){return T[L][k].replace("%a",a).replace("%b",b);}
 function applyLang(){
@@ -201,6 +250,214 @@ function applyLang(){
  document.title=L==="ar"?"فاحص تسليم التسجيلات الصوتية | Sayvoi":"Delivery Checker for Voice Recordings | Sayvoi";
  showLoaded();if(REP)render();
 }
+var ctxs={};
+function probeRate(ab){
+    try{
+      var u = new Uint8Array(ab), n = u.length, v = new DataView(ab), i, r = 0;
+      function s4(o){ return String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]); }
+      if (n > 44 && s4(0) === "RIFF" && s4(8) === "WAVE"){
+        var p = 12;
+        while (p + 8 <= n){
+          var id = s4(p), sz = v.getUint32(p+4,true);
+          if (id === "fmt "){ r = v.getUint32(p+12,true); break; }
+          p += 8 + sz + (sz & 1);
+        }
+      } else if (n > 22 && s4(0) === "fLaC"){
+        r = (u[18] << 12) | (u[19] << 4) | (u[20] >> 4);
+      } else if (n > 40 && s4(0) === "OggS"){
+        for (i = 0; i < Math.min(n - 20, 600); i++){
+          if (u[i] === 1 && s4(i+1) === "vorb" && u[i+5] === 0x69 && u[i+6] === 0x73){ r = v.getUint32(i+12,true); break; }
+          if (s4(i) === "Opus" && s4(i+4) === "Head"){ r = 48000; break; }
+        }
+      } else if (n > 12 && s4(4) === "ftyp"){
+        var q = 0;
+        while (q + 8 <= n){
+          var bs = v.getUint32(q), bt = s4(q+4), hdr = 8;
+          if (bs === 1){ bs = v.getUint32(q+12); hdr = 16; }
+          if (bs === 0) bs = n - q;
+          if (bt === "moov"){
+            var e = Math.min(n - 20, q + bs);
+            for (i = q + hdr; i < e; i++){
+              if (s4(i) === "mdhd"){ r = u[i+4] === 1 ? v.getUint32(i+24) : v.getUint32(i+16); break; }
+            }
+            break;
+          }
+          if (bs < 8) break;
+          q += bs;
+        }
+      } else if (n > 4 && u[0] === 0x1A && u[1] === 0x45 && u[2] === 0xDF && u[3] === 0xA3){
+        r = 48000;
+        var tk = -1, okr = [8000,11025,12000,16000,22050,24000,32000,44100,48000,88200,96000];
+        for (i = 0; i < Math.min(n - 8, 200000); i++){
+          if (u[i] === 0x16 && u[i+1] === 0x54 && u[i+2] === 0xAE && u[i+3] === 0x6B){ tk = i; break; }
+        }
+        if (tk >= 0){
+          for (i = tk; i < Math.min(n - 10, tk + 4000); i++){
+            if (u[i] === 0xB5 && (u[i+1] === 0x84 || u[i+1] === 0x88)){
+              var fv = Math.round(u[i+1] === 0x84 ? v.getFloat32(i+2) : v.getFloat64(i+2));
+              if (okr.indexOf(fv) >= 0){ r = fv; break; }
+            }
+          }
+        }
+      } else {
+        var o = 0;
+        if (s4(0).slice(0,3) === "ID3" && n > 10){
+          o = 10 + ((u[6] & 127) << 21 | (u[7] & 127) << 14 | (u[8] & 127) << 7 | (u[9] & 127));
+        }
+        for (i = o; i < Math.min(n - 4, o + 4096); i++){
+          if (u[i] === 0xFF && (u[i+1] & 0xE0) === 0xE0){
+            var ver = (u[i+1] >> 3) & 3, lay = (u[i+1] >> 1) & 3, si = (u[i+2] >> 2) & 3;
+            if (ver !== 1 && lay !== 0 && si !== 3){
+              r = (ver === 3 ? [44100,48000,32000] : ver === 2 ? [22050,24000,16000] : [11025,12000,8000])[si];
+              break;
+            }
+            if (lay === 0 && (u[i+1] & 0xF6) === 0xF0){
+              r = [96000,88200,64000,48000,44100,32000,24000,22050,16000,12000,11025,8000,7350][(u[i+2] >> 2) & 15] || 0;
+              break;
+            }
+          }
+        }
+      }
+      return (r >= 3000 && r <= 768000) ? r : 0;
+    }catch(e){ return 0; }
+  }
+  function detectFormat(ab, name){
+    var u = new Uint8Array(ab), n = u.length;
+    function s4(o){ return String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]); }
+    if (n > 12 && s4(0) === "RIFF" && s4(8) === "WAVE") return "wav";
+    if (n > 4 && s4(0) === "fLaC") return "flac";
+    if (n > 4 && s4(0) === "OggS") return "ogg";
+    if (n > 12 && s4(4) === "ftyp") return "m4a";
+    if (n > 4 && u[0] === 0x1A && u[1] === 0x45 && u[2] === 0xDF && u[3] === 0xA3) return "webm";
+    if (n > 3 && (s4(0).slice(0,3) === "ID3" || (u[0] === 0xFF && (u[1] & 0xE0) === 0xE0))) return "mp3";
+    var m = /\.([a-z0-9]+)$/i.exec(name || ""); return m ? m[1].toLowerCase() : "?";
+  }
+  // WAV/FLAC bit depth from header (0 if unknown)
+  function probeBits(ab, fmt){
+    try{
+      var u = new Uint8Array(ab), v = new DataView(ab), n = u.length;
+      function s4(o){ return String.fromCharCode(u[o],u[o+1],u[o+2],u[o+3]); }
+      if (fmt === "wav"){
+        var p = 12;
+        while (p + 8 <= n){
+          var id = s4(p), sz = v.getUint32(p+4,true);
+          if (id === "fmt "){ return v.getUint16(p+22,true); }
+          p += 8 + sz + (sz & 1);
+        }
+      } else if (fmt === "flac" && n > 22){
+        return (((u[20] & 1) << 4) | (u[21] >> 4)) + 1;
+      }
+    }catch(e){}
+    return 0;
+  }
+
+  
+function toDb(x){ return x > 1e-9 ? 20 * Math.log10(x) : -120; }
+  function round(x, d){ var p = Math.pow(10, d); return Math.round(x * p) / p; }
+
+  
+async function sha_unused(){}
+var fftCache={};
+function fft(re,im){var n=re.length,c=fftCache[n];if(!c){c={rev:new Uint32Array(n),cos:new Float64Array(n/2),sin:new Float64Array(n/2)};var bits=Math.log2(n),i;for(i=0;i<n;i++){var r=0,x=i;for(var b=0;b<bits;b++){r=(r<<1)|(x&1);x>>=1;}c.rev[i]=r;}for(i=0;i<n/2;i++){c.cos[i]=Math.cos(2*Math.PI*i/n);c.sin[i]=-Math.sin(2*Math.PI*i/n);}fftCache[n]=c;}
+ var i2,tmp;for(i2=0;i2<n;i2++){var j=c.rev[i2];if(j>i2){tmp=re[i2];re[i2]=re[j];re[j]=tmp;tmp=im[i2];im[i2]=im[j];im[j]=tmp;}}
+ for(var size=2;size<=n;size<<=1){var half=size>>1,step=n/size;for(var s=0;s<n;s+=size){for(var k=0,m=0;k<half;k++,m+=step){var a=s+k,bb=a+half,tr=re[bb]*c.cos[m]-im[bb]*c.sin[m],ti=re[bb]*c.sin[m]+im[bb]*c.cos[m];re[bb]=re[a]-tr;im[bb]=im[a]-ti;re[a]+=tr;im[a]+=ti;}}}}
+/* headers */
+function parseHeader(u8,name){var ext=(name.split(".").pop()||"").toLowerCase(),dv=new DataView(u8.buffer,u8.byteOffset,u8.byteLength);
+ function s4(o){return String.fromCharCode(u8[o],u8[o+1],u8[o+2],u8[o+3]);}
+ if(u8.length>12&&s4(0)==="RIFF"&&s4(8)==="WAVE"){var p=12,f=null,d=null;while(p+8<=u8.length){var id=s4(p),sz=dv.getUint32(p+4,true);if(id==="fmt "){f={tag:dv.getUint16(p+8,true),ch:dv.getUint16(p+10,true),rate:dv.getUint32(p+12,true),bits:dv.getUint16(p+22,true)};if(f.tag===0xFFFE&&sz>=26)f.tag=dv.getUint16(p+32,true);}if(id==="data"){d={off:p+8,len:Math.min(sz,u8.length-p-8)};break;}p+=8+sz+(sz&1);}
+  if(f&&d)return {kind:"wav",rate:f.rate,bits:f.bits,ch:f.ch,tag:f.tag,off:d.off,len:d.len};}
+ if(u8.length>22&&s4(0)==="fLaC"){return {kind:"flac",rate:(u8[18]<<12)|(u8[19]<<4)|(u8[20]>>4),bits:(((u8[20]&1)<<4)|(u8[21]>>4))+1,ch:((u8[20]>>1)&7)+1};}
+ return {kind:"lossy",ext:ext};}
+function effBits(u8,h){if(h.kind!=="wav"||h.tag!==1)return null;var bytes=h.bits>>3;if(bytes<2||bytes>3)return null;var n=Math.min(h.len,24e6),cnt=Math.floor(n/bytes),or=0,i,o=h.off;
+ if(bytes===2){for(i=0;i<cnt;i++){var v=u8[o+2*i]|(u8[o+2*i+1]<<8);if(v&32768)v-=65536;or|=(v<0?-v:v);}}
+ else{for(i=0;i<cnt;i++){var w=u8[o+3*i]|(u8[o+3*i+1]<<8)|(u8[o+3*i+2]<<16);if(w&8388608)w-=16777216;or|=(w<0?-w:w);}}
+ if(!or)return null;var tz=0;while(!((or>>tz)&1))tz++;return {eff:h.bits-tz,file:h.bits};}
+function miniWav(u8,h,maxSec){var bytes=h.bits>>3,fr=h.ch*bytes,maxLen=Math.floor(maxSec*h.rate)*fr;if(h.len<=maxLen)return null;var n=maxLen,b=new ArrayBuffer(44+n),v=new DataView(b);function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));}
+ w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVE");w(12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,h.tag,true);v.setUint16(22,h.ch,true);v.setUint32(24,h.rate,true);v.setUint32(28,h.rate*fr,true);v.setUint16(32,fr,true);v.setUint16(34,h.bits,true);w(36,"data");v.setUint32(40,n,true);new Uint8Array(b,44).set(u8.subarray(h.off,h.off+n));return b;}
+function getCtx(rate){var C=window.AudioContext||window.webkitAudioContext;if(ctxs[rate])return ctxs[rate];var c;try{c=new C({sampleRate:rate});}catch(e){c=null;}if(!c||Math.abs(c.sampleRate-rate)>1){if(!ctxs.def)ctxs.def=new C();c=ctxs.def;}ctxs[rate]=c;return c;}
+async function decode(ab,rate){var c=getCtx(rate||48000),buf=await c.decodeAudioData(ab),n=buf.length,ch=buf.numberOfChannels,m=new Float32Array(n),k,i;for(k=0;k<ch;k++){var d=buf.getChannelData(k);for(i=0;i<n;i++)m[i]+=d[i]/ch;}return {x:m,sr:buf.sampleRate};}
+/* spectrum */
+function spectrum(x,sr){var N=4096,hop=Math.max(N,Math.floor((x.length-N)/300)),frames=[],i,k;
+ for(i=0;i+N<=x.length;i+=hop){var s=0;for(k=0;k<N;k++)s+=x[i+k]*x[i+k];frames.push({i:i,e:s/N});}
+ if(!frames.length)return null;frames.sort(function(a,b){return b.e-a.e;});var use=frames.slice(0,Math.max(1,Math.ceil(frames.length/2)));
+ if(10*Math.log(use[0].e+1e-20)/Math.LN10<-70)return null;
+ var P=new Float64Array(N/2),re=new Float64Array(N),im=new Float64Array(N),win=new Float64Array(N);for(k=0;k<N;k++)win[k]=0.5-0.5*Math.cos(2*Math.PI*k/(N-1));
+ use.forEach(function(f){for(var k=0;k<N;k++){re[k]=x[f.i+k]*win[k];im[k]=0;}fft(re,im);for(var b=0;b<N/2;b++)P[b]+=re[b]*re[b]+im[b]*im[b];});
+ var bw=sr/N,per=Math.max(1,Math.round(100/bw)),nb=Math.floor((N/2)/per),out=new Float32Array(nb);for(var q=0;q<nb;q++){var a=0;for(var z=0;z<per;z++)a+=P[q*per+z];out[q]=10*Math.log(a/per/use.length+1e-30)/Math.LN10;}
+ return {db:out,binHz:per*bw};}
+function mean(a,i,j){var s=0,n=0;for(var k=i;k<=j;k++){if(k>=0&&k<a.length){s+=a[k];n++;}}return n?s/n:0;}
+function findCut(sp){var a=sp.db,hz=sp.binHz,n=a.length,lo=Math.round(500/hz),hi=Math.round(3000/hz),ref=[];for(var i=lo;i<=hi&&i<n;i++)ref.push(a[i]);ref.sort(function(x,y){return x-y;});var rm=ref[Math.floor(ref.length/2)]||0;
+ var w=Math.max(3,Math.round(500/hz)),best=-1,bd=0,start=Math.round(3000/hz),end=n-Math.round(800/hz);
+ for(var c=start;c<end;c++){var L1=mean(a,c-w,c-1),R1=mean(a,c+1,c+w),d=L1-R1;if(d>bd){bd=d;best=c;}}
+ if(best<0||bd<18)return {cut:null,drop:bd};
+ var right=mean(a,best+2,Math.min(n-1,best+Math.round(2000/hz)));if(right>rm-40)return {cut:null,drop:bd};
+ var Lp=mean(a,best-25,best-12),Rp=mean(a,best+12,best+25),mid=(Lp+Rp)/2,cb=best;for(var k=best-12;k<=best+12;k++){if(k>0&&k<n&&a[k]<mid){cb=k;break;}}
+ return {cut:cb*hz,drop:bd,rm:rm};}
+
+function features(x,sr){var n=x.length,hop=Math.max(1,Math.round(sr*0.001)),win=Math.max(4,Math.round(sr*0.003)),nf=Math.floor((n-win-2)/hop);if(nf<10)return null;
+ var y=new Float32Array(n),lp=new Float32Array(n),a=1-Math.exp(-2*Math.PI*800/sr),i,p=0;
+ for(i=2;i<n;i++){y[i]=x[i]-2*x[i-1]+x[i-2];}
+ for(i=0;i<n;i++){p+=a*(x[i]-p);lp[i]=p;}
+ var cy=new Float64Array(n+1),cl=new Float64Array(n+1);for(i=0;i<n;i++){cy[i+1]=cy[i]+y[i]*y[i];cl[i+1]=cl[i]+lp[i]*lp[i];}
+ var eh=new Float32Array(nf),el=new Float32Array(nf);for(var f=0;f<nf;f++){var s=f*hop;eh[f]=(cy[s+win]-cy[s])/win;el[f]=(cl[s+win]-cl[s])/win;}
+ var W=60,ehB=new Float32Array(nf),elB=new Float32Array(nf),stride=5,tmpH=[],tmpL=[];
+ function med(arr,c){var lo=Math.max(0,c-W),hi=Math.min(nf-1,c+W),v=[];for(var q=lo;q<=hi;q++)v.push(arr[q]);v.sort(function(u,w){return u-w;});return v[v.length>>1];}
+ for(var c=0;c<nf;c+=stride){var mh=med(eh,c),ml=med(el,c);for(var d=c;d<c+stride&&d<nf;d++){ehB[d]=mh;elB[d]=ml;}}
+ /* peaks for drawing */
+ var cols=760,pk=new Float32Array(cols*2),per=n/cols;for(var cI=0;cI<cols;cI++){var a0=Math.floor(cI*per),b0=Math.min(n,Math.floor((cI+1)*per)),mn=0,mx=0;for(var q2=a0;q2<b0;q2++){var v=x[q2];if(v<mn)mn=v;if(v>mx)mx=v;}pk[cI*2]=mn;pk[cI*2+1]=mx;}
+ return {eh:eh,el:el,ehB:ehB,elB:elB,hop:hop,sr:sr,nf:nf,dur:n/sr,pk:pk};}
+var SENS={L:30,M:12,H:6};
+function detect(F,sens){var thr=SENS[sens]||12,ev=[],cur=null,floorE=2e-6,gap=12;
+ for(var f=0;f<F.nf;f++){var hr=F.eh[f]/(F.ehB[f]+1e-12);
+  if(F.eh[f]>floorE&&hr>thr){if(cur&&f-cur.last<=gap){cur.last=f;if(hr>cur.hr)cur.hr=hr;}else{cur={first:f,last:f,hr:hr};ev.push(cur);}}}
+ var out=[];ev.forEach(function(e){var d=(e.last-e.first+1)*F.hop/F.sr*1000+3;if(d>60)return;
+  var mH=0,mL=0,lo=Math.max(0,e.first-3),hi=Math.min(F.nf-1,e.last+25);for(var q=lo;q<=hi;q++){var dh=F.eh[q]-F.ehB[q],dl=F.el[q]-F.elB[q];if(dh>mH)mH=dh;if(dl>mL)mL=dl;}
+  if(mL>8*mH)return;
+  out.push({t:e.first*F.hop/F.sr,ms:Math.round(d),db:10*Math.log(e.hr)/Math.LN10});});
+ return out;}
+
+
+async function deepAnalyze(blob,S){var r={iss:[]},ab=await blob.arrayBuffer(),u8=new Uint8Array(ab),name=blob.name||"";
+ var fmt=detectFormat(ab,name),h=parseHeader(u8,name),nat=probeRate(ab),AC=window.AudioContext||window.webkitAudioContext,cx,buf;
+ try{cx=nat?new AC({sampleRate:nat}):new AC();}catch(e){cx=new AC();}
+ try{buf=await cx.decodeAudioData(ab.slice(0));}catch(e){r.error=1;return r;}finally{try{cx.close();}catch(e){}}
+ r.sr=nat||Math.round(buf.sampleRate);r.ch=buf.numberOfChannels;r.dur=buf.duration;
+ var N=buf.length,C=buf.numberOfChannels,d=[],c;for(c=0;c<C;c++)d.push(buf.getChannelData(c));
+ var x=new Float32Array(N),peak=0,clipped=0,run=0,sumAll=0,dcSum=0,ident=(C===2),i,k;
+ var fl=Math.max(1,Math.round(buf.sampleRate*0.02)),nf=Math.floor(N/fl),fr=new Float64Array(nf),fi=0,fs=0,fc=0;
+ for(i=0;i<N;i++){var s=0,ap=0;for(k=0;k<C;k++){var vv=d[k][i];s+=vv;var av=vv<0?-vv:vv;if(av>ap)ap=av;}s/=C;x[i]=s;if(ap>peak)peak=ap;
+  if(ap>=0.999){run++;if(run===3)clipped+=3;else if(run>3)clipped++;}else run=0;
+  if(ident&&d[1][i]!==d[0][i])ident=false;dcSum+=s;sumAll+=s*s;fs+=s*s;fc++;if(fc===fl&&fi<nf){fr[fi++]=Math.sqrt(fs/fc);fs=0;fc=0;}}
+ r.peak=toDb(peak);r.rms=toDb(Math.sqrt(sumAll/Math.max(1,N)));r.clipPct=N?clipped/N*100:0;r.dc=Math.abs(dcSum/Math.max(1,N));r.fake=(C===2&&ident&&peak>0);
+ if(nf>=5){var dbs=Array.prototype.map.call(fr,toDb),so=dbs.slice().sort(function(a,b){return a-b;}),noise=so[Math.floor(nf*0.1)];r.noise=noise;
+  var thr=Math.max(noise+12,-55),first=-1,last=-1,aS=0,aN=0;for(var f=0;f<nf;f++){if(dbs[f]>thr){if(first<0)first=f;last=f;aS+=fr[f]*fr[f];aN++;}}
+  if(first<0){r.nosp=true;}else{r.lead=first*0.02;r.trail=(nf-1-last)*0.02;r.snr=toDb(Math.sqrt(aS/aN))-noise;}}
+ else{r.noise=r.peak;r.nosp=true;}
+ if(S.auth&&peak>1e-4){try{var sr2=buf.sampleRate,sp=spectrum(x,sr2);if(sp){var fc2=findCut(sp),nyq=(h.rate||sr2)/2;
+   if(h.kind!=="lossy"&&fc2.cut&&fc2.cut<nyq-700){var std=[3900,5400,7900,10900,21900],up=null,bd=1e9;std.forEach(function(s2){var dd=Math.abs(fc2.cut-s2);if(dd<=(s2>20000?450:1000)&&dd<bd){bd=dd;up=s2;}});
+    if(up&&sr2>2*up+2000)r.up=Math.round((up+100)*2/100)/10;
+    else if(fc2.cut>=14500&&fc2.cut<=20800&&sr2>=32000)r.lossy=Math.round(fc2.cut/100)/10;
+    else r.cutk=Math.round(fc2.cut/100)/10;}}
+  if(h.kind==="wav"){var eb=effBits(u8,h);if(eb&&eb.eff<=eb.file-4)r.eff=eb;}}catch(e){}}
+ if(S.mou){try{var F=features(x,buf.sampleRate);if(F){var ev=detect(F,"M");r.mouthN=ev.length;r.mouthR=r.dur>0?ev.length/r.dur:0;}}catch(e){}}
+ return r;}
+function deepSpec(){function nv(id){var v=parseFloat($(id).value);return isNaN(v)?null:v;}
+ return {deep:$("kDeep").checked,auth:$("kAuth").checked,mou:$("kMouth").checked,clip:nv("qClip"),peak:nv("qPeak"),noise:nv("qNoise"),snr:nv("qSnr"),lead:nv("qLead"),trail:nv("qTrail"),mouth:nv("qMouth")};}
+function deepIssues(f,r,S,out){var rd=function(v,n){var p=Math.pow(10,n);return Math.round(v*p)/p;};
+ function add(t,lv,d){out.push({t:t,lv:lv,file:f.name,d:d});}
+ if(r.error){add("qual",1,["dRead"]);return;}
+ var tC=S.clip==null?0.05:S.clip,tP=S.peak==null?-12:S.peak,tN=S.noise==null?-50:S.noise,tS=S.snr==null?25:S.snr,tM=S.mouth==null?0.15:S.mouth;
+ if(r.peak<-60){add("qual",2,["dSilent"]);return;}
+ if(r.clipPct>tC)add("qual",r.clipPct>tC*10?2:1,["dClip",rd(r.clipPct,2)]);
+ if(r.peak<tP)add("qual",r.peak<tP-18?2:1,["dPeak",rd(r.peak,1)]);
+ if(r.nosp)add("qual",1,["dNosp"]);
+ else{if(r.noise>tN)add("qual",r.noise>tN+Math.abs(tN)*0.2?2:1,["dNoise",rd(r.noise,1)]);
+  if(r.snr!=null&&r.snr<tS)add("qual",r.snr<tS/2?2:1,["dSnr",rd(r.snr,1)]);
+  if(S.lead!=null&&r.lead<S.lead)add("qual",2,["dLead",rd(r.lead,2),S.lead]);
+  if(S.trail!=null&&r.trail<S.trail)add("qual",2,["dTrail",rd(r.trail,2),S.trail]);}
+ if(r.fake)add("qual",1,["dFake"]);if(r.dc>0.02)add("qual",1,["dDc"]);
+ if(r.up)add("auth",2,["dUp",r.up]);if(r.lossy)add("auth",1,["dLossy",r.lossy]);if(r.cutk)add("auth",1,["dCut",r.cutk]);if(r.eff)add("auth",2,["dEff",r.eff.eff,r.eff.file]);
+ if(r.mouthN!=null&&r.mouthR>tM&&r.mouthN>=2)add("mouth",r.mouthR>tM*3?2:1,["dMouth",r.mouthN,rd(r.mouthR,2)]);}
 var AUD=/\.(wav|mp3|flac|ogg|m4a|aac|opus|webm)$/i;
 var entries=[],ignored=0,REP=null,running=false;
 function msg(txt){var m=$("msg");m.textContent=txt;m.style.display=txt?"block":"none";}
@@ -260,7 +517,7 @@ async function run(){
  var pat=parsePattern($("pat").value),allow=parseAllow($("allow").value);
  var expRaw=$("exp").value.split(/\r\n|\n|\r/).map(function(x){return x.trim();}).filter(Boolean);
  var sFmt=$("sFmt").value,sSr=+$("sSr").value,sCh=+$("sCh").value,sBit=+$("sBit").value,sMin=parseFloat($("sMin").value),sMax=parseFloat($("sMax").value);
- var files=[],issues=[],hashes={};
+ var files=[],issues=[],hashes={},DS=deepSpec();
  for(var i=0;i<entries.length;i++){
   var en=entries[i],f={name:en.name,path:en.path,ext:extOf(en.name),stem:noExt(en.name),size:0,fmt:extOf(en.name),sr:"",ch:"",bits:"",dur:"",hash:"",tokens:null};
   try{
@@ -269,6 +526,7 @@ async function run(){
    if(f.ext==="wav"){var w=probeWav(head,f.size);if(w){f.sr=w.sr;f.ch=w.ch;f.bits=w.bits;f.dur=+w.dur.toFixed(3);}else f.bad=true;}
    if(f.size<1024&&f.ext==="wav")f.empty=true;else if(f.size===0)f.empty=true;
    if(crypto&&crypto.subtle&&f.size<400*1048576){f.hash=hex(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer()));}
+   if(DS.deep&&!f.empty){try{var bb=new File([blob],en.name);f.deep=await deepAnalyze(bb,DS);if(!f.deep.error&&!f.sr){f.sr=f.deep.sr;f.ch=f.deep.ch;f.dur=+f.deep.dur.toFixed(3);}}catch(e){f.deep={error:1};}}
   }catch(e){f.bad=true;}
   files.push(f);
   fill.style.width=Math.round((i+1)/entries.length*100)+"%";
@@ -282,10 +540,11 @@ async function run(){
   if(f.empty)issues.push({t:"empty",file:f.name,d:["dEmpty"]});
   else if(f.bad)issues.push({t:"empty",file:f.name,d:["dBad"]});
   if(sFmt&&f.ext!==sFmt)issues.push({t:"spec",file:f.name,d:["dFmt",f.ext,sFmt]});
-  if(f.ext==="wav"&&!f.bad&&!f.empty){
+  if(f.deep)deepIssues(f,f.deep,DS,issues);
+  if(!f.bad&&!f.empty&&f.sr){
    if(sSr&&f.sr!==sSr)issues.push({t:"spec",file:f.name,d:["dSr",f.sr,sSr]});
    if(sCh&&f.ch!==sCh)issues.push({t:"spec",file:f.name,d:["dCh",f.ch,sCh]});
-   if(sBit&&f.bits!==sBit)issues.push({t:"spec",file:f.name,d:["dBit",f.bits,sBit]});
+   if(sBit&&f.ext==="wav"&&f.bits!==sBit)issues.push({t:"spec",file:f.name,d:["dBit",f.bits,sBit]});
    if(!isNaN(sMin)&&f.dur<sMin)issues.push({t:"spec",file:f.name,d:["dMin",f.dur.toFixed(2),sMin]});
    if(!isNaN(sMax)&&f.dur>sMax)issues.push({t:"spec",file:f.name,d:["dMax",f.dur.toFixed(2),sMax]});}
  });
@@ -302,12 +561,12 @@ async function run(){
   expRaw.forEach(function(x){var s=noExt(x);expStems[s]=1;expLow[s.toLowerCase()]=1;});
   Object.keys(expStems).forEach(function(s){if(!have[s]){var ci=haveLow[s.toLowerCase()];issues.push({t:"miss",file:s,d:ci?["dCase"]:[]});missing++;}});
   files.forEach(function(f){if(!expLow[f.stem.toLowerCase()]){issues.push({t:"extra",file:f.name,d:[]});extra++;}});
-  REP={files:files,issues:issues,exp:Object.keys(expStems).length,pat:pat};
- }else REP={files:files,issues:issues,exp:0,pat:pat};
+  REP={files:files,issues:issues,exp:Object.keys(expStems).length,pat:pat,deep:DS.deep,ds:DS};
+ }else REP={files:files,issues:issues,exp:0,pat:pat,deep:DS.deep,ds:DS};
  running=false;$("go").disabled=false;bar.style.display="none";
  render();
 }
-var GROUPS=[["miss","gMiss","pMiss"],["extra","gExtra","pExtra"],["name","gName","pName"],["dup","gDup","pDup"],["spec","gSpec","pSpec"],["empty","gEmpty","pEmpty"]];
+var GROUPS=[["miss","gMiss","pMiss"],["extra","gExtra","pExtra"],["name","gName","pName"],["dup","gDup","pDup"],["spec","gSpec","pSpec"],["empty","gEmpty","pEmpty"],["qual","gQual","pQual"],["auth","gAuth","pAuth"],["mouth","gMouth","pMouth"]];
 function det(d){if(!d||!d.length)return "";return tf(d[0],d[1]===undefined?"":d[1],d[2]===undefined?"":d[2]);}
 function summaryText(){
  var t=T[L],c={};REP.issues.forEach(function(i){c[i.t]=(c[i.t]||0)+1;});
@@ -324,7 +583,7 @@ function render(){
  var v=$("verdict");v.className="big "+(total?"bad":"ok");v.textContent=total?tf("hasprob",total,""):t.allgood;
  var ph="";ph+='<span class="pill">'+esc2(t.pFiles)+": "+REP.files.length+"</span>";
  if(REP.exp)ph+='<span class="pill">'+esc2(t.pExp)+": "+REP.exp+"</span>";
- GROUPS.forEach(function(g){var n=c[g[0]]||0;if(g[0]==="miss"||g[0]==="extra"){if(!REP.exp)return;}ph+='<span class="pill '+(n?"err":"ok")+'">'+esc2(t[g[2]])+": "+n+"</span>";});
+ GROUPS.forEach(function(g){var n=c[g[0]]||0;if(g[0]==="miss"||g[0]==="extra"){if(!REP.exp)return;}if((g[0]==="qual"||g[0]==="auth"||g[0]==="mouth")&&!REP.deep)return;ph+='<span class="pill '+(n?"err":"ok")+'">'+esc2(t[g[2]])+": "+n+"</span>";});
  $("pills").innerHTML=ph;
  var gh="";
  GROUPS.forEach(function(g){var list=REP.issues.filter(function(i){return i.t===g[0];});if(!list.length)return;
@@ -347,9 +606,66 @@ drop.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files
 inp.addEventListener("change",function(){if(inp.files.length)addFiles(inp.files);inp.value="";});
 $("expFile").addEventListener("click",function(){$("expIn").click();});
 $("expIn").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){var l=String(rd.result||"").replace(/^﻿/,"").split(/\r\n|\n|\r/).map(function(x){return x.split(/[,\t;]/)[0].trim().replace(/^"|"$/g,"");}).filter(Boolean);$("exp").value=l.join("\n");};rd.readAsText(f,"UTF-8");});
+
+function lvOf(i){if(i.lv)return i.lv;if(i.t==="dup"&&i.d&&i.d[0]==="dSameData")return 1;return 2;}
+function fileIssues(f){return REP.issues.filter(function(i){return i.file===f.name||i.file===f.path;});}
+function statusOf(f){var lv=0;fileIssues(f).forEach(function(i){var v=lvOf(i);if(v>lv)lv=v;});return lv===2?"fail":lv===1?"warn":"ok";}
+function detT(tt,d){if(!d||!d.length)return "";return (tt[d[0]]||d[0]).replace("%a",d[1]===undefined?"":d[1]).replace("%b",d[2]===undefined?"":d[2]).replace("%%","%");}
+function fileNotes(tt,f){return fileIssues(f).map(function(i){var d=detT(tt,i.d);return (tt[GROUPS.filter(function(g){return g[0]===i.t;})[0][2]]||"")+(d?": "+d:"");});}
+function repCounts(){var c={ok:0,warn:0,fail:0};REP.files.forEach(function(f){c[statusOf(f)]++;});return c;}
+function repSpecRows(tt){var o=[],p=$("pat").value.trim(),n=REP.exp,S=REP.ds;function a(k,v){if(v!==""&&v!=null&&v!==0&&!(typeof v==="number"&&isNaN(v)))o.push([k,String(v)]);}
+ a(tt.r_pat,p);a(tt.r_exp,n);a(tt.lFmt,$("sFmt").value);a(tt.lSr,+$("sSr").value);a(tt.lCh,+$("sCh").value);a(tt.lBit,+$("sBit").value);a(tt.lMin,parseFloat($("sMin").value));a(tt.lMax,parseFloat($("sMax").value));
+ if(S.deep){a(tt.lClip,S.clip==null?0.05:S.clip);a(tt.lPeak,S.peak==null?-12:S.peak);a(tt.lNoise,S.noise==null?-50:S.noise);a(tt.lSnr,S.snr==null?25:S.snr);a(tt.lLead,S.lead);a(tt.lTrail,S.trail);if(S.mou)a(tt.lMouth,S.mouth==null?0.15:S.mouth);if(S.auth)a(tt.kAuth,"✓");}
+ return o;}
+function byTypeRows(tt){var m={},o=[];REP.issues.forEach(function(i){var g=GROUPS.filter(function(x){return x[0]===i.t;})[0],k=i.t+"|"+(i.d&&i.d[0]||""),e=m[k];var lbl=(i.d&&i.d[0]&&tt["sl_"+i.d[0]])?tt[g[1]]+" — "+tt["sl_"+i.d[0]]:tt[g[1]];if(!e){e=m[k]={txt:lbl,n:0,lv:lvOf(i)};o.push(e);}e.n++;});o.sort(function(a,b){return b.n-a.n;});return o;}
+function esc3(s){return String(s==null?"":s).replace(/[&<>"]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m];});}
+function buildReport(lg){var tt=T[lg],c=repCounts(),n=REP.files.length,pr=n?Math.round(c.ok/n*100):0,rtl=tt.dir==="rtl";
+ var proj=esc3($("pProj").value.trim()||"–"),cli=esc3($("pCli").value.trim()||"–"),by=esc3($("pBy").value.trim()||"–"),date=new Date().toISOString().slice(0,10);
+ var sr=repSpecRows(tt),bt=byTypeRows(tt),act=REP.files.filter(function(f){return statusOf(f)!=="ok";}),miss=REP.issues.filter(function(i){return i.t==="miss";}),extra=REP.issues.filter(function(i){return i.t==="extra";});
+ var st={ok:tt.stOk,warn:tt.stWarn,fail:tt.stFail};
+ var h='<!doctype html><html lang="'+lg+'" dir="'+tt.dir+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+esc3(tt.r_title)+' - '+proj+'</title><style>'
+ +'body{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;color:#1c1b29;margin:0;background:#f4f3fa;line-height:1.55}.pg{max-width:900px;margin:0 auto;padding:28px 22px;background:#fff}'
+ +'h1{margin:0 0 4px;font-size:26px}h2{font-size:18px;margin:26px 0 8px;border-bottom:2px solid #7c4dff;padding-bottom:4px}.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:14px 0}.meta div{background:#f4f3fa;border-radius:10px;padding:8px 12px}.meta span{display:block;font-size:12px;color:#666}'
+ +'.ban{border-radius:14px;padding:16px 18px;color:#fff;font-weight:700;font-size:20px;margin:16px 0;background:'+(c.fail?"#d93025":c.warn?"#d98a00":"#2e9e57")+'}'
+ +'.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}.cards div{border:1px solid #d9d6ec;border-radius:12px;padding:10px;text-align:center}.cards b{display:block;font-size:26px}'
+ +'table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}th{background:#7c4dff;color:#fff;padding:6px;text-align:start}td{border-bottom:1px solid #e3e1f0;padding:6px;vertical-align:top;text-align:start}.p{display:inline-block;padding:1px 9px;border-radius:99px;color:#fff;font-weight:700;font-size:12px}.ok{background:#2e9e57}.warn{background:#d98a00}.fail{background:#d93025}.n{direction:ltr;white-space:nowrap;unicode-bidi:embed}.f{direction:ltr;unicode-bidi:embed;word-break:break-all}'
+ +'.ft{margin-top:24px;font-size:12px;color:#666}@media print{body{background:#fff}.pg{padding:0}h2{break-after:avoid}tr{break-inside:avoid}}</style></head><body><div class="pg">'
+ +'<h1>'+esc3(tt.r_title)+'</h1><div class="meta"><div><span>'+esc3(tt.r_proj)+'</span>'+proj+'</div><div><span>'+esc3(tt.r_cli)+'</span>'+cli+'</div><div><span>'+esc3(tt.r_by)+'</span>'+by+'</div><div><span>'+esc3(tt.r_date)+'</span>'+date+'</div></div>'
+ +'<div class="ban">'+pr+'% '+esc3(tt.r_pass)+' ('+c.ok+' / '+n+')'+(c.warn?' · ⚠ '+c.warn:'')+'</div>'
+ +'<h2>'+esc3(tt.r_sum)+'</h2><div class="cards"><div><span>'+esc3(tt.pFiles)+'</span><b>'+n+'</b></div><div><span>'+esc3(tt.stOk)+'</span><b style="color:#2e9e57">'+c.ok+'</b></div><div><span>'+esc3(tt.stWarn)+'</span><b style="color:#d98a00">'+c.warn+'</b></div><div><span>'+esc3(tt.stFail)+'</span><b style="color:#d93025">'+c.fail+'</b></div></div>'
+ +'<h2>'+esc3(tt.r_spec)+'</h2>'+(sr.length?'<table>'+sr.map(function(q){return '<tr><td>'+esc3(q[0])+'</td><td class="n">'+esc3(q[1])+'</td></tr>';}).join("")+'</table>':'<p>'+esc3(tt.r_none)+'</p>');
+ if(miss.length)h+='<h2>'+esc3(tt.r_miss)+' ('+miss.length+')</h2><table>'+miss.slice(0,400).map(function(i){return '<tr><td class="f">'+esc3(i.file)+'</td></tr>';}).join("")+'</table>';
+ if(extra.length)h+='<h2>'+esc3(tt.r_extra)+' ('+extra.length+')</h2><table>'+extra.slice(0,400).map(function(i){return '<tr><td class="f">'+esc3(i.file)+'</td></tr>';}).join("")+'</table>';
+ if(bt.length)h+='<h2>'+esc3(tt.r_pr)+'</h2><table><tr><th>'+esc3(tt.r_notes)+'</th><th>'+esc3(tt.r_cnt)+'</th></tr>'+bt.map(function(e){return '<tr><td>'+(e.lv===2?"✖ ":"⚠ ")+esc3(e.txt)+'</td><td class="n">'+e.n+'</td></tr>';}).join("")+'</table>';
+ h+='<h2>'+esc3(tt.r_act)+'</h2>';
+ if(!act.length&&!miss.length)h+='<p>'+esc3(tt.r_ok)+'</p>';
+ else if(act.length)h+='<table><tr><th>'+esc3(tt.r_status)+'</th><th>'+esc3(tt.r_file)+'</th><th>'+esc3(tt.r_notes)+'</th></tr>'+act.map(function(f){var s2=statusOf(f);return '<tr><td><span class="p '+s2+'">'+esc3(st[s2])+'</span></td><td class="f">'+esc3(f.name)+'</td><td>'+fileNotes(tt,f).map(esc3).join("<br>")+'</td></tr>';}).join("")+'</table>';
+ h+='<h2>'+esc3(tt.r_all)+'</h2><table><tr><th>'+esc3(tt.r_status)+'</th><th>'+esc3(tt.r_file)+'</th><th>'+esc3(tt.lFmt)+'</th><th>'+esc3(tt.lSr)+'</th><th>'+esc3(tt.lCh)+'</th><th>s</th></tr>'+REP.files.map(function(f){var s2=statusOf(f);return '<tr><td><span class="p '+s2+'">'+esc3(st[s2])+'</span></td><td class="f">'+esc3(f.name)+'</td><td>'+esc3((f.fmt||"").toUpperCase())+(f.bits?" "+f.bits+"b":"")+'</td><td class="n">'+(f.sr||"–")+'</td><td>'+(f.ch||"–")+'</td><td class="n">'+(f.dur!==""&&f.dur!=null?(+f.dur).toFixed(2):"–")+'</td></tr>';}).join("")+'</table>'
+ +'<p class="ft">'+esc3(tt.r_note)+'<br>'+esc3(tt.r_gen)+'</p></div></body></html>';return h;}
+function dlBlob(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},2500);}
+function loadXlsx(){return new Promise(function(r){if(window.XLSX)return r();var e=document.createElement("script");e.src="/vendor/xlsx.full.min.js";e.onload=r;document.head.appendChild(e);});}
+$("dRep").addEventListener("click",function(){if(!REP)return;dlBlob(new Blob([buildReport($("rl").value)],{type:"text/html;charset=utf-8"}),"delivery-report.html");});
+$("dXls").addEventListener("click",async function(){if(!REP)return;await loadXlsx();var tt=T[$("rl").value],c=repCounts(),wb=XLSX.utils.book_new(),st={ok:tt.stOk,warn:tt.stWarn,fail:tt.stFail};
+ var sm=[[tt.r_title],[tt.r_proj,$("pProj").value],[tt.r_cli,$("pCli").value],[tt.r_by,$("pBy").value],[tt.r_date,new Date().toISOString().slice(0,10)],[],[tt.pFiles,REP.files.length],[tt.stOk,c.ok],[tt.stWarn,c.warn],[tt.stFail,c.fail],[],[tt.r_spec]].concat(repSpecRows(tt)).concat([[],[tt.r_pr]]).concat(byTypeRows(tt).map(function(e){return [e.txt,e.n];}));
+ var w1=XLSX.utils.aoa_to_sheet(sm);w1["!cols"]=[{wch:40},{wch:40}];XLSX.utils.book_append_sheet(wb,w1,"Summary");
+ var rows=[[tt.r_status,tt.r_file,tt.lFmt,tt.lSr,tt.lCh,tt.lBit,"s","bytes","peak dBFS","noise dBFS","SNR dB",tt.r_notes]];
+ REP.files.forEach(function(f){var r=f.deep&&!f.deep.error?f.deep:{},m=function(v){return v==null?"":Math.round(v*10)/10;};rows.push([st[statusOf(f)],f.name,f.fmt,f.sr,f.ch,f.bits,f.dur,f.size,m(r.peak),m(r.noise),m(r.snr),fileNotes(tt,f).join(" | ")]);});
+ var w2=XLSX.utils.aoa_to_sheet(rows);w2["!cols"]=[{wch:10},{wch:36},{wch:8},{wch:10},{wch:6},{wch:6},{wch:8},{wch:10},{wch:10},{wch:10},{wch:8},{wch:70}];XLSX.utils.book_append_sheet(wb,w2,"Files");
+ var ms=REP.issues.filter(function(i){return i.t==="miss"||i.t==="extra";}).map(function(i){return [i.t==="miss"?tt.r_miss:tt.r_extra,i.file];});if(ms.length){XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet([[tt.r_status,tt.r_file]].concat(ms)),"Missing-Extra");}
+ dlBlob(new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/octet-stream"}),"delivery-report.xlsx");});
+$("dZip").addEventListener("click",async function(){if(!REP)return;await loadZipLib();var z=new JSZip(),inw=$("inclW").checked,lg=$("rl").value;
+ for(var i=0;i<REP.files.length;i++){var f=REP.files[i],s2=statusOf(f),okk=s2==="ok"||(s2==="warn"&&inw),b=await entries[i].get();z.file((okk?"accepted/":"rejected/")+f.name,b);}
+ z.file("delivery-report.html",buildReport(lg));
+ dlBlob(await z.generateAsync({type:"blob",compression:"STORE"}),"delivery_package.zip");});
+var SAVE_IDS=["pat","allow","exp","sFmt","sSr","sCh","sBit","sMin","sMax","qClip","qPeak","qNoise","qSnr","qLead","qTrail","qMouth","pProj","pCli","pBy"],SAVE_CK=["kDeep","kAuth","kMouth"];
+$("kDeep").addEventListener("change",function(){$("deepBox").style.display=this.checked?"block":"none";});
+$("svS").addEventListener("click",function(){var o={};SAVE_IDS.forEach(function(k){o[k]=$(k).value;});SAVE_CK.forEach(function(k){o[k]=$(k).checked;});dlBlob(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}),"sayvoi-delivery-settings.json");});
+$("ldS").addEventListener("click",function(){$("ldIn").click();});
+$("ldIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;try{var o=JSON.parse(await f.text());SAVE_IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k];});SAVE_CK.forEach(function(k){if(o[k]!==undefined)$(k).checked=!!o[k];});$("deepBox").style.display=$("kDeep").checked?"block":"none";}catch(e){}});
+$("rl").value=L;
 $("go").addEventListener("click",run);
 $("clr").addEventListener("click",function(){entries=[];ignored=0;REP=null;$("res").style.display="none";msg("");showLoaded();});
-$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
+$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}$("rl").value=L;applyLang();});
 applyLang();
 })();
 </script>
