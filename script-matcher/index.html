@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="twitter:card" content="summary_large_image">
+<title>Script vs Recordings Matcher | Sayvoi</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%27 stop-color=%27%237c4dff%27/%3E%3Cstop offset=%271%27 stop-color=%27%23ff8a3d%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27url(%23g)%27/%3E%3Ctext x=%2732%27 y=%2745%27 font-size=%2742%27 font-family=%27Arial%27 font-weight=%27900%27 fill=%27white%27 text-anchor=%27middle%27%3ES%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+.dc .row{display:flex;flex-wrap:wrap;gap:12px;margin:14px 0}
+.dc .col{flex:1 1 150px;min-width:0}
+.dc label{display:block;font-weight:700;margin-bottom:6px}
+.dc select,.dc input[type=number]{width:100%;padding:10px;border:1px solid rgba(128,128,128,.45);border-radius:10px;font:inherit;background:transparent;color:inherit;box-sizing:border-box}
+.dc select option{color:#111;background:#fff}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:28px 14px;text-align:center;cursor:pointer;background:rgba(124,77,255,.06);margin:14px 0}
+.dc .drop.over{background:rgba(124,77,255,.18)}
+.dc .b{padding:11px 20px;border:0;border-radius:12px;font:inherit;font-weight:800;cursor:pointer;color:#fff;background:linear-gradient(135deg,#7c4dff,#ff8a3d)}
+.dc .b.sec{background:transparent;color:inherit;border:2px solid rgba(128,128,128,.5)}
+.dc .b:disabled{opacity:.5;cursor:not-allowed}
+.dc .btns{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.dc .note{margin-top:12px;padding:12px;border-radius:12px;border:1px solid rgba(124,77,255,.5);background:rgba(124,77,255,.08)}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.dc .card{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.35)}
+.dc .card small{display:block;opacity:.75}
+.dc .card strong{font-size:1.25em;direction:ltr;display:inline-block}
+.dc .prog{height:8px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:8px 0;display:none}
+.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+.dc .tw{overflow-x:auto;max-height:520px;overflow-y:auto;border:1px solid rgba(128,128,128,.35);border-radius:12px}
+.dc table{border-collapse:collapse;width:100%;direction:ltr;text-align:left;min-width:760px}
+.dc th,.dc td{padding:7px 9px;border-bottom:1px solid rgba(128,128,128,.25);white-space:nowrap}
+.dc th{position:sticky;top:0;background:#7c4dff;color:#fff;cursor:pointer;user-select:none}
+.dc td.nm{white-space:normal;word-break:break-all;max-width:260px}
+.dc tr.bad td{background:rgba(224,160,48,.18)}
+.dc .flag{color:#b35c00;font-weight:700}
+.dc .chk{display:flex;align-items:center;gap:8px;margin:10px 0}
+.dc .chk label{margin:0;font-weight:600}
+.langsw{float:right;margin:0 0 8px}
+[dir=rtl] .langsw{float:left}
+.dc .drop{border:2px dashed rgba(124,77,255,.6);border-radius:16px;padding:22px;text-align:center;margin:14px 0}
+.dc .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:14px 0}
+.dc .cards div{padding:12px;border-radius:14px;border:1px solid rgba(128,128,128,.4);text-align:center}
+.dc .cards b{display:block;font-size:1.7em;direction:ltr}
+.dc table.tt{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+.dc table.tt th,.dc table.tt td{border-bottom:1px solid rgba(128,128,128,.3);padding:6px;vertical-align:top;text-align:start}
+.dc table.tt tr.clk{cursor:pointer}.dc table.tt tr.clk:hover{background:rgba(124,77,255,.08)}.dc table.tt tr.sel{background:rgba(124,77,255,.16)}
+.dc .tw{overflow-x:auto}.dc .num{direction:ltr;white-space:nowrap}
+.dc .pill{display:inline-block;padding:2px 9px;border-radius:999px;font-weight:700;font-size:12.5px;color:#fff}
+.dc .pill.ok{background:#2e9e57}.dc .pill.warn{background:#d98a00}.dc .pill.bad{background:#d93025}.dc .pill.info{background:#6b7280}
+.dc canvas.sp{width:100%;max-width:760px;height:260px;display:block;border:1px solid rgba(128,128,128,.4);border-radius:14px;margin:8px 0}
+.dc .g2z{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.dc .hide{display:none}
+.dc .prog{height:10px;border-radius:8px;background:rgba(128,128,128,.25);overflow:hidden;margin:10px 0}.dc .prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,#7c4dff,#ff8a3d)}
+</style>
+<link rel="stylesheet" href="/assets/nav.css?v=1">
+<script src="/assets/nav.js?v=1" defer></script>
+</head>
+<body>
+<div class="wrap">
+<nav class="top" id="nav"></nav>
+<article class="dc">
+<button class="b sec langsw" id="langBtn" type="button" style="padding:6px 14px">العربية</button>
+<h1 data-i="h1"></h1><p data-i="lead"></p><div class="note" data-i="note"></div>
+<h3 data-i="rT"></h3><div class="drop" id="drop"><b id="rN"></b><input type="file" id="rIn" multiple style="display:none"><div class="btns" style="justify-content:center"><button class="b sec" id="rB" type="button" data-i="rP"></button></div></div>
+<h3 data-i="sT"></h3><textarea id="scr" rows="6" style="width:100%;box-sizing:border-box" dir="auto"></textarea>
+<div class="btns"><button class="b sec" id="sB" type="button" data-i="sP"></button><select id="zsel" class="hide" style="width:auto"></select></div><input type="file" id="sIn" style="display:none"><p id="sMsg" style="font-weight:700;color:#c5221f"></p>
+<h3 data-i="mT"></h3><p><select id="meth" style="width:auto"><option value="auto" data-o="mA"></option><option value="num" data-o="mN"></option><option value="ord" data-o="mO"></option></select> &nbsp; <label><span data-i="offL"></span> <input type="number" id="off" value="0" step="1" style="width:5em"></label></p><p style="font-size:.9em;opacity:.8" data-i="offH"></p>
+<p><label><span data-i="pf"></span> <input type="text" id="pf" value="S" size="8" dir="ltr"></label> &nbsp; <label><span data-i="dg"></span> <select id="dg" style="width:auto"><option>2</option><option selected>3</option><option>4</option></select></label> &nbsp; <label><input type="checkbox" id="inc"> <span data-i="inc"></span></label></p>
+<div class="btns"><button class="b" id="goB" type="button" data-i="go"></button><button class="b sec" id="rstB" type="button" data-i="reset"></button></div>
+<div class="prog hide" id="pg"><i id="pgi"></i></div><p id="pgt" class="hide"></p><p id="warn" style="font-weight:700;color:#c5221f"></p>
+<div id="out" class="hide"><p id="usedM" style="font-weight:700"></p>
+<div class="cards"><div><span data-i="cS"></span><b id="cS">0</b></div><div><span data-i="cF"></span><b id="cF">0</b></div><div><span data-i="cM"></span><b id="cM">0</b></div><div><span data-i="cX"></span><b id="cX">0</b></div><div><span data-i="cE"></span><b id="cE">0</b></div><div><span data-i="cD"></span><b id="cD">0</b></div><div><span data-i="cO"></span><b id="cO">0</b></div></div>
+<div class="btns"><button class="b" id="zipB" type="button" data-i="dl"></button><button class="b sec" id="xC" type="button" data-i="dlC"></button><button class="b sec" id="xX" type="button" data-i="dlX"></button><button class="b sec" id="xM" type="button" data-i="dlM"></button></div>
+<div class="tw"><table class="tt" id="tt"></table></div>
+<h3 data-i="exT"></h3><div class="tw"><table class="tt" id="tx"></table></div>
+</div>
+<h2 data-i="h2n"></h2><ul><li data-h="n1"></li><li data-h="n2"></li><li data-h="n3"></li><li data-h="n4"></li></ul>
+<p style="margin-top:22px"><a href="/" data-i="back"></a></p>
+</article>
+<footer id="foot"></footer>
+</div>
+<script>
+(function(){
+var T={en:{dir:"ltr",btn:"العربية",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/sentence-splitter/">Sentence splitter</a><a href="/audio-renamer/">Batch renamer</a><a href="/audio-cleaner/">Audio cleaner</a><a href="/audio-speed/">Speed changer</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"Script vs Recordings Matcher",lead:"Add a ZIP of recorded sentences and the script. The page lines the files up with the script, lists the sentences that have no recording and the files that have no sentence, and gives you a ZIP with the files named in script order.",
+ note:"The page matches files to sentences by the number in the file name, or by order. It does not listen to the speech, so it cannot tell if a file says a different sentence. Everything runs in your browser and nothing is uploaded.",
+ rT:"1. The recordings (a ZIP, or many files)",rP:"Choose ZIP or files",noR:"No recordings chosen",nR:"{N} audio files",
+ sT:"2. The script (one sentence per line)",sP:"Choose a text file or ZIP",sPh:"Paste the sentences here, one per line",sMsg:"No text, CSV, Excel or Word file was found inside this ZIP. Files found: {F}",zS:"Script file",
+ mT:"3. How to match files to sentences",mA:"Automatic",mN:"By the number in the file name",mO:"By order of the file names",
+ offL:"Add to the file number",offH:"Use 1 if your files start from 0, so file 0 means sentence 1.",
+ go:"Match",reset:"Start over",busy:"Reading file {I} of {N}",
+ cS:"Sentences",cF:"Files",cM:"Matched",cX:"Missing",cE:"Extra files",cD:"Duplicates",cO:"Check length",
+ used:"Matching used: {M}",uN:"the first number in the file name",uL:"the last number in the file name",uO:"the order of the file names",
+ th:"#,Sentence,File,Length,Status",
+ sOk:"OK",sMiss:"Missing",sDup:"Duplicate",sOdd:"Check length",sSil:"Silent or empty",sBad:"Could not read",
+ exT:"Extra files (no sentence for them)",none:"None",
+ dl:"Download ZIP (script order)",dlC:"Report (CSV)",dlX:"Report (Excel)",dlM:"Missing sentences (TXT)",
+ pf:"Name prefix",dg:"Digits",inc:"Add the sentence text to the name",
+ needA:"Add the recordings first.",needS:"Add the script first.",
+ n1:"<strong>By number:</strong> a file named S007.wav, 007_text.wav or rec_7.wav is sentence 7. Files with no number, or a number beyond the script, are listed as extra.",
+ n2:"<strong>By order:</strong> the files, sorted by name, are matched to the sentences one by one. If a file is missing, everything after it moves by one, so use numbers when you can.",
+ n3:"<strong>Check length:</strong> a file is marked when it is much shorter or longer than the text suggests. It is only a hint, so listen.",
+ n4:"<strong>Output:</strong> the files are copied as they are, not changed. Missing sentences are listed in a text file, and extra files go in a separate folder.",
+ h2n:"How it works",back:"Back to the converter"},
+ar:{dir:"rtl",btn:"English",nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/sentence-splitter/">مقسّم الجمل</a><a href="/audio-renamer/">إعادة التسمية</a><a href="/audio-cleaner/">منظّف الصوت</a><a href="/audio-speed/">تغيير السرعة</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
+ h1:"مطابقة السكربت مع التسجيلات",lead:"أضف ملف ZIP من الجمل المسجلة والسكربت. تصف الصفحة الملفات على السكربت، وتعرض الجمل التي لا تسجيل لها والملفات التي لا جملة لها، وتعطيك ملف ZIP بالملفات مرتبة ومسماة حسب السكربت.",
+ note:"تطابق الصفحة الملفات مع الجمل برقم اسم الملف أو بالترتيب. هي لا تستمع إلى الكلام، فلا تعرف إن كان ملف يقول جملة مختلفة. كل شيء يعمل في المتصفح ولا يُرفع شيء.",
+ rT:"١. التسجيلات (ملف ZIP أو ملفات كثيرة)",rP:"اختر ZIP أو ملفات",noR:"لم تُختر تسجيلات",nR:"{N} ملف صوتي",
+ sT:"٢. السكربت (جملة في كل سطر)",sP:"اختر ملفًا نصيًا أو ZIP",sPh:"الصق الجمل هنا، جملة في كل سطر",sMsg:"لم يُعثر داخل هذا الـ ZIP على ملف نصي أو CSV أو Excel أو Word. الملفات الموجودة: {F}",zS:"ملف السكربت",
+ mT:"٣. كيف تُطابَق الملفات مع الجمل",mA:"تلقائي",mN:"برقم اسم الملف",mO:"بترتيب أسماء الملفات",
+ offL:"أضف إلى رقم الملف",offH:"استخدم 1 إذا كانت ملفاتك تبدأ من 0، فيعني الملف 0 الجملة 1.",
+ go:"طابق",reset:"ابدأ من جديد",busy:"جارٍ قراءة الملف {I} من {N}",
+ cS:"الجمل",cF:"الملفات",cM:"المتطابقة",cX:"الناقصة",cE:"ملفات زائدة",cD:"مكررة",cO:"راجع المدة",
+ used:"المطابقة المستخدمة: {M}",uN:"أول رقم في اسم الملف",uL:"آخر رقم في اسم الملف",uO:"ترتيب أسماء الملفات",
+ th:"#,الجملة,الملف,المدة,الحالة",
+ sOk:"سليم",sMiss:"ناقصة",sDup:"مكررة",sOdd:"راجع المدة",sSil:"صامت أو فارغ",sBad:"تعذّرت القراءة",
+ exT:"ملفات زائدة (لا جملة لها)",none:"لا يوجد",
+ dl:"تنزيل ZIP (بترتيب السكربت)",dlC:"التقرير (CSV)",dlX:"التقرير (Excel)",dlM:"الجمل الناقصة (TXT)",
+ pf:"بادئة الاسم",dg:"عدد الأرقام",inc:"أضف نص الجملة إلى الاسم",
+ needA:"أضف التسجيلات أولًا.",needS:"أضف السكربت أولًا.",
+ n1:"<strong>بالرقم:</strong> الملف S007.wav أو 007_text.wav أو rec_7.wav هو الجملة 7. الملفات بلا رقم أو برقم أكبر من السكربت تُعرض كزائدة.",
+ n2:"<strong>بالترتيب:</strong> تُطابَق الملفات بعد ترتيب أسمائها مع الجمل واحدًا واحدًا. إذا نقص ملف يتحرك كل ما بعده، لذا استخدم الأرقام ما أمكن.",
+ n3:"<strong>راجع المدة:</strong> يُعلَّم الملف إذا كان أقصر أو أطول كثيرًا مما يوحي به النص. هي إشارة فقط، فاستمع.",
+ n4:"<strong>الناتج:</strong> تُنسخ الملفات كما هي دون تغيير. تُسرد الجمل الناقصة في ملف نصي، وتوضع الملفات الزائدة في مجلد منفصل.",
+ h2n:"كيف تعمل",back:"العودة إلى المحوّل"}};
+
+var $=function(i){return document.getElementById(i);};
+var L="en";try{if(localStorage.getItem("sayvoi_lang")==="ar")L="ar";}catch(e){}
+function t(){return T[L];}
+var recs=[],lines=[],zipTxt=[],ctx=null,R=null,busy=false;
+function esc(s){return String(s==null?"":s).replace(/[&<>]/g,function(m){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[m];});}
+function applyLang(){var x=t();document.documentElement.lang=L;document.documentElement.dir=x.dir;$("nav").innerHTML=x.nav;$("foot").innerHTML=x.foot;$("langBtn").textContent=x.btn;
+ var a=document.querySelectorAll("[data-i]");for(var i=0;i<a.length;i++)a[i].textContent=x[a[i].getAttribute("data-i")];
+ var o=document.querySelectorAll("[data-o]");for(var k=0;k<o.length;k++)o[k].textContent=x[o[k].getAttribute("data-o")];
+ var h=document.querySelectorAll("[data-h]");for(var j=0;j<h.length;j++)h[j].innerHTML=x[h[j].getAttribute("data-h")];$("scr").placeholder=x.sPh;names();if(R)show();}
+$("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}applyLang();});
+function names(){$("rN").textContent=recs.length?t().nR.replace("{N}",recs.length):t().noR;}
+function loadZip(){return new Promise(function(r){if(window.JSZip)return r();var s=document.createElement("script");s.src="/vendor/jszip.min.js";s.onload=r;document.head.appendChild(s);});}
+function loadXlsx(){return new Promise(function(r){if(window.XLSX)return r();var e=document.createElement("script");e.src="/vendor/xlsx.full.min.js";e.onload=r;document.head.appendChild(e);});}
+function ctxGet(){var C=window.AudioContext||window.webkitAudioContext;if(!ctx)ctx=new C();return ctx;}
+function baseName(n){return n.split("/").pop().replace(/\.[^.]+$/,"").toLowerCase();}
+function decText(u8){try{return new TextDecoder("utf-8",{fatal:true}).decode(u8).replace(/^﻿/,"");}catch(e){try{return new TextDecoder("windows-1256").decode(u8);}catch(e2){return new TextDecoder("utf-8").decode(u8);}}}
+function bestCol(rows){var w=0;rows.forEach(function(r){if(r.length>w)w=r.length;});var best=-1,bl=-1;for(var c=0;c<w;c++){var n=0,tot=0;rows.forEach(function(r){var v=r[c];if(v!=null&&String(v).trim()){n++;tot+=String(v).trim().length;}});var av=n?tot/n:0;if(n>=2&&av>bl){bl=av;best=c;}}if(best<0)best=0;var vals=rows.map(function(r){return r[best]==null?"":String(r[best]).trim();}).filter(function(v){return v;});if(vals.length>1&&/^(text|sentence|sentences|script|line|lines|prompt|prompts|transcript|الجملة|الجمل|جملة|نص|النص|السكربت|العبارة)$/i.test(vals[0]))vals.shift();return vals;}
+function splitDelim(line,d){var out=[],cur="",q=false;for(var i=0;i<line.length;i++){var ch=line[i];if(q){if(ch==='"'){if(line[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}else if(ch==='"')q=true;else if(ch===d){out.push(cur);cur="";}else cur+=ch;}out.push(cur);return out;}
+async function entryText(name,u8){var ext=(name.split(".").pop()||"").toLowerCase();
+ if(ext==="xlsx"){await loadXlsx();var wb=XLSX.read(u8,{type:"array"}),ws=wb.Sheets[wb.SheetNames[0]];return bestCol(XLSX.utils.sheet_to_json(ws,{header:1,defval:""})).join("\n");}
+ if(ext==="docx"){await loadZip();var z=await JSZip.loadAsync(u8),xml=await z.file("word/document.xml").async("string");return xml.split("</w:p>").map(function(p){return p.replace(/<w:tab\/>/g," ").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&apos;/g,"'").trim();}).filter(function(v){return v;}).join("\n");}
+ var txt=decText(u8);if(ext==="csv"||ext==="tsv"){var first=txt.split("\n")[0],d=ext==="tsv"?"\t":(first.indexOf(";")>=0&&first.indexOf(";")>first.indexOf(",")?";":","),rows=txt.split(/\r?\n/).filter(function(l){return l.trim();}).map(function(l){return splitDelim(l,d);});if(rows.length&&rows.some(function(r){return r.length>1;}))return bestCol(rows).join("\n");}
+ return txt;}
+function readLines(){var arr=$("scr").value.split(/\r?\n/).map(function(s){return s.trim();}).filter(function(s){return s;});var allNum=arr.length&&arr.every(function(s){return /^\d+\s*[\.\)\-:]\s*/.test(s);});if(allNum)arr=arr.map(function(s){return s.replace(/^\d+\s*[\.\)\-:]\s*/,"");});lines=arr;}
+async function loadScriptEntry(e){$("sMsg").textContent="";$("scr").value=await entryText(e.name,await e.async("uint8array"));}
+$("sB").addEventListener("click",function(){$("sIn").click();});
+$("sIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;$("zsel").classList.add("hide");$("sMsg").textContent="";zipTxt=[];
+ if(/\.zip$/i.test(f.name)){await loadZip();var nm=[];try{var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&p.indexOf("__MACOSX")<0){nm.push(p.split("/").pop());if(/\.(txt|csv|tsv|md|xlsx|docx)$/i.test(p))zipTxt.push(e);}});}catch(e){$("sMsg").textContent=t().sMsg.replace("{F}","?");return;}
+  zipTxt.sort(function(a,b){return a.name<b.name?-1:1;});if(!zipTxt.length){$("sMsg").textContent=t().sMsg.replace("{F}",nm.slice(0,8).join(", ")||"-");return;}
+  var sel=$("zsel");sel.innerHTML=zipTxt.map(function(e,i){return '<option value="'+i+'">'+esc(e.name.split("/").pop())+'</option>';}).join("");sel.value=0;if(zipTxt.length>1)sel.classList.remove("hide");await loadScriptEntry(zipTxt[0]);return;}
+ $("scr").value=await entryText(f.name,new Uint8Array(await f.arrayBuffer()));});
+$("zsel").addEventListener("change",function(){loadScriptEntry(zipTxt[+this.value]);});
+$("rB").addEventListener("click",function(){$("rIn").click();});
+function addRecs(list){var arr=Array.prototype.slice.call(list);(async function(){for(var i=0;i<arr.length;i++){var f=arr[i];if(/\.zip$/i.test(f.name)){await loadZip();try{var z=await JSZip.loadAsync(f);z.forEach(function(p,e){if(!e.dir&&p.indexOf("__MACOSX")<0&&/\.(wav|mp3|m4a|ogg|flac|aac|opus|webm)$/i.test(p))recs.push({name:p.split("/").pop(),path:p,zip:e});});}catch(e){}}else if(/\.(wav|mp3|m4a|ogg|flac|aac|opus|webm)$/i.test(f.name))recs.push({name:f.name,path:f.name,file:f});}names();})();}
+$("rIn").addEventListener("change",function(){addRecs(this.files);this.value="";});
+var dz=$("drop");["dragover","dragenter"].forEach(function(ev){dz.addEventListener(ev,function(e){e.preventDefault();});});dz.addEventListener("drop",function(e){e.preventDefault();addRecs(e.dataTransfer.files);});
+function nums(name){var b=name.replace(/\.[^.]+$/,""),m=b.match(/\d+/g);return m?m:[];}
+function pctl(arr,p){var s=arr.slice().sort(function(a,b){return a-b;});return s.length?s[Math.min(s.length-1,Math.floor(p*s.length))]:0;}
+async function readRec(r){try{var ab=r.file?await r.file.arrayBuffer():await r.zip.async("arraybuffer"),buf=await ctxGet().decodeAudioData(ab.slice(0)),d=buf.getChannelData(0),pk=0,st=Math.max(1,Math.floor(d.length/40000));for(var i=0;i<d.length;i+=st){var v=Math.abs(d[i]);if(v>pk)pk=v;}r.dur=buf.duration;r.peak=pk;r.bytes=ab;}catch(e){r.bad=true;r.dur=0;}}
+$("goB").addEventListener("click",async function(){if(busy)return;readLines();$("warn").textContent="";if(!recs.length){$("warn").textContent=t().needA;return;}if(!lines.length){$("warn").textContent=t().needS;return;}
+ busy=true;$("goB").disabled=true;$("pg").classList.remove("hide");$("pgt").classList.remove("hide");
+ recs.sort(function(a,b){return a.path.localeCompare(b.path,undefined,{numeric:true});});
+ for(var i=0;i<recs.length;i++){$("pgi").style.width=(i/recs.length*100)+"%";$("pgt").textContent=t().busy.replace("{I}",i+1).replace("{N}",recs.length);await new Promise(function(r){setTimeout(r,0);});if(recs[i].dur==null)await readRec(recs[i]);}
+ $("pgi").style.width="100%";$("pg").classList.add("hide");$("pgt").classList.add("hide");busy=false;$("goB").disabled=false;compute();show();});
+function compute(){var M=lines.length,off=parseInt($("off").value,10)||0,meth=$("meth").value,used=meth;
+ function numFor(r,mode){var n=nums(r.name);if(!n.length)return null;return parseInt(mode==="first"?n[0]:n[n.length-1],10)+off;}
+ function score(mode){var seen={};recs.forEach(function(r){var n=numFor(r,mode);if(n>=1&&n<=M)seen[n]=1;});return Object.keys(seen).length;}
+ var mode=null;
+ if(meth==="num"||meth==="auto"){var sf=score("first"),sl=score("last");mode=sl>sf?"last":"first";var best=Math.max(sf,sl);if(meth==="auto"&&best<Math.max(1,Math.round(recs.length*0.5)))used="ord";else used="num";}
+ var asg=lines.map(function(){return [];}),extra=[];
+ recs.forEach(function(r,i){var k=null;if(used==="num"){var n=numFor(r,mode);if(n>=1&&n<=M)k=n-1;}else if(i<M)k=i;r.k=k;if(k==null)extra.push(r);else asg[k].push(r);});
+ var cps=[];lines.forEach(function(tx,k){var r=asg[k][0];if(r&&!r.bad&&r.dur>0.3)cps.push(tx.replace(/\s/g,"").length/r.dur);});var med=pctl(cps,0.5);
+ var rows=lines.map(function(tx,k){var f=asg[k],r=f[0],st="ok";if(!f.length)st="miss";else if(r.bad)st="bad";else if(r.peak<0.003||r.dur<0.2)st="sil";else if(f.length>1)st="dup";else if(med){var c=tx.replace(/\s/g,"").length/r.dur;if(c<med*0.5||c>med*1.8)st="odd";}return {k:k,text:tx,files:f,st:st};});
+ R={rows:rows,extra:extra,M:M,used:used,mode:mode};}
+function stTxt(s){var x=t();return {ok:x.sOk,miss:x.sMiss,dup:x.sDup,odd:x.sOdd,sil:x.sSil,bad:x.sBad}[s];}
+function stCls(s){return s==="ok"?"ok":(s==="miss"||s==="bad"||s==="sil")?"bad":"warn";}
+function fmt(s){return s?s.toFixed(2)+" s":"–";}
+function show(){var x=t();readLines();$("out").classList.remove("hide");var rows=R.rows,miss=rows.filter(function(r){return r.st==="miss";}).length,dup=rows.filter(function(r){return r.files.length>1;}).length,odd=rows.filter(function(r){return r.st==="odd"||r.st==="sil"||r.st==="bad";}).length;
+ $("cS").textContent=R.M;$("cF").textContent=recs.length;$("cM").textContent=R.M-miss;$("cX").textContent=miss;$("cE").textContent=R.extra.length;$("cD").textContent=dup;$("cO").textContent=odd;
+ var um=R.used==="ord"?x.uO:(R.mode==="last"?x.uL:x.uN);$("usedM").textContent=x.used.replace("{M}",um);
+ var h=x.th.split(","),s="<tr>"+h.map(function(c){return "<th>"+c+"</th>";}).join("")+"</tr>";
+ rows.forEach(function(r){s+='<tr><td class="num">'+(r.k+1)+'</td><td dir="auto">'+esc(r.text.length>70?r.text.slice(0,70)+"…":r.text)+'</td><td dir="ltr">'+(r.files.length?r.files.map(function(f){return esc(f.name);}).join("<br>"):"")+'</td><td class="num">'+(r.files.length?fmt(r.files[0].dur):"")+'</td><td><span class="pill '+stCls(r.st)+'">'+stTxt(r.st)+'</span></td></tr>';});
+ $("tt").innerHTML=s;
+ $("tx").innerHTML=R.extra.length?"<tr><th>#</th><th>File</th><th>Length</th></tr>"+R.extra.map(function(f,i){return '<tr><td class="num">'+(i+1)+'</td><td dir="ltr">'+esc(f.name)+'</td><td class="num">'+fmt(f.dur)+'</td></tr>';}).join(""):"<tr><td>"+x.none+"</td></tr>";}
+function dl(b,n){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(function(){URL.revokeObjectURL(a.href);},2500);}
+function cq(v){v=String(v==null?"":v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function repRows(){var o=[["sentence_no","sentence","file","length_s","status"]];R.rows.forEach(function(r){o.push([r.k+1,r.text,r.files.map(function(f){return f.name;}).join(" | "),r.files.length?r.files[0].dur.toFixed(2):"",r.st]);});R.extra.forEach(function(f){o.push(["","",f.name,f.dur.toFixed(2),"extra"]);});return o;}
+function clean(s){return s.replace(/[\\\/:*?"<>|\u0000-\u001f]/g,"").replace(/\s+/g,"_").slice(0,40);}
+$("xC").addEventListener("click",function(){if(!R)return;dl(new Blob(["﻿"+repRows().map(function(r){return r.map(cq).join(",");}).join("\n")],{type:"text/csv;charset=utf-8"}),"match_report.csv");});
+$("xX").addEventListener("click",async function(){if(!R)return;await loadXlsx();var ws=XLSX.utils.aoa_to_sheet(repRows());ws["!cols"]=[{wch:11},{wch:60},{wch:32},{wch:10},{wch:10}];var wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,ws,"Report");dl(new Blob([XLSX.write(wb,{bookType:"xlsx",type:"array"})],{type:"application/octet-stream"}),"match_report.xlsx");});
+$("xM").addEventListener("click",function(){if(!R)return;var m=R.rows.filter(function(r){return r.st==="miss";}).map(function(r){return (r.k+1)+". "+r.text;});dl(new Blob(["﻿"+(m.length?m.join("\n"):t().none)],{type:"text/plain;charset=utf-8"}),"missing_sentences.txt");});
+$("zipB").addEventListener("click",async function(){if(!R)return;await loadZip();var z=new JSZip(),pf=$("pf").value.replace(/[\\\/:*?"<>|]/g,""),dg=+$("dg").value,inc=$("inc").checked;
+ for(var i=0;i<R.rows.length;i++){var r=R.rows[i];r.files.forEach(function(f,j){var ext=(f.name.split(".").pop()||"wav").toLowerCase(),num=String(r.k+1);while(num.length<dg)num="0"+num;if(j===0){z.file(pf+num+(inc?"_"+clean(r.text):"")+"."+ext,f.bytes);}else z.file("duplicates/"+f.name,f.bytes);});}
+ R.extra.forEach(function(f){z.file("extra/"+f.name,f.bytes);});
+ z.file("match_report.csv","﻿"+repRows().map(function(r){return r.map(cq).join(",");}).join("\n"));var m=R.rows.filter(function(r){return r.st==="miss";}).map(function(r){return (r.k+1)+". "+r.text;});z.file("missing_sentences.txt","﻿"+(m.length?m.join("\n"):t().none));
+ dl(await z.generateAsync({type:"blob",compression:"STORE"}),"matched_recordings.zip");});
+$("rstB").addEventListener("click",function(){if(busy)return;recs=[];R=null;$("out").classList.add("hide");names();});
+applyLang();
+window.__sm={R:function(){return R?{used:R.used,mode:R.mode,rows:R.rows.map(function(r){return [r.k+1,r.st,r.files.map(function(f){return f.name;}).join("|")];}),extra:R.extra.map(function(f){return f.name;})}:null;}};
+})();
+</script>
+</body>
+</html>
