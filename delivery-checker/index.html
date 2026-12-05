@@ -75,7 +75,7 @@
 
 <h2 data-i="h1s"></h2>
 <div class="drop" id="drop" tabindex="0" role="button"><b data-i="drop1"></b><span class="small" data-i="drop2"></span>
-<input type="file" id="file" multiple accept=".zip,application/zip,audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.opus,.webm" style="display:none"></div>
+<input type="file" id="file" multiple accept=".zip,.rar,.7z,application/zip,audio/*,.wav,.mp3,.flac,.ogg,.m4a,.aac,.opus,.webm" style="display:none"></div>
 <div class="info" id="loaded"></div>
 
 <h2 data-i="h2s"></h2>
@@ -148,7 +148,7 @@ var T={
 en:{dir:"ltr",btn:"العربية",foot:FOOT_EN,
  h1:"Delivery Checker for Voice Recordings",
  lead:"Check a ZIP of recordings before you send it to the client. The page finds missing files, extra files, duplicates, wrong names and wrong settings. It can also check the audio quality, and it gives you a complete report to send to the client. Everything runs on your device and nothing is uploaded.",
- h1s:"1. Your recordings",drop1:"Drop a ZIP or audio files here, or click to choose",drop2:"ZIP with WAV, MP3, FLAC, OGG or M4A files. Folders inside the ZIP are fine.",
+ h1s:"1. Your recordings",drop1:"Drop a ZIP / RAR or audio files here, or click to choose",drop2:"ZIP or RAR with WAV, MP3, FLAC, OGG or M4A files. Folders inside are fine.",
  h2s:"2. What is expected (all optional)",
  lPat:"File name pattern",phPat:"{speaker}_{country}_{gender}_{age}_{code}_{speed}_{take}",
  hPat:"Words in braces are parts of the name. Each part can use letters, numbers, dot and dash. Parts are joined with the characters you write, such as an underscore.",
@@ -162,7 +162,7 @@ en:{dir:"ltr",btn:"العربية",foot:FOOT_EN,
  hSpec:"Sample rate, channels, bits and length are read from WAV files. For other formats only the format is checked.",
  go:"Check",clr:"Clear",rH:"Report",
  csvI:"Download the problems (CSV)",csvM:"Download the file list (CSV)",cpy:"Copy the summary",
- dropped:"Loaded %a audio files.",zipEmpty:"No audio files were found in the ZIP (or it could not be opened).",ign:"%a other files were ignored.",
+ dropped:"Loaded %a audio files.",zipEmpty:"No audio files were found in the archive (or it could not be opened).",rarWait:"Opening the archive…",rarPw:"This archive is password-protected. Remove the password and try again.",ign:"%a other files were ignored.",
  errNone:"Add a ZIP or audio files first.",busy:"Checking…",
  allgood:"All checks passed.",hasprob:"Problems found: %a",
  pFiles:"Files",pExp:"Expected",pMiss:"Missing",pExtra:"Extra",pName:"Wrong name",pDup:"Duplicates",pSpec:"Wrong settings",pEmpty:"Empty or broken",
@@ -196,7 +196,7 @@ en:{dir:"ltr",btn:"العربية",foot:FOOT_EN,
 ar:{dir:"rtl",btn:"English",foot:FOOT_AR,
  h1:"فاحص تسليم التسجيلات الصوتية",
  lead:"افحص ملف ZIP للتسجيلات قبل إرساله للعميل. تجد الصفحة الملفات الناقصة والزائدة والمكررة والأسماء الخاطئة والإعدادات الخاطئة، ويمكنها فحص جودة الصوت أيضًا، وتعطيك تقريرًا كاملًا لإرساله للعميل. كل شيء يتم على جهازك ولا يُرفع أي ملف.",
- h1s:"1. تسجيلاتك",drop1:"اسحب ملف ZIP أو ملفات صوت هنا، أو اضغط للاختيار",drop2:"ZIP فيه ملفات WAV أو MP3 أو FLAC أو OGG أو M4A. المجلدات داخل الـ ZIP مقبولة.",
+ h1s:"1. تسجيلاتك",drop1:"اسحب ملف ZIP أو RAR أو ملفات صوت هنا، أو اضغط للاختيار",drop2:"ZIP أو RAR فيه ملفات WAV أو MP3 أو FLAC أو OGG أو M4A. المجلدات بداخله مقبولة.",
  h2s:"2. المطلوب (كله اختياري)",
  lPat:"نمط اسم الملف",phPat:"{speaker}_{country}_{gender}_{age}_{code}_{speed}_{take}",
  hPat:"الكلمات بين الأقواس هي أجزاء الاسم. يمكن أن يحتوي كل جزء على حروف وأرقام ونقطة وشرطة. وتُربط الأجزاء بالحروف التي تكتبها مثل الشرطة السفلية.",
@@ -210,7 +210,7 @@ ar:{dir:"rtl",btn:"English",foot:FOOT_AR,
  hSpec:"يُقرأ معدل العينة والقنوات والبت والمدة من ملفات WAV. أما الصيغ الأخرى فتُفحص صيغتها فقط.",
  go:"افحص",clr:"مسح",rH:"التقرير",
  csvI:"نزّل المشكلات (CSV)",csvM:"نزّل قائمة الملفات (CSV)",cpy:"انسخ الملخص",
- dropped:"تم تحميل %a ملف صوت.",zipEmpty:"لم أجد ملفات صوت داخل الـ ZIP (أو تعذّر فتحه).",ign:"تم تجاهل %a ملف آخر.",
+ dropped:"تم تحميل %a ملف صوت.",zipEmpty:"لم أجد ملفات صوت داخل الملف المضغوط (أو تعذّر فتحه).",rarWait:"جارٍ فتح الملف المضغوط…",rarPw:"الملف المضغوط محمي بكلمة سر. أزل كلمة السر وحاول مرة أخرى.",ign:"تم تجاهل %a ملف آخر.",
  errNone:"أضف ملف ZIP أو ملفات صوت أولًا.",busy:"جارٍ الفحص…",
  allgood:"نجحت كل الفحوص.",hasprob:"عدد المشكلات: %a",
  pFiles:"الملفات",pExp:"المطلوب",pMiss:"ناقص",pExtra:"زائد",pName:"اسم خاطئ",pDup:"مكرر",pSpec:"إعدادات خاطئة",pEmpty:"فارغ أو تالف",
@@ -467,6 +467,8 @@ var entries=[],ignored=0,REP=null,running=false;
 function msg(txt){var m=$("msg");m.textContent=txt;m.style.display=txt?"block":"none";}
 function showLoaded(){var e=$("loaded");if(!entries.length){e.textContent="";return;}var s=tf("dropped",entries.length,"");if(ignored)s+=" "+tf("ign",ignored,"");e.textContent=s;}
 function loadZipLib(){if(window.JSZip)return Promise.resolve();return new Promise(function(ok,no){var s=document.createElement("script");s.src="/vendor/jszip.min.js";s.onload=ok;s.onerror=no;document.head.appendChild(s);});}
+var LA=null;
+function loadLA(){if(LA)return LA;LA=import("/vendor/libarchive/libarchive.js").then(function(m){m.Archive.init({workerUrl:"/vendor/libarchive/worker-bundle.js"});return m.Archive;});return LA;}
 function base(p){return p.split("/").pop();}
 async function addFiles(list){
  msg("");var arr=Array.prototype.slice.call(list),bad=false;
@@ -477,6 +479,15 @@ async function addFiles(list){
      if(n.indexOf("__MACOSX/")===0||b.charAt(0)==="."||!AUD.test(b)){ignored++;return;}
      entries.push({name:b,path:n,get:function(){return e.async("blob");}});});
     if(!entries.length)bad=true;
+   }catch(e){bad=true;}
+  }else if(/\.(rar|7z)$/i.test(f.name)){
+   try{msg(T[L].rarWait);var A=await loadLA(),ar=await A.open(f);
+    if(await ar.hasEncryptedData()){msg(T[L].rarPw);bad=true;continue;}
+    var fl=await ar.getFilesArray();
+    fl.forEach(function(x){var n=x.path+x.file.name,b=x.file.name;
+     if(n.indexOf("__MACOSX/")===0||b.charAt(0)==="."||!AUD.test(b)){ignored++;return;}
+     entries.push({name:b,path:n,get:function(){return x.file.extract();}});});
+    msg("");if(!entries.length)bad=true;
    }catch(e){bad=true;}
   }else if(AUD.test(f.name)){entries.push({name:f.name,path:f.webkitRelativePath||f.name,get:function(ff){return function(){return Promise.resolve(ff);};}(f)});}
   else ignored++;
