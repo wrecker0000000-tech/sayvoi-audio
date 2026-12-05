@@ -99,6 +99,10 @@
   .mt b{display:block;font-size:16px;margin-bottom:4px}.mt small{display:block;color:var(--muted);font-size:13.5px;line-height:1.5}
   .mt [lang-block]{display:none}
   html[lang="ar"] .mt [lang-block="ar"], html[lang="en"] .mt [lang-block="en"]{display:block}
+  .promo.slim{padding:10px 16px}.promo.slim .pi{font-size:20px}.promo.slim b{font-size:15px}
+  .mt{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
+  .mt a{padding:8px 14px;border-radius:999px;border:1px solid var(--line);border-top:1px solid var(--line)!important}
+  .mt a b{display:inline;font-size:14.5px;margin:0}.mt small{display:none!important}
   .promo [lang-block]{display:none}
   html[lang="ar"] .promo [lang-block="ar"], html[lang="en"] .promo [lang-block="en"]{display:block}
   html[lang="ar"] .promo .pg[lang-block="ar"], html[lang="en"] .promo .pg[lang-block="en"]{display:inline-block}
@@ -146,20 +150,10 @@ nav.top a.on:hover,.top a.nl.on:hover{color:#fff}
     <a class="nl" lang-block="ar" href="/about.html">عن الموقع</a><a class="nl" lang-block="en" href="/about.html">About</a>
     <button class="lang" id="langBtn" type="button">English</button></nav>
 
-  <a class="promo" href="/check/">
-    <span class="pi" aria-hidden="true">🎧</span>
-    <span class="pt"><b lang-block="ar">جديد: فاحص جودة التسجيلات</b><b lang-block="en">New: Recording Quality Checker</b>
-    <small lang-block="ar">افحص التشويه والضوضاء ومعدل العينة والصمت والتكرار لعشرات الملفات دفعة واحدة، مجانًا وداخل متصفحك.</small>
-    <small lang-block="en">Check clipping, noise, sample rate, silence and duplicates for dozens of files at once. Free, in your browser.</small></span>
-    <span class="pg" lang-block="ar">جرّب الفاحص</span><span class="pg" lang-block="en">Try the checker</span>
-  </a>
-
-  <a class="promo" href="/audio-cutter/" style="margin-top:12px;background:linear-gradient(120deg,#ff8a3d,#7c4dff 70%,#2f80ed)">
-    <span class="pi" aria-hidden="true">✂️</span>
-    <span class="pt"><b lang-block="ar">جديد: قص الصوت</b><b lang-block="en">New: Audio Cutter</b>
-    <small lang-block="ar">اقطع الجزء الذي تريده من أي ملف صوتي، وأضف تلاشيًا، واحفظه MP3 أو WAV. مجانًا وداخل متصفحك.</small>
-    <small lang-block="en">Cut the part you want from any audio file, add a fade, and save it as MP3 or WAV. Free, in your browser.</small></span>
-    <span class="pg" lang-block="ar">جرّب القص</span><span class="pg" lang-block="en">Try the cutter</span>
+  <a class="promo slim" href="/delivery-checker/">
+    <span class="pi" aria-hidden="true">✅</span>
+    <span class="pt"><b lang-block="ar">جديد: فاحص التسليم مع تقرير جاهز للعميل</b><b lang-block="en">New: Delivery Checker with a ready client report</b></span>
+    <span class="pg" lang-block="ar">جرّبه</span><span class="pg" lang-block="en">Try it</span>
   </a>
 
   <div class="mt">
