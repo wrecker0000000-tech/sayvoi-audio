@@ -83,6 +83,8 @@
 <div class="row"><div class="col" style="flex-basis:100%"><label for="allow" data-i="lAllow"></label><textarea id="allow" rows="3" dir="ltr" data-p="phAllow"></textarea><span class="small" data-i="hAllow"></span></div></div>
 <div class="row"><div class="col" style="flex-basis:100%"><label for="exp" data-i="lExp"></label><textarea id="exp" rows="5" dir="ltr" data-p="phExp"></textarea><span class="small" data-i="hExp"></span></div></div>
 <div class="btns"><button class="b sec" id="expFile" type="button" data-i="expLoad"></button><input type="file" id="expIn" accept=".txt,.csv,text/plain,text/csv" style="display:none"></div>
+<div class="row"><div class="col"><label for="expN" data-i="lExpN"></label><input type="number" id="expN" min="1" step="1" inputmode="numeric"><span class="small" data-i="hExpN"></span></div></div>
+<p><label><input type="checkbox" id="gaps" checked> <span data-i="lGaps"></span></label><br><span class="small" data-i="hGaps"></span></p>
 
 <h2 data-i="h3s"></h2>
 <div class="row">
@@ -189,6 +191,7 @@ en:{dir:"ltr",btn:"العربية",foot:FOOT_EN,
  stOk:"Accepted",stWarn:"Warning",stFail:"Rejected",
  r_title:"Delivery Quality Report",r_proj:"Project",r_cli:"Client",r_by:"Prepared by",r_date:"Date",r_sum:"Summary",r_spec:"What was checked",r_none:"Nothing specific was set.",r_pr:"Problems by type",r_act:"Files that need action",r_all:"All files",r_cnt:"Count",r_ok:"Every file meets the requirements.",r_note:"Notes: audio values are estimates for triage. Noise, mouth sound and fake format results are indications, not proof.",r_gen:"Generated with Sayvoi in the browser. No file was uploaded.",r_pass:"of the files are accepted",r_miss:"Missing files",r_extra:"Extra files",r_pat:"File name pattern",r_exp:"Expected files",r_status:"Status",r_file:"File",r_notes:"Notes",
  sl_dName:"Name does not match the pattern",sl_dVal:"Name part not allowed",sl_dSameName:"Same name as another file",sl_dSameData:"Duplicate audio",sl_dFmt:"Wrong format",sl_dSr:"Wrong sample rate",sl_dCh:"Wrong channels",sl_dBit:"Wrong bit depth",sl_dMin:"Shorter than allowed",sl_dMax:"Longer than allowed",sl_dEmpty:"Empty file",sl_dBad:"Not a valid WAV",sl_dCase:"Name differs by letter case",sl_dRead:"Could not decode the audio",sl_dClip:"Clipping",sl_dPeak:"Low level",sl_dNoise:"High background noise",sl_dSnr:"Poor signal to noise",sl_dNosp:"No clear speech",sl_dLead:"Not enough silence at start",sl_dTrail:"Not enough silence at end",sl_dSilent:"Silent file",sl_dFake:"Stereo with identical channels",sl_dDc:"DC offset",sl_dUp:"Looks upsampled",sl_dLossy:"Looks like MP3 origin",sl_dCut:"Frequencies cut",sl_dEff:"Fake bit depth",sl_dMouth:"Mouth sounds",
+ lExpN:"Expected number of files (optional)",hExpN:"Use this if you do not have the names. The page tells you how many files are missing.",lGaps:"Find missing numbers automatically",hGaps:"When the names are numbered, such as S001, S002, S004, the page reports S003 as missing. It works only when you do not paste an expected list.",dGap:"missing number in the sequence",dCountMiss:"%a more files are missing (names unknown)",dCountOver:"%a more files than expected",sl_dGap:"Missing number in the sequence",sl_dCountMiss:"Missing files (names unknown)",sl_dCountOver:"More files than expected",
  back:"Back to the tools"},
 ar:{dir:"rtl",btn:"English",foot:FOOT_AR,
  h1:"فاحص تسليم التسجيلات الصوتية",
@@ -236,6 +239,7 @@ ar:{dir:"rtl",btn:"English",foot:FOOT_AR,
  stOk:"مقبول",stWarn:"تنبيه",stFail:"مرفوض",
  r_title:"تقرير جودة التسليم",r_proj:"المشروع",r_cli:"العميل",r_by:"أعدّه",r_date:"التاريخ",r_sum:"الملخص",r_spec:"ما تم فحصه",r_none:"لم يُحدد شيء بعينه.",r_pr:"المشاكل حسب النوع",r_act:"الملفات المطلوب معالجتها",r_all:"كل الملفات",r_cnt:"العدد",r_ok:"كل الملفات مطابقة للمطلوب.",r_note:"ملاحظة: قيم الصوت تقديرية للفرز. نتائج الضجيج وأصوات الفم والصيغة المزيفة مؤشرات وليست دليلًا.",r_gen:"أُنشئ بواسطة Sayvoi داخل المتصفح. لم يُرفع أي ملف.",r_pass:"من الملفات مقبولة",r_miss:"ملفات ناقصة",r_extra:"ملفات زائدة",r_pat:"نمط اسم الملف",r_exp:"الملفات المطلوبة",r_status:"الحالة",r_file:"الملف",r_notes:"الملاحظات",
  sl_dName:"الاسم لا يطابق النمط",sl_dVal:"جزء اسم غير مسموح",sl_dSameName:"نفس اسم ملف آخر",sl_dSameData:"صوت مكرر",sl_dFmt:"صيغة خاطئة",sl_dSr:"معدل عينة خاطئ",sl_dCh:"قنوات خاطئة",sl_dBit:"عمق بت خاطئ",sl_dMin:"أقصر من المسموح",sl_dMax:"أطول من المسموح",sl_dEmpty:"ملف فارغ",sl_dBad:"ليس WAV صالحًا",sl_dCase:"الاسم يختلف في حالة الحروف",sl_dRead:"تعذّر فك ترميز الصوت",sl_dClip:"تشويه",sl_dPeak:"مستوى منخفض",sl_dNoise:"ضجيج خلفية عالٍ",sl_dSnr:"إشارة/ضجيج ضعيفة",sl_dNosp:"لا كلام واضح",sl_dLead:"صمت البداية غير كافٍ",sl_dTrail:"صمت النهاية غير كافٍ",sl_dSilent:"ملف صامت",sl_dFake:"ستيريو بقناتين متطابقتين",sl_dDc:"إزاحة DC",sl_dUp:"يبدو مرفوع المعدل",sl_dLossy:"يبدو أصله MP3",sl_dCut:"ترددات مقطوعة",sl_dEff:"عمق بت مزيف",sl_dMouth:"أصوات فم",
+ lExpN:"عدد الملفات المتوقع (اختياري)",hExpN:"استخدمه إذا لم تكن عندك الأسماء. تخبرك الصفحة بعدد الملفات الناقصة.",lGaps:"اكتشف الأرقام الناقصة تلقائيًا",hGaps:"عندما تكون الأسماء مرقمة مثل S001 وS002 وS004، تعرض الصفحة S003 كملف ناقص. تعمل فقط إذا لم تلصق قائمة المطلوب.",dGap:"رقم ناقص في التسلسل",dCountMiss:"ينقص %a ملفات أخرى (الأسماء غير معروفة)",dCountOver:"%a ملفات أكثر من المتوقع",sl_dGap:"رقم ناقص في التسلسل",sl_dCountMiss:"ملفات ناقصة (الأسماء غير معروفة)",sl_dCountOver:"ملفات أكثر من المتوقع",
  back:"العودة إلى الأدوات"}};
 function tf(k,a,b){return T[L][k].replace("%a",a).replace("%b",b);}
 function applyLang(){
@@ -563,6 +567,11 @@ async function run(){
   files.forEach(function(f){if(!expLow[f.stem.toLowerCase()]){issues.push({t:"extra",file:f.name,d:[]});extra++;}});
   REP={files:files,issues:issues,exp:Object.keys(expStems).length,pat:pat,deep:DS.deep,ds:DS};
  }else REP={files:files,issues:issues,exp:0,pat:pat,deep:DS.deep,ds:DS};
+ if(!expRaw.length){var gl=$("gaps").checked?findGaps(files):[],en2=parseInt($("expN").value,10)||0;
+  gl.forEach(function(nm){issues.push({t:"miss",file:nm,d:["dGap"]});});
+  var implied=files.length+gl.length;
+  REP.mx=0;if(en2){if(implied<en2){issues.push({t:"miss",file:"…",d:["dCountMiss",en2-implied]});REP.mx=en2-implied-1;}else if(files.length>en2&&!gl.length)issues.push({t:"extra",file:"…",d:["dCountOver",files.length-en2]});REP.exp=en2;}
+  else if(gl.length)REP.exp=implied;}
  running=false;$("go").disabled=false;bar.style.display="none";
  render();
 }
@@ -583,7 +592,7 @@ function render(){
  var v=$("verdict");v.className="big "+(total?"bad":"ok");v.textContent=total?tf("hasprob",total,""):t.allgood;
  var ph="";ph+='<span class="pill">'+esc2(t.pFiles)+": "+REP.files.length+"</span>";
  if(REP.exp)ph+='<span class="pill">'+esc2(t.pExp)+": "+REP.exp+"</span>";
- GROUPS.forEach(function(g){var n=c[g[0]]||0;if(g[0]==="miss"||g[0]==="extra"){if(!REP.exp)return;}if((g[0]==="qual"||g[0]==="auth"||g[0]==="mouth")&&!REP.deep)return;ph+='<span class="pill '+(n?"err":"ok")+'">'+esc2(t[g[2]])+": "+n+"</span>";});
+ GROUPS.forEach(function(g){var n=(c[g[0]]||0)+(g[0]==="miss"&&c.miss&&REP.mx>0?REP.mx:0);if(g[0]==="miss"||g[0]==="extra"){if(!REP.exp)return;}if((g[0]==="qual"||g[0]==="auth"||g[0]==="mouth")&&!REP.deep)return;ph+='<span class="pill '+(n?"err":"ok")+'">'+esc2(t[g[2]])+": "+n+"</span>";});
  $("pills").innerHTML=ph;
  var gh="";
  GROUPS.forEach(function(g){var list=REP.issues.filter(function(i){return i.t===g[0];});if(!list.length)return;
@@ -607,6 +616,20 @@ inp.addEventListener("change",function(){if(inp.files.length)addFiles(inp.files)
 $("expFile").addEventListener("click",function(){$("expIn").click();});
 $("expIn").addEventListener("change",function(){var f=this.files[0];this.value="";if(!f)return;var rd=new FileReader();rd.onload=function(){var l=String(rd.result||"").replace(/^﻿/,"").split(/\r\n|\n|\r/).map(function(x){return x.split(/[,\t;]/)[0].trim().replace(/^"|"$/g,"");}).filter(Boolean);$("exp").value=l.join("\n");};rd.readAsText(f,"UTF-8");});
 
+
+function findGaps(files){var groups={},out=[];
+ files.forEach(function(f){if(f.empty)return;var runs=[],sk=f.stem.replace(/\d+/g,function(m){runs.push(m);return "#";});(groups[sk]=groups[sk]||[]).push({f:f,runs:runs});});
+ Object.keys(groups).forEach(function(sk){var g=groups[sk];if(g.length<3)return;var nr=g[0].runs.length,best=-1,bs=0,bsub=null,k;
+  for(k=0;k<nr;k++){var sub={};g.forEach(function(it){var key=it.runs.map(function(r,i){return i===k?"#":r;}).join("|");(sub[key]=sub[key]||[]).push(it);});
+   var sc=0;Object.keys(sub).forEach(function(key){if(sub[key].length>=3){var d={};sub[key].forEach(function(it){d[+it.runs[k]]=1;});sc+=Object.keys(d).length;}});
+   if(sc>0&&sc>=bs){bs=sc;best=k;bsub=sub;}}
+  if(best<0)return;
+  Object.keys(bsub).forEach(function(key){var arr=bsub[key];if(arr.length<3)return;var vals={},zero=false,w=0;
+   arr.forEach(function(it){var r=it.runs[best];vals[+r]=1;if(r.length>1&&r.charAt(0)==="0")zero=true;if(r.length>w)w=r.length;});
+   var nums=Object.keys(vals).map(Number).sort(function(a,b){return a-b;}),lo=nums[0],hi=nums[nums.length-1],miss=(hi-lo+1)-nums.length;
+   if(nums.length<3||miss<=0||hi-lo>20000||miss>nums.length*3)return;
+   for(var n=lo+1;n<hi;n++){if(vals[n])continue;var ns=String(n);if(zero)while(ns.length<w)ns="0"+ns;var c=-1,nm=arr[0].f.stem.replace(/\d+/g,function(m){c++;return c===best?ns:m;});out.push(nm);}});});
+ return out;}
 function lvOf(i){if(i.lv)return i.lv;if(i.t==="dup"&&i.d&&i.d[0]==="dSameData")return 1;return 2;}
 function fileIssues(f){return REP.issues.filter(function(i){return i.file===f.name||i.file===f.path;});}
 function statusOf(f){var lv=0;fileIssues(f).forEach(function(i){var v=lvOf(i);if(v>lv)lv=v;});return lv===2?"fail":lv===1?"warn":"ok";}
@@ -657,13 +680,14 @@ $("dZip").addEventListener("click",async function(){if(!REP)return;await loadZip
  for(var i=0;i<REP.files.length;i++){var f=REP.files[i],s2=statusOf(f),okk=s2==="ok"||(s2==="warn"&&inw),b=await entries[i].get();z.file((okk?"accepted/":"rejected/")+f.name,b);}
  z.file("delivery-report.html",buildReport(lg));
  dlBlob(await z.generateAsync({type:"blob",compression:"STORE"}),"delivery_package.zip");});
-var SAVE_IDS=["pat","allow","exp","sFmt","sSr","sCh","sBit","sMin","sMax","qClip","qPeak","qNoise","qSnr","qLead","qTrail","qMouth","pProj","pCli","pBy"],SAVE_CK=["kDeep","kAuth","kMouth"];
+var SAVE_IDS=["expN","pat","allow","exp","sFmt","sSr","sCh","sBit","sMin","sMax","qClip","qPeak","qNoise","qSnr","qLead","qTrail","qMouth","pProj","pCli","pBy"],SAVE_CK=["gaps","kDeep","kAuth","kMouth"];
 $("kDeep").addEventListener("change",function(){$("deepBox").style.display=this.checked?"block":"none";});
 $("svS").addEventListener("click",function(){var o={};SAVE_IDS.forEach(function(k){o[k]=$(k).value;});SAVE_CK.forEach(function(k){o[k]=$(k).checked;});dlBlob(new Blob([JSON.stringify(o,null,1)],{type:"application/json"}),"sayvoi-delivery-settings.json");});
 $("ldS").addEventListener("click",function(){$("ldIn").click();});
 $("ldIn").addEventListener("change",async function(){var f=this.files[0];this.value="";if(!f)return;try{var o=JSON.parse(await f.text());SAVE_IDS.forEach(function(k){if(o[k]!==undefined)$(k).value=o[k];});SAVE_CK.forEach(function(k){if(o[k]!==undefined)$(k).checked=!!o[k];});$("deepBox").style.display=$("kDeep").checked?"block":"none";}catch(e){}});
 $("rl").value=L;
 $("go").addEventListener("click",run);
+$("expN").addEventListener("change",function(){});
 $("clr").addEventListener("click",function(){entries=[];ignored=0;REP=null;$("res").style.display="none";msg("");showLoaded();});
 $("langBtn").addEventListener("click",function(){L=L==="en"?"ar":"en";try{localStorage.setItem("sayvoi_lang",L);}catch(e){}$("rl").value=L;applyLang();});
 applyLang();
