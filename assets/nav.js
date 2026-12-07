@@ -61,7 +61,7 @@ function same(h){return abs(href(h))===location.origin+here();}
 function inArticles(){return !MAIN&&/^\/articles\//.test(location.pathname);}
 function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function build(L){
- var o='<a class="brand" href="/">Sayvoi</a><button type="button" class="sv-tg" aria-expanded="false"><span aria-hidden="true">☰</span> '+(L==="en"?"Menu":"القائمة")+'</button><div class="sv-row">';
+ var o='<a class="brand" href="/">'+(/^convert\./.test(location.hostname)?"Sayvoi Tools":"Sayvoi")+'</a><button type="button" class="sv-tg" aria-expanded="false"><span aria-hidden="true">☰</span> '+(L==="en"?"Menu":"القائمة")+'</button><div class="sv-row">';
  D.groups.forEach(function(g){
   var on=g.items.some(function(i){return same(i[0]);});
   o+='<div class="sv-dd"><button type="button" class="sv-btn'+(on?' on':'')+'" aria-haspopup="true" aria-expanded="false" data-g="'+g.id+'"><span class="sv-gi" aria-hidden="true">'+g.ic+'</span>'+esc(g[L])+'<svg class="sv-car" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
