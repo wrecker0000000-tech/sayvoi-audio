@@ -159,13 +159,38 @@ h2.sec{font-size:clamp(22px,3.5vw,28px);margin:40px 0 14px}
 .hub-foot{margin-top:40px}
 @media (max-width:900px){.fg{grid-template-columns:repeat(2,1fr)}.tg{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.fg,.tg{grid-template-columns:1fr}.trust{grid-template-columns:1fr}.biz{padding:20px 18px}}
+
+.dk{position:relative;overflow:hidden;background:radial-gradient(700px 360px at 85% 0%,rgba(124,77,255,.55),transparent 60%),radial-gradient(600px 360px at 8% 100%,rgba(47,128,237,.35),transparent 60%),linear-gradient(160deg,#0d1233,#1b2166 55%,#2b2491);color:#fff;padding-bottom:58px}
+.dk .in{max-width:1040px;margin:0 auto;padding:20px 16px 0}
+.dk .top{border-bottom:1px solid rgba(255,255,255,.16)}
+.dk .top .brand{background:linear-gradient(90deg,#c9b8ff,#9ccbff 55%,#ffc29a);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.dk nav.top.sv .sv-btn,.dk nav.top.sv a.sv-ln{background:rgba(255,255,255,.08);color:#e9ecff;border-color:rgba(255,255,255,.2)}
+.dk nav.top.sv .sv-btn:hover,.dk nav.top.sv a.sv-ln:hover,.dk nav.top.sv .sv-btn[aria-expanded="true"]{background:#fff;color:#4b36c9;border-color:#fff}
+.dk nav.top.sv .sv-btn.on,.dk nav.top.sv a.sv-ln.on{background:var(--grad);color:#fff;border-color:transparent}
+.dk nav.top.sv .sv-tg{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.25)}
+.dk nav.top.sv.sv-open .sv-tg{background:var(--grad)}
+.dk .lang{background:rgba(255,255,255,.08);color:#e9ecff;border-color:rgba(255,255,255,.25)}
+.dk .lang:hover{color:#fff;border-color:#fff}
+.dk .hero{padding:42px 0 0}
+.dk .hero h1.wm{background:linear-gradient(90deg,#fff,#d6dcff 55%,#ffd2b0);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;text-shadow:none}
+.dk .hero .sub{color:#cfd5fa}
+.dk .sv-sl{background:#fff;border-color:transparent;box-shadow:0 0 0 6px rgba(255,255,255,.1),0 20px 50px rgba(5,8,40,.45)}
+.dk .sv-sl input{color:#1b2240}
+.dk .sv-sit{color:#1b2240}.dk .sv-sit small{color:#5b6482}.dk .sv-no{color:#cfd5fa}
+.dk .chips a{background:rgba(255,255,255,.08);color:#e9ecff;border-color:rgba(255,255,255,.2)}
+.dk .chips a:hover{background:#fff;color:#4b36c9;border-color:#fff}
+.wrap{padding-top:0}
+.trust{position:relative;margin-top:-30px}
+.trust div{box-shadow:0 10px 28px rgba(20,24,80,.14)}
+.dkf{background:linear-gradient(160deg,#0d1233,#1b2166);color:#aeb6de;margin-top:48px;padding:30px 0 34px;text-align:center;font-size:14px}
+.dkf .in{padding-top:0}.dkf a{color:#d7dcff}.dkf p{margin:6px 0}
 </style>
 <link rel="stylesheet" href="/assets/nav.css?v=1">
 <script src="/assets/nav.js?v=1" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sayvoi Tools","alternateName":["Sayvoi","Sayvoi Free Tools"],"url":"https://convert.sayvoi.com/"}</script>
 </head>
 <body>
-<div class="wrap">
+<header class="dk"><div class="in">
 <nav class="top"><a class="brand" href="/">Sayvoi</a><button class="lang" id="langBtn" type="button">العربية</button></nav>
 <section class="hero">
 <h1 class="wm">Sayvoi Tools</h1>
@@ -174,6 +199,8 @@ h2.sec{font-size:clamp(22px,3.5vw,28px);margin:40px 0 14px}
 <div data-sv-slot class="sv-slot"></div>
 <div class="chips"><a href="#audio"><span aria-hidden="true">🎧</span> <span lang-block="en">Audio</span><span lang-block="ar">الصوت</span></a><a href="#video"><span aria-hidden="true">🎬</span> <span lang-block="en">Video</span><span lang-block="ar">الفيديو</span></a><a href="#qc"><span aria-hidden="true">✅</span> <span lang-block="en">Check &amp; organize</span><span lang-block="ar">الفحص والتنظيم</span></a><a href="#text"><span aria-hidden="true">📝</span> <span lang-block="en">Text &amp; Data</span><span lang-block="ar">النصوص والبيانات</span></a><a href="#docs"><span aria-hidden="true">📄</span> <span lang-block="en">Documents</span><span lang-block="ar">المستندات</span></a><a href="#img"><span aria-hidden="true">🖼️</span> <span lang-block="en">Images</span><span lang-block="ar">الصور</span></a></div>
 </section>
+</div></header>
+<div class="wrap">
 <div class="trust">
 <div><b lang-block="en">Free</b><b lang-block="ar">مجانية</b><span lang-block="en">No sign-up, no watermark</span><span lang-block="ar">بدون تسجيل وبدون علامة مائية</span></div>
 <div><b lang-block="en">Private</b><b lang-block="ar">خاصة</b><span lang-block="en">Files stay on your device</span><span lang-block="ar">ملفاتك تبقى على جهازك</span></div>
@@ -190,12 +217,12 @@ h2.sec{font-size:clamp(22px,3.5vw,28px);margin:40px 0 14px}
 <h2 class="sec" lang-block="en">Guides and articles</h2><h2 class="sec" lang-block="ar">أدلة ومقالات</h2>
 <ul class="al" lang-block="en"><li><a href="/articles/en/wav-to-mp3.html">How to Convert WAV to MP3 for Free, Without Uploading Your Files</a></li><li><a href="/articles/en/mp3-to-wav.html">How to Convert MP3 to WAV, and When You Should</a></li><li><a href="/articles/en/wav-vs-mp3-difference.html">WAV vs MP3: What Is the Difference and Which Should You Use?</a></li><li><a href="/articles/en/batch-convert-audio-zip.html">How to Batch Convert Many Audio Files at Once and Download Them as a ZIP</a></li><li><a href="/articles/en/sample-rate-16-24-48-khz.html">What Is Sample Rate? 16 vs 24 vs 44.1 vs 48 kHz Explained</a></li><li><a href="/articles/"><b>All articles</b></a></li></ul>
 <ul class="al" lang-block="ar"><li><a href="/articles/ar/wav-to-mp3.html">كيف تحوّل WAV إلى MP3 مجانًا دون رفع ملفاتك</a></li><li><a href="/articles/ar/mp3-to-wav.html">كيف تحوّل MP3 إلى WAV ومتى تحتاج إلى ذلك</a></li><li><a href="/articles/ar/wav-vs-mp3-difference.html">الفرق بين WAV وMP3: أيهما تستخدم؟</a></li><li><a href="/articles/ar/batch-convert-audio-zip.html">كيف تحوّل عدة ملفات صوتية دفعة واحدة وتنزّلها في ملف ZIP</a></li><li><a href="/articles/ar/sample-rate-16-24-48-khz.html">ما هو معدل العينة؟ شرح 16 و24 و44.1 و48 كيلوهرتز</a></li><li><a href="/articles/"><b>كل المقالات</b></a></li></ul>
-<footer class="hub-foot">
+</div>
+<footer class="dkf"><div class="in">
 <p lang-block="en"><a href="https://sayvoi.com/services/">Services</a> · <a href="/articles/">Articles</a> · <a href="/about.html">About</a> · <a href="/faq.html">FAQ</a> · <a href="/privacy.html">Privacy</a> · <a href="/terms.html">Terms</a> · <a href="/contact.html">Contact</a></p>
 <p lang-block="ar"><a href="https://sayvoi.com/services/">الخدمات</a> · <a href="/articles/">المقالات</a> · <a href="/about.html">عن الموقع</a> · <a href="/faq.html">الأسئلة الشائعة</a> · <a href="/privacy.html">الخصوصية</a> · <a href="/terms.html">الشروط</a> · <a href="/contact.html">اتصل بنا</a></p>
 <p><a href="mailto:support@sayvoi.com">support@sayvoi.com</a></p>
-</footer>
-</div>
+</div></footer>
 <script>
 (function(){var h=document.documentElement,b=document.getElementById("langBtn");
 function set(l){h.lang=l;h.dir=l==="ar"?"rtl":"ltr";b.textContent=l==="ar"?"English":"العربية";try{localStorage.setItem("lang",l)}catch(e){}}
