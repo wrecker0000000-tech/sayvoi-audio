@@ -126,6 +126,11 @@ select option{color:#111;background:#fff}
   <button type="button" class="recbtn" id="rec"></button>
   <button type="button" class="b sec" id="mine" disabled></button>
 </div>
+<div class="ctrl">
+  <button type="button" class="b sec" id="dlRef" data-i="dlRef" disabled></button>
+  <button type="button" class="b sec" id="dlMine" data-i="dlMine" disabled></button>
+</div>
+<p class="small" id="dlNote" role="status" style="white-space:pre-line;display:block"></p>
 <label style="font-weight:600;display:block;margin:4px 0 10px"><input type="checkbox" id="rate" checked> <span data-i="lRate"></span></label>
 <div class="res" id="res"><div class="big" id="score"></div><div id="verdict" style="text-align:center;font-weight:700"></div><div class="heard" id="heard"></div><p class="smallp" id="resNote"></p></div>
 <div class="info" id="avg"></div>
@@ -153,7 +158,7 @@ en:{dir:"ltr",btn:"العربية",
  hint:"One sentence per line. You can paste text or upload a .txt file. Your sentences are saved on this device.",
  use:"Use these sentences",upl:"Upload a .txt file",demo:"Try example sentences",
  lAcc:"Accent",lSpd:"Speed",lVoice:"Voice",aUs:"American (US)",aUk:"British (UK)",sSlow:"Slow",sNormal:"Normal",sFast:"Fast",
- listen:"🔊 Listen",rec:"🎙 Record",stop:"⏹ Stop",mine:"▶ My recording",lRate:"Rate my speech (needs internet and Chrome)",
+ listen:"🔊 Listen",dlRef:"⬇ Download reference audio",dlMine:"⬇ Download my recording",dlBusy:"Preparing the audio… (first time only, about 2 MB)",dlOk:"Saved as ",dlErr:"Could not prepare the audio on this browser.",dlNote2:"The reference audio is a robotic voice for checking rhythm and pronunciation. It differs from the voice you hear when you press Listen.",rec:"🎙 Record",stop:"⏹ Stop",mine:"▶ My recording",lRate:"Rate my speech (needs internet and Chrome)",
  of:" of ",none:"Add a sentence above to start.",
  vNone:"No voice found for this accent on your device. Pick another accent, or install English voices in your phone’s text-to-speech settings.",
  vCount:" voices found",
@@ -183,7 +188,7 @@ ar:{dir:"rtl",btn:"English",
  hint:"جملة في كل سطر. تقدر تلصق النص أو ترفع ملف .txt. جُملك تُحفظ على هذا الجهاز.",
  use:"استخدم هذه الجمل",upl:"ارفع ملف .txt",demo:"جرّب جمل جاهزة",
  lAcc:"اللكنة",lSpd:"السرعة",lVoice:"الصوت",aUs:"أمريكي (US)",aUk:"بريطاني (UK)",sSlow:"بطيء",sNormal:"عادي",sFast:"سريع",
- listen:"🔊 استمع",rec:"🎙 سجّل",stop:"⏹ إيقاف",mine:"▶ تسجيلي",lRate:"قيّم نطقي (يحتاج إنترنت وكروم)",
+ listen:"🔊 استمع",dlRef:"⬇ تحميل الصوت المرجعي",dlMine:"⬇ تحميل تسجيلي",dlBusy:"جارٍ تجهيز الصوت… (أول مرة فقط، نحو 2 ميجا)",dlOk:"تم الحفظ باسم ",dlErr:"تعذّر تجهيز الصوت في هذا المتصفح.",dlNote2:"الصوت المرجعي آلي، يصلح لمراجعة الإيقاع والنطق، ويختلف عن الصوت الذي تسمعه عند الضغط على استمع.",rec:"🎙 سجّل",stop:"⏹ إيقاف",mine:"▶ تسجيلي",lRate:"قيّم نطقي (يحتاج إنترنت وكروم)",
  of:" من ",none:"أضف جملة بالأعلى لتبدأ.",
  vNone:"لا يوجد صوت لهذه اللكنة على جهازك. جرّب لكنة أخرى، أو ثبّت أصواتًا إنجليزية من إعدادات تحويل النص إلى كلام في هاتفك.",
  vCount:" أصوات متاحة",
@@ -242,7 +247,7 @@ function renderAll(){
  var done=Object.keys(scores).length;$("bar").style.width=has?Math.round(done/sents.length*100)+"%":"0";
  $("prev").disabled=!has||idx<=0;$("next").disabled=!has||idx>=sents.length-1;
  $("listen").disabled=!has||!TTS;$("rec").disabled=!has;
- var u=recUrl[idx];$("mine").disabled=!u;
+ var u=recUrl[idx];$("mine").disabled=!u;$("dlMine").disabled=!u;$("dlRef").disabled=!has;
  $("res").style.display="none";showSent(null);
  var keys=Object.keys(scores);
  if(keys.length){var sum=0;keys.forEach(function(k){sum+=scores[k];});$("avg").textContent=t.avg+Math.round(sum/keys.length)+"%"+t.avgOf+keys.length;}else $("avg").textContent="";
@@ -276,7 +281,7 @@ async function startRec(){
  try{stream=await navigator.mediaDevices.getUserMedia({audio:true});}catch(e){msg(T[L].errMic,true);return;}
  heardTxt="";srErr="";chunks=[];
  try{mr=new MediaRecorder(stream);mr.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data);};
-  mr.onstop=function(){var b=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(b.size>800){if(recUrl[idx])URL.revokeObjectURL(recUrl[idx]);recUrl[idx]=URL.createObjectURL(b);$("mine").disabled=false;}};
+  mr.onstop=function(){var b=new Blob(chunks,{type:mr.mimeType||"audio/webm"});if(b.size>800){if(recUrl[idx])URL.revokeObjectURL(recUrl[idx]);recUrl[idx]=URL.createObjectURL(b);$("mine").disabled=false;$("dlMine").disabled=false;}};
   mr.start();}catch(e){mr=null;}
  var want=$("rate").checked&&SR;
  if(want){try{rec=new SR();rec.lang=ACC==="uk"?"en-GB":"en-US";rec.interimResults=true;rec.continuous=false;rec.maxAlternatives=1;
@@ -317,10 +322,19 @@ $("file").addEventListener("change",function(){var f=this.files[0];if(!f)return;
 $("rv").addEventListener("toggle",renderList);
 $("list").addEventListener("click",function(e){var r=e.target.closest?e.target.closest(".ritem"):null;if(r)go(+r.getAttribute("data-g"));});
 $("accSeg").addEventListener("click",function(e){var a=e.target.getAttribute("data-a");if(!a)return;ACC=a;lsSet("pt_acc",a);markSeg();fillVoices();});
+function baseName(){var t=(sents[idx]||"").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_+|_+$/g,"").slice(0,50).replace(/_+$/,"");return (t||("sentence"+(idx+1)))+"_"+ACC+"_"+SPD;}
+var lastUrl="";
+function saveBlob(b,name){if(lastUrl)URL.revokeObjectURL(lastUrl);lastUrl=URL.createObjectURL(b);var a=document.createElement("a");a.href=lastUrl;a.download=name;a.style.display="none";document.body.appendChild(a);a.click();a.remove();return lastUrl;}
+function note(m,url,name){var n=$("dlNote");n.textContent=m;if(url){var l=document.createElement("a");l.href=url;l.download=name;l.textContent=" \u2B07 "+name;l.style.cssText="display:block;margin-top:6px;font-weight:700;word-break:break-all";l.id="dlLink";n.appendChild(l);}}
+function loadSv(cb){if(window.svSpeak)return cb(true);var sc=document.createElement("script");sc.src="/assets/svspeak.js?v=1";sc.onload=function(){cb(!!window.svSpeak);};sc.onerror=function(){cb(false);};document.head.appendChild(sc);}
+$("dlRef").addEventListener("click",function(){if(!sents.length)return;var t=T[L],btn=this;note(t.dlBusy);btn.disabled=true;
+ loadSv(function(ok){btn.disabled=false;if(!ok){note(t.dlErr);return;}
+  try{var wpm=Math.round(175*(RATE[SPD]||1)),d=window.svSpeak(sents[idx],ACC,wpm);if(!d||d.byteLength<100)throw 0;var n=baseName()+".wav",u=saveBlob(new Blob([d],{type:"audio/wav"}),n);note(t.dlOk+n+"\n"+t.dlNote2,u,n);}catch(e){note(t.dlErr);}});});
+$("dlMine").addEventListener("click",function(){var u=recUrl[idx];if(!u)return;var t=T[L];
+ fetch(u).then(function(r){return r.blob();}).then(function(b){var ty=(b.type||"").toLowerCase(),ext=ty.indexOf("ogg")>-1?"ogg":ty.indexOf("mp4")>-1?"m4a":ty.indexOf("wav")>-1?"wav":"webm";var n=baseName()+"_mine."+ext;var u=saveBlob(b,n);note(t.dlOk+n,u,n);}).catch(function(){note(t.dlErr);});});
 $("spdSeg").addEventListener("click",function(e){var s=e.target.getAttribute("data-s");if(!s)return;SPD=s;lsSet("pt_spd",s);markSeg();if(sents.length&&TTS)speak();});
 $("voice").addEventListener("change",function(){lsSet("pt_voice_"+ACC,this.value);});
 function markSeg(){[].forEach.call($("accSeg").children,function(b){b.classList.toggle("on",b.getAttribute("data-a")===ACC);});[].forEach.call($("spdSeg").children,function(b){b.classList.toggle("on",b.getAttribute("data-s")===SPD);});}
-function saveBlob(){}
 /* ---------- init ---------- */
 if(TTS){try{speechSynthesis.onvoiceschanged=fillVoices;}catch(e){}}
 try{var ss=JSON.parse(lsGet("pt_sents","[]"));if(Array.isArray(ss)&&ss.length){sents=ss;idx=Math.min(parseInt(lsGet("pt_idx","0"),10)||0,ss.length-1);$("txt").value=ss.join("\n");}}catch(e){}
