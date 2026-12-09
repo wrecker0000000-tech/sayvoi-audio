@@ -295,7 +295,7 @@ async function listDevices(){
   d.filter(function(x){return x.kind==="audioinput";}).forEach(function(x,i){var o=document.createElement("option");o.value=x.deviceId;o.textContent=x.label||("Mic "+(i+1));s.appendChild(o);});
   s.value=cur;}catch(e){}}
 function stopStream(){
- if(proc){try{proc.disconnect();}catch(e){}proc.onaudioprocess=null;proc=null;}
+ if(proc){try{proc.disconnect();}catch(e){}proc.onaudioprocess=null;if(proc.port)proc.port.onmessage=null;proc=null;}
  if(stream){stream.getTracks().forEach(function(t){t.stop();});stream=null;}
  if(ctx){try{ctx.close();}catch(e){}ctx=null;}}
 async function ensureMic(){
@@ -312,9 +312,16 @@ async function ensureMic(){
  var st=stream.getAudioTracks()[0].getSettings?stream.getAudioTracks()[0].getSettings():{};
  capCh=(st.channelCount&&st.channelCount>=2)?2:1;
  var src=ctx.createMediaStreamSource(stream);
- proc=(ctx.createScriptProcessor||ctx.createJavaScriptNode).call(ctx,4096,2,2);
  var mute=ctx.createGain();mute.gain.value=0;
- proc.onaudioprocess=onAudio;
+ var wl=false;
+ if(ctx.audioWorklet&&window.AudioWorkletNode&&window.Blob&&window.URL){try{
+  var code='class SvRec extends AudioWorkletProcessor{constructor(){super();this.a=[];this.b=[];this.n=0;this.two=false;}process(inp){var i=inp[0];if(i&&i[0]){this.a.push(new Float32Array(i[0]));if(i[1]){this.two=true;this.b.push(new Float32Array(i[1]));}this.n+=i[0].length;if(this.n>=4096){this.flush();}}return true;}flush(){var A=new Float32Array(this.n),B=this.two?new Float32Array(this.n):null,o=0;for(var k=0;k<this.a.length;k++){A.set(this.a[k],o);if(B&&this.b[k])B.set(this.b[k],o);o+=this.a[k].length;}this.a=[];this.b=[];this.n=0;this.port.postMessage({a:A,b:B},B?[A.buffer,B.buffer]:[A.buffer]);}}registerProcessor("sv-rec",SvRec);';
+  var wu=URL.createObjectURL(new Blob([code],{type:"application/javascript"}));
+  await ctx.audioWorklet.addModule(wu);URL.revokeObjectURL(wu);
+  proc=new AudioWorkletNode(ctx,"sv-rec",{numberOfInputs:1,numberOfOutputs:1,channelCount:2,channelCountMode:"explicit",outputChannelCount:[2]});
+  proc.port.onmessage=function(m){var d=m.data,ch=[d.a,d.b];onAudio({inputBuffer:{numberOfChannels:d.b?2:1,getChannelData:function(k){return ch[k]||ch[0];}}});};
+  wl=true;}catch(e){wl=false;proc=null;}}
+ if(!wl){proc=(ctx.createScriptProcessor||ctx.createJavaScriptNode).call(ctx,4096,2,2);proc.onaudioprocess=onAudio;}
  src.connect(proc);proc.connect(mute);mute.connect(ctx.destination);
  await listDevices();
  setStatus("stReady");$("mic").style.display="none";
@@ -402,9 +409,17 @@ async function encodeTake(fmt){
  for(i=0;i<rendered.numberOfChannels;i++){var o=new Float32Array(tot);o.set(rendered.getChannelData(i),nb);data.push(o);}
  var pk=0,sum=0,clip=0,d0=data[0];
  for(i=nb;i<nb+n;i++){var v=d0[i]<0?-d0[i]:d0[i];if(v>pk)pk=v;if(v>=0.999)clip++;sum+=v*v;}
- var sp=vzSpeech(d0,nb,nb+n,rate);
+ var sp=vzSpeech(d0,nb,nb+n,rate),ck=vzClicks(d0,nb,nb+n,rate);
  var blob=fmt==="wav"?wavBlob(data,rate,bits):mp3Blob(data,rate,kbps);
- return {blob:blob,stats:{dur:tot/rate,peak:pk,rms:Math.sqrt(sum/Math.max(1,n)),clipped:clip,rate:rate,ch:data.length,bits:fmt==="wav"?bits:16,speech:sp.sp,lead:sp.lead,trail:sp.trail}};}
+ return {blob:blob,stats:{dur:tot/rate,peak:pk,rms:Math.sqrt(sum/Math.max(1,n)),clipped:clip,rate:rate,ch:data.length,bits:fmt==="wav"?bits:16,speech:sp.sp,lead:sp.lead,trail:sp.trail,clicks:ck.n,clickAt:ck.at}};}
+function vzClicks(d,a,b,rate){var fr=Math.max(16,Math.round(rate*0.004)),nf=Math.floor((b-a)/fr),E=new Float32Array(Math.max(0,nf)),f,i;
+ if(nf<20)return {n:0,at:0};
+ for(f=0;f<nf;f++){var s=0,o=a+f*fr;for(i=2;i<fr;i++){var e=d[o+i]-2*d[o+i-1]+d[o+i-2];s+=e*e;}E[f]=Math.sqrt(s/fr);}
+ var n=0,at=0,last=-99;
+ for(f=8;f<nf-8;f++){var v=E[f];if(v<0.004)continue;
+  var nb=[];for(i=3;i<=8;i++){nb.push(E[f-i]);nb.push(E[f+i]);}nb.sort(function(x,y){return x-y;});var med=Math.max(nb[6],0.0002);
+  if(v>10*med&&E[f-2]<0.5*v&&E[f+2]<0.5*v&&E[f-1]<=v&&E[f+1]<=v&&v>=E[f-1]&&v>=E[f+1]){if(f-last>5){n++;if(n===1)at=(a+f*fr)/rate;}last=f;}}
+ return {n:n,at:at};}
 function vzSpeech(d,from,to,rate){
  var n=to-from,w=Math.max(1,Math.round(rate*0.01)),m=Math.floor(n/w),fr=new Float32Array(m),i,k;
  for(i=0;i<m;i++){var sm=0,o=from+i*w;for(k=0;k<w;k++){var x=d[o+k];sm+=x*x;}var ms=sm/w;fr[i]=ms>1e-12?10*Math.log(ms)/Math.LN10:-120;}
@@ -420,15 +435,16 @@ function vzSpeech(d,from,to,rate){
  return {sp:c/100,lead:first/100,trail:Math.max(0,(m-1-last)/100)};}
 var VZR={f:[0,1],n:[1,1.5],m:[1.5,2]};
 function vzSpeedOf(sid){if(sid===null||sid===undefined||!script[sid])return null;var m=/_([fnm])_\d+$/.exec(String(script[sid].f||scriptName(sid)));return m?m[1]:null;}
-function vzSpd(sid,speech){var sp=vzSpeedOf(sid);if(!sp||speech===undefined)return null;var r=VZR[sp],x=Math.round(speech*100)/100,nm=VZT[L].n[sp];
+function vzSpd0(sid,speech){var sp=vzSpeedOf(sid);if(!sp||speech===undefined)return null;var r=VZR[sp],x=Math.round(speech*100)/100,nm=VZT[L].n[sp];
  if(x>r[1])return {bad:true,msg:VZT[L].lng.replace("%x",x.toFixed(2)).replace("%n",nm).replace("%r",r[1].toFixed(1))};
  if(r[0]>0&&x<r[0])return {bad:true,msg:VZT[L].sht.replace("%x",x.toFixed(2)).replace("%n",nm).replace("%r",r[0].toFixed(1))};
  return {bad:false,msg:VZT[L].ok.replace("%x",x.toFixed(2)).replace("%n",nm)};}
-var VZT={en:{n:{f:"Fast",n:"Normal",m:"Slow"},lng:"Speech time %x s is too long for %n (maximum %r s). Record it again, a little faster.",sht:"Speech time %x s is too short for %n (minimum %r s). Record it again, a little slower.",ok:"Speech time %x s. Good for %n.",spk:"Speech"},
- ar:{n:{f:"السريع",n:"العادي",m:"البطيء"},lng:"مدة التحدث %x ث أطول من المسموح في %n (الحد الأقصى %r ث). سجّلها مرة أخرى بسرعة أكبر قليلًا.",sht:"مدة التحدث %x ث أقصر من المطلوب في %n (الحد الأدنى %r ث). سجّلها مرة أخرى ببطء أكبر قليلًا.",ok:"مدة التحدث %x ث. مناسبة لـ %n.",spk:"التحدث"}};
+function vzSpd(sid,st){var r=vzSpd0(sid,st&&st.speech),c=st&&st.clicks>0?{bad:true,msg:VZT[L].clk.replace("%n",st.clicks).replace("%t",st.clickAt.toFixed(2))}:null;if(!c)return r;return {bad:true,msg:c.msg+(r&&r.bad?" "+r.msg:"")};}
+var VZT={en:{clk:"Possible clicks or pops in the recording (%n, first at %t s). Record it again. Close other apps and tabs, and keep the phone away from other devices.",n:{f:"Fast",n:"Normal",m:"Slow"},lng:"Speech time %x s is too long for %n (maximum %r s). Record it again, a little faster.",sht:"Speech time %x s is too short for %n (minimum %r s). Record it again, a little slower.",ok:"Speech time %x s. Good for %n.",spk:"Speech"},
+ ar:{clk:"يوجد احتمال لنقرات أو فرقعة في التسجيل (%n، أولها عند %t ث). سجّلها مرة أخرى. أغلق التطبيقات والتبويبات الأخرى وأبعد الهاتف عن الأجهزة الأخرى.",n:{f:"السريع",n:"العادي",m:"البطيء"},lng:"مدة التحدث %x ث أطول من المسموح في %n (الحد الأقصى %r ث). سجّلها مرة أخرى بسرعة أكبر قليلًا.",sht:"مدة التحدث %x ث أقصر من المطلوب في %n (الحد الأدنى %r ث). سجّلها مرة أخرى ببطء أكبر قليلًا.",ok:"مدة التحدث %x ث. مناسبة لـ %n.",spk:"التحدث"}};
 function vzBeep(){try{var C=window.AudioContext||window.webkitAudioContext,c=ctx||new C(),t0=c.currentTime;[0,0.22].forEach(function(d){var o=c.createOscillator(),g=c.createGain();o.frequency.value=880;g.gain.setValueAtTime(0.0001,t0+d);g.gain.exponentialRampToValueAtTime(0.25,t0+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+d+0.16);o.connect(g);g.connect(c.destination);o.start(t0+d);o.stop(t0+d+0.18);});}catch(e){}}
 function vzAlert(sid,stats){var box=$("spdAlert");if(!box){box=document.createElement("div");box.id="spdAlert";box.setAttribute("role","alert");box.style.cssText="margin:10px 0;padding:12px 14px;border-radius:14px;font-weight:700;text-align:center";$("status").parentNode.insertBefore(box,$("status").nextSibling);}
- var r=vzSpd(sid,stats&&stats.speech);if(!r){box.style.display="none";return;}
+ var r=vzSpd(sid,stats);if(!r){box.style.display="none";return;}
  box.style.display="block";box.textContent=(r.bad?"⚠ ":"✓ ")+r.msg;
  if(r.bad){box.style.background="rgba(217,48,37,.14)";box.style.border="2px solid #d93025";box.style.color="#b3261e";vzBeep();}
  else{box.style.background="rgba(60,170,90,.14)";box.style.border="2px solid rgba(60,170,90,.7)";box.style.color="inherit";}}
@@ -488,7 +504,7 @@ function renderTakes(){
   var b2=document.createElement("button");b2.type="button";b2.className="b sec";b2.textContent=T[L].del;b2.setAttribute("data-x",i);d.appendChild(b2);
   var sm=document.createElement("small");sm.textContent=statLine(t);d.appendChild(sm);
   var warn=[];if(t.stats.clipped>0)warn.push(T[L].clip);else if(t.stats.peak!==undefined&&dB(t.stats.peak)<-30)warn.push(T[L].low);
-  var sw=vzSpd(t.sid,t.stats.speech);if(sw&&sw.bad)warn.push("⚠ "+sw.msg);
+  var sw=vzSpd(t.sid,t.stats);if(sw&&sw.bad)warn.push("⚠ "+sw.msg);
   if(warn.length){var w=document.createElement("small");w.className="flag";w.textContent=warn.join(" ");d.appendChild(w);}
   box.appendChild(d);});
  if(!takes.length){var em=document.createElement("div");em.className="empty";em.textContent=T[L].empty;box.appendChild(em);}
