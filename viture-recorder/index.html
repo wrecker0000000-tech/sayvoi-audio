@@ -136,33 +136,22 @@
 <h2><span class="num">★</span><span id="pmH"></span></h2>
 <p id="pmP" style="margin:0 0 12px;color:#4a5170"></p>
 <div class="row">
-  <div class="col"><label for="vzG" id="vzLG"></label><select id="vzG"><option value="male">male</option><option value="female">female</option></select></div>
-  <div class="col"><label for="vzA" id="vzLA"></label><select id="vzA"></select></div>
-  <div class="col"><label for="vzC" id="vzLC"></label><select id="vzC"><option value="NA">North American</option><option value="EU">European</option></select></div>
-</div>
-<div class="row" style="margin-top:10px">
-  <div class="col"><label for="vzS" id="vzLS"></label><input type="text" id="vzS" dir="ltr" value="V0001"></div>
-  <div class="col"><label for="vzCo" id="vzLCo"></label><input type="text" id="vzCo" dir="ltr" placeholder="USA"></div>
+  <div class="col"><label for="vzS" id="vzLS"></label><input type="text" id="vzS" dir="ltr" value="001" inputmode="numeric"></div>
+  <div class="col"><label for="vzC" id="vzLC"></label><select id="vzC"><option value="UK">UK</option><option value="US">US</option></select></div>
+  <div class="col"><label for="vzG" id="vzLG"></label><select id="vzG"><option value="female">female</option><option value="male">male</option></select></div>
 </div>
 <label for="vzKw" id="vzLKw" style="display:block;margin-top:12px"></label>
-<textarea id="vzKw" dir="ltr" rows="10" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d7dbee;border-radius:12px">15 | n | n
-30 | n | n
-10 | f | n
-20 | m | n
-5 | n | s
-25 | n | l
-30 | f | l
-5 | m | s
-20 | f | s
-15 | m | l</textarea>
-<details style="margin-top:12px"><summary id="vzLM"></summary>
-<p id="vzPM" style="margin:8px 0"></p>
-<div class="row">
-  <div class="col"><label for="vzMf" id="vzLMf"></label><input type="number" id="vzMf" min="0" step="0.1" inputmode="decimal" placeholder="—" dir="ltr"></div>
-  <div class="col"><label for="vzMn" id="vzLMn"></label><input type="number" id="vzMn" min="0" step="0.1" inputmode="decimal" placeholder="—" dir="ltr"></div>
-  <div class="col"><label for="vzMm" id="vzLMm"></label><input type="number" id="vzMm" min="0" step="0.1" inputmode="decimal" placeholder="—" dir="ltr"></div>
-</div></details>
-<div class="box" id="vzPrev" dir="ltr" style="margin-top:12px;word-break:break-all"></div>
+<textarea id="vzKw" dir="ltr" rows="10" style="width:100%;box-sizing:border-box;font:inherit;padding:10px;border:1px solid #d7dbee;border-radius:12px">15 | n
+30 | n
+10 | n
+20 | n
+5 | s
+25 | l
+30 | l
+5 | s
+20 | s
+15 | l</textarea>
+<div class="box" id="vzPrev" dir="ltr" style="margin-top:12px;word-break:break-all;white-space:pre-line"></div>
 <div class="btns"><button type="button" class="b" id="vzGen"></button></div>
 </section>
 
@@ -241,7 +230,7 @@ en:{dir:"ltr",btn:"العربية",
  nav:'<a class="brand" href="/">Sayvoi</a><a href="/">Converter</a><a href="/check/">Quality checker</a><a href="/video-to-audio/">Video to audio</a><a href="/audio-cutter/">Audio cutter</a><a href="/speech-to-text/">Speech to text</a><a href="/numbers-to-words/">Numbers to words</a><a href="/audio-duration/">Audio duration</a><a href="/voice-recorder/">Voice recorder</a><a href="https://sayvoi.com/services/">Services</a><a href="/articles/">Articles</a><a href="/about.html">About</a>',
  foot:'<p><a href="/about.html">About</a><a href="/faq.html">FAQ</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/contact.html">Contact</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  vidH:"Watch: how to use the recorder",vidP:"A short video guide (about 75 seconds). The steps are written on the screen.",h2n:"Notes",sS:"Script (optional)",sHint:"Upload a .txt file, one sentence per line. Lines like “001.sentence” or “001 [Tab] sentence [Tab] speed” work too: the number becomes the file name.",sUp:"Upload script (.txt)",sClr:"Remove script",sPrev:"Previous",sNext:"Next",sGo:"Go to number",sAuto:"Go to the next sentence after recording",sDone:"✓ Recorded",sFile:"File",sOf:" of ",sRecd:" recorded",sErr:"No sentences found in this file.",sConfirm:"Remove the script? Your recordings stay.",sPlay:"▶ Listen to my recording",sDel:"Delete this recording",sRev:"Review all sentences",fAll:"All sentences",fTodo:"Not recorded yet",fDone:"Recorded",sNone:"Nothing to show.",g4:"Room noise test",nzHint:"Stay silent for 3 seconds and the page tells you how noisy your room is. Do this before you start a project.",chip:"Private",s1:"Choose your recording quality",s2:"Record",s3:"Your recordings",p1:"Voice project",p2:"High quality",p3:"Small file",g1:"Format and quality",g2:"Silence and file names",g3:"Microphone",saved:"Your recordings are saved on this device, so you can close the page and continue later. Nothing is uploaded.",savedNo:"Saving on this device is not available in this browser. Download your files before closing the page.",confirmDel:"Delete all recordings from this device?",empty:"No recordings yet. Press Record.",storeUsed:"Recordings size: ",h1:"Hey Viture Recorder (private)",
- lead:"Set the gender, age and accent group, then record “Hey Viture” 10 times. The plan tells you the distance, speed and volume of each take. The file names are created automatically.",
+ lead:"Set the speaker code, accent and gender, then record “Hey Viture” 10 times. The plan tells you the distance and volume of each take. File and ZIP names are created automatically.",
  
  oFmt:"Format",oRate:"Sample rate",oCh:"Channels",oBits:"Bit depth (WAV)",oKbps:"MP3 quality (kbps)",oPadB:"Silence before (seconds)",oPadA:"Silence after (seconds)",oDev:"Microphone",oPre:"File name prefix (optional)",oStart:"First number",oDigits:"Number digits",oRaw:"Microphone processing",
  mono:"Mono",stereo:"Stereo",defDev:"Default microphone",rawOn:"Off (raw sound, recommended)",rawOff:"On (echo cancel, noise reduction)",
@@ -257,7 +246,7 @@ ar:{dir:"rtl",btn:"English",
  nav:'<a class="brand" href="/">Sayvoi</a><a href="/">المحوّل</a><a href="/check/">فاحص الجودة</a><a href="/video-to-audio/">فيديو إلى صوت</a><a href="/audio-cutter/">قص الصوت</a><a href="/speech-to-text/">الصوت إلى نص</a><a href="/numbers-to-words/">الأرقام بالحروف</a><a href="/audio-duration/">مدة الملفات</a><a href="/voice-recorder/">مسجّل الصوت</a><a href="https://sayvoi.com/services/">الخدمات</a><a href="/articles/">المقالات</a><a href="/about.html">عن الموقع</a>',
  foot:'<p><a href="/about.html">عن الموقع</a><a href="/faq.html">الأسئلة الشائعة</a><a href="/privacy.html">الخصوصية</a><a href="/terms.html">الشروط</a><a href="/contact.html">اتصل بنا</a></p><p>support@sayvoi.com · hafezseo@gmail.com</p><p>© 2026 Sayvoi</p>',
  vidH:"شاهد: طريقة استخدام المسجّل",vidP:"شرح مصوّر قصير (نحو 75 ثانية). الخطوات مكتوبة على الشاشة.",h2n:"ملاحظات",sS:"النص المطلوب تسجيله (اختياري)",sHint:"ارفع ملف .txt فيه جملة في كل سطر. وتشتغل كمان أسطر مثل «001.جملة» أو «001 [Tab] جملة [Tab] سرعة»: الرقم يصبح اسم الملف.",sUp:"ارفع النص (.txt)",sClr:"احذف النص",sPrev:"السابق",sNext:"التالي",sGo:"اذهب للرقم",sAuto:"انتقل للجملة التالية بعد التسجيل",sDone:"✓ تم تسجيلها",sFile:"الملف",sOf:" من ",sRecd:" مسجّلة",sErr:"لا توجد جمل في هذا الملف.",sConfirm:"حذف النص؟ تسجيلاتك تبقى.",sPlay:"▶ استمع لتسجيلي",sDel:"احذف هذا التسجيل",sRev:"مراجعة كل الجمل",fAll:"كل الجمل",fTodo:"لم تُسجَّل بعد",fDone:"المسجّلة",sNone:"لا شيء للعرض.",g4:"اختبار ضوضاء الغرفة",nzHint:"ابقَ صامتًا 3 ثوانٍ وستخبرك الصفحة بمستوى ضوضاء الغرفة. افعل هذا قبل بدء المشروع.",chip:"خاص",s1:"اختر جودة التسجيل",s2:"سجّل",s3:"تسجيلاتك",p1:"مشروع صوتي",p2:"جودة عالية",p3:"ملف صغير",g1:"الصيغة والجودة",g2:"الصمت وأسماء الملفات",g3:"الميكروفون",saved:"تسجيلاتك محفوظة على هذا الجهاز، فتقدر تقفل الصفحة وتكمل بعدين. لا شيء يُرفع.",savedNo:"الحفظ على الجهاز غير متاح في هذا المتصفح. نزّل ملفاتك قبل إغلاق الصفحة.",confirmDel:"حذف كل التسجيلات من هذا الجهاز؟",empty:"لا توجد تسجيلات بعد. اضغط سجّل.",storeUsed:"حجم التسجيلات: ",h1:"مسجّل Hey Viture (خاص)",
- lead:"اختر النوع والعمر ومجموعة اللكنة، ثم سجّل «Hey Viture» عشر مرات. تخبرك الخطة بالمسافة والسرعة والصوت في كل تسجيل. وتُسمّى الملفات تلقائيًا.",
+ lead:"اختر كود المتحدث واللكنة والنوع، ثم سجّل «Hey Viture» عشر مرات. تخبرك الخطة بالمسافة والصوت في كل تسجيل. وتُسمّى الملفات وملف ZIP تلقائيًا.",
  
  oFmt:"الصيغة",oRate:"معدل العينات",oCh:"القنوات",oBits:"عمق البت (WAV)",oKbps:"جودة MP3 (kbps)",oPadB:"صمت قبل التسجيل (ثانية)",oPadA:"صمت بعد التسجيل (ثانية)",oDev:"الميكروفون",oPre:"بادئة اسم الملف (اختياري)",oStart:"أول رقم",oDigits:"عدد خانات الرقم",oRaw:"معالجة الميكروفون",
  mono:"مونو",stereo:"ستيريو",defDev:"الميكروفون الافتراضي",rawOn:"مغلقة (صوت خام، موصى بها)",rawOff:"مفعّلة (إلغاء صدى وتقليل ضوضاء)",
@@ -431,11 +420,9 @@ function vzSpeech(d,from,to,rate){
  var mg=0;i=first;while(i<=last){if(!v[i]){var e=i;while(e<=last&&!v[e])e++;if(e-i>mg)mg=e-i;if(e-i<=30)for(var z=i;z<e;z++)v[z]=1;i=e;}else i++;}
  var c=0;for(i=first;i<=last;i++)if(v[i])c++;
  return {sp:c/100,lead:first/100,trail:Math.max(0,(m-1-last)/100),gap:mg/100};}
-function vzPlanOf(sid){if(sid===null||sid===undefined||!script[sid])return null;var m=/_([fnm])_([snl])_(\d+)cm$/.exec(String(script[sid].f||scriptName(sid)));return m?{sp:m[1],vol:m[2],cm:m[3]}:null;}
-function vzSpd(sid,st){if(!st||st.speech===undefined)return null;var pl=vzPlanOf(sid),V=VZT[L],bad=[],x=Math.round(st.speech*100)/100;
+function vzSpd(sid,st){if(!st||st.speech===undefined)return null;var V=VZT[L],bad=[],x=Math.round(st.speech*100)/100;
  if(x<0.2)bad.push(V.none);
  if(st.gap!==undefined&&st.gap>0.6)bad.push(V.gap.replace("%g",st.gap.toFixed(2)));
- if(pl){var mx=parseFloat($("vzM"+pl.sp).value);if(mx>0&&x>mx)bad.push(V.lng.replace("%x",x.toFixed(2)).replace("%n",V.n[pl.sp]).replace("%r",String(mx)));}
  if(bad.length)return {bad:true,msg:bad.join(" ")};
  return {bad:false,msg:V.ok.replace("%x",x.toFixed(2))};}
 var VZT={en:{n:{f:"fast",n:"normal",m:"slow"},none:"No clear speech was found. Record it again, closer to the microphone.",gap:"There is a pause of %g s inside the phrase, longer than 600 ms. Say \u201cHey Viture\u201d in one flow.",clip:"The sound is distorted (clipping). Record it again a little softer or further away.",lng:"Speech time %x s is longer than the limit for %n speed (%r s). Record it again, a little faster.",ok:"Speech time %x s. No pause over 600 ms. Good.",spk:"Speech"},
@@ -539,15 +526,15 @@ async function saveZipParts(base){
  var limit=pbIsIOS()?120*1048576:Infinity,groups=[[]],sz=0;
  takes.forEach(function(t){var s=(t.blob&&t.blob.size)||0;if(sz+s>limit&&groups[groups.length-1].length){groups.push([]);sz=0;}groups[groups.length-1].push(t);sz+=s;});
  for(var g=0;g<groups.length;g++){
-  var z=new JSZip(),used={};
-  groups[g].forEach(function(t){var n=cleanBase(t.base),f=n+"."+t.ext,c=1;while(used[f.toLowerCase()]){c++;f=n+"_"+c+"."+t.ext;}used[f.toLowerCase()]=1;z.file(f,t.blob);});
+  var z=new JSZip(),used={},fd=z.folder(base.replace(/_/g,"-"));
+  groups[g].forEach(function(t){var n=cleanBase(t.base),f=n+"."+t.ext,c=1;while(used[f.toLowerCase()]){c++;f=n+"_"+c+"."+t.ext;}used[f.toLowerCase()]=1;fd.file(f,t.blob);});
   var blob=await z.generateAsync({type:"blob",compression:"STORE"});
   saveBlob(blob,groups.length>1?base+"_part"+(g+1)+".zip":base+".zip",g>0);
  }}
 (function(){if(!pbIsIOS())return;var z=document.getElementById("zip");if(!z||!z.parentNode)return;var n=document.createElement("div");n.id="iosNote";n.style.cssText="margin:10px 0;padding:10px;border-radius:12px;background:#fff7e0;border:1px solid #f0d27a;font-size:.9em;line-height:1.6";
  function txt(){var ar=(typeof L!=="undefined"&&L==="ar");n.textContent=ar?"تنبيه للآيفون: تسجيلاتك محفوظة داخل Safari على هذا الجهاز. حمّل ملف ZIP بعد كل جلسة، ولا تتركها أكثر من أسبوع بدون تحميل، ولا تستخدم النافذة الخاصة، ولا تمسح بيانات المتصفح. بعد التحميل اختر «حفظ في الملفات».":"iPhone notice: your recordings are stored inside Safari on this device. Download the ZIP after every session, do not leave them more than a week without downloading, do not use a private tab, and do not clear browser data. After downloading, choose “Save to Files”.";}
  txt();z.parentNode.parentNode.insertBefore(n,z.parentNode);var last=typeof L!=="undefined"?L:"";setInterval(function(){if(typeof L!=="undefined"&&L!==last){last=L;txt();}},800);})();
-$("zip").addEventListener("click",function(){saveZipParts((vzClean($("vzS").value)||"recordings"));});
+$("zip").addEventListener("click",function(){saveZipParts(vzZipBase());});
 $("clr").addEventListener("click",async function(){if(!confirm(T[L].confirmDel))return;takes.forEach(function(t){URL.revokeObjectURL(t.url);});takes=[];counter=0;lsSet("vt_counter","0");await dbClear();renderTakes();showStore();});
 $("mic").addEventListener("click",ensureMic);
 $("noise").addEventListener("click",testNoise);
@@ -639,22 +626,22 @@ function applyLang(){try{if(typeof pmApplyLang==="function")pmApplyLang();}catch
  updFmt();renderTakes();$("saveNote").textContent=dbOk?t.saved:t.savedNo;$("sUp").textContent=t.sUp;$("sClr").textContent=t.sClr;$("sPrev").setAttribute("aria-label",t.sPrev);$("sPrev").title=t.sPrev;$("sNext").setAttribute("aria-label",t.sNext);$("sNext").title=t.sNext;showSentence();}
 /* ---- project mode ---- */
 var PM={
- en:{h:"Hey Viture project",p:"Choose gender, age and accent group, then record the phrase 10 times. The plan below sets the distance, speed and volume of each take. File names are created automatically.",g:"Gender",a:"Age",s:"Speaker ID",c:"Accent group",co:"Country (optional)",kw:"Plan, one take per line:  distance cm | speed (f, n, m) | volume (s, n, l)",gen:"Create the recording list",prev:"Next file name: ",done:"Created. Settings: WAV, 16 kHz, mono, 16-bit, 1 s silence before and after.",note:"Gender, age and accent only affect new recordings. Clear the takes before the next speaker.",
-  m:"Maximum speech time per speed (optional)",mp:"Leave empty for no limit. If you set a limit, you get a warning when the speech is longer. Pauses over 600 ms inside the phrase are always flagged.",mf:"Fast: max seconds",mn:"Normal: max seconds",mm:"Slow: max seconds",
-  spd:{f:"Fast",n:"Normal speed",m:"Slow"},vol:{s:"Soft voice",n:"Normal volume",l:"Loud voice"},take:"Take",cm:"cm from the mic"},
- ar:{h:"مشروع Hey Viture",p:"اختر النوع والعمر ومجموعة اللكنة، ثم سجّل العبارة 10 مرات. الخطة أدناه تحدد المسافة والسرعة والصوت لكل تسجيل. وتُنشأ أسماء الملفات تلقائيًا.",g:"النوع",a:"العمر",s:"رقم المتحدث",c:"مجموعة اللكنة",co:"الدولة (اختياري)",kw:"الخطة، تسجيل في كل سطر:  المسافة سم | السرعة (f أو n أو m) | الصوت (s أو n أو l)",gen:"أنشئ قائمة التسجيل",prev:"اسم الملف التالي: ",done:"تم الإنشاء. الإعدادات: WAV و16 كيلوهرتز ومونو و16 بت وثانية صمت قبل وبعد.",note:"النوع والعمر واللكنة تؤثر على التسجيلات الجديدة فقط. امسح التسجيلات قبل المتحدث التالي.",
-  m:"أقصى مدة تحدث لكل سرعة (اختياري)",mp:"اتركها فارغة لو لا تريد حدًّا. إن حدّدت حدًّا يظهر تحذير عند تجاوزه. وأي وقفة داخل العبارة أطول من 600 ملّي ثانية يظهر لها تحذير دائمًا.",mf:"السريع: أقصى ثواني",mn:"العادي: أقصى ثواني",mm:"البطيء: أقصى ثواني",
-  spd:{f:"سريع",n:"سرعة عادية",m:"بطيء"},vol:{s:"صوت منخفض",n:"صوت عادي",l:"صوت عالٍ"},take:"التسجيل",cm:"سم من الميكروفون"}};
-var VZF=["vzG","vzA","vzS","vzC","vzCo","vzKw","vzMf","vzMn","vzMm"];
-(function(){var o=$("vzA");for(var i=18;i<=70;i++){var e=document.createElement("option");e.value=String(i);e.textContent=String(i);o.appendChild(e);}o.value="22";})();
+ en:{h:"Hey Viture project",p:"Set the speaker code, accent (UK or US) and gender. They are written into every file name and into the ZIP name. Then record the phrase 10 times, following the distance and volume of each take.",s:"Speaker code",c:"Accent",g:"Gender",kw:"Plan, one take per line:  distance cm | volume (s = soft, n = normal, l = loud)",gen:"Create the recording list",prev:"Next file name: ",zip:"ZIP name: ",done:"Created. Settings: WAV, 16 kHz, mono, 16-bit, 1 s silence before and after.",note:"Code, accent and gender only affect new recordings. Clear the takes before the next speaker.",
+  vol:{s:"Soft voice",n:"Normal volume",l:"Loud voice"},take:"Take",cm:"cm from the mic"},
+ ar:{h:"مشروع Hey Viture",p:"اختر كود المتحدث واللكنة (UK أو US) والنوع. تُكتب في اسم كل ملف وفي اسم ملف ZIP. ثم سجّل العبارة 10 مرات حسب المسافة والصوت في كل تسجيل.",s:"كود المتحدث",c:"اللكنة",g:"النوع",kw:"الخطة، تسجيل في كل سطر:  المسافة سم | الصوت (s منخفض، n عادي، l عالٍ)",gen:"أنشئ قائمة التسجيل",prev:"اسم الملف التالي: ",zip:"اسم ملف ZIP: ",done:"تم الإنشاء. الإعدادات: WAV و16 كيلوهرتز ومونو و16 بت وثانية صمت قبل وبعد.",note:"الكود واللكنة والنوع تؤثر على التسجيلات الجديدة فقط. امسح التسجيلات قبل المتحدث التالي.",
+  vol:{s:"صوت منخفض",n:"صوت عادي",l:"صوت عالٍ"},take:"التسجيل",cm:"سم من الميكروفون"}};
+var VZF=["vzG","vzS","vzC","vzKw"];
 function vzClean(x){return String(x||"").trim().replace(/[^A-Za-z0-9.\-]+/g,"");}
-function vzName(f){return String(f).replace("{S}",vzClean($("vzS").value)||"V0000").replace("{C}",$("vzC").value).replace("{G}",$("vzG").value).replace("{A}",vzClean($("vzA").value)||"0");}
-function vzPlan(){var out=[];$("vzKw").value.split(/\r\n|\n|\r/).forEach(function(l){var a=l.split("|");if(a.length<3)return;var cm=parseInt(a[0],10),sp=a[1].trim().toLowerCase(),vo=a[2].trim().toLowerCase();if(!(cm>0)||"fnm".indexOf(sp)<0||sp.length!==1||"snl".indexOf(vo)<0||vo.length!==1)return;out.push({cm:cm,sp:sp,vo:vo});});return out;}
+function vzCode(){return vzClean($("vzS").value)||"001";}
+function vzPre(){return vzCode();}
+function vzName(f){return String(f).replace("{P}",vzPre()).replace("{C}",$("vzC").value).replace("{G}",$("vzG").value);}
+function vzZipBase(){return vzCode()+"_"+$("vzC").value+"_"+$("vzG").value;}
+function vzPlan(){var out=[];$("vzKw").value.split(/\r\n|\n|\r/).forEach(function(l){var a=l.split("|");if(a.length<2)return;var cm=parseInt(a[0],10),vo=a[1].trim().toLowerCase();if(!(cm>0)||vo.length!==1||"snl".indexOf(vo)<0)return;out.push({cm:cm,vo:vo});});return out;}
 function vzDefaults(){$("fmt").value="wav";$("rate").value="16000";$("ch").value="1";$("bits").value="16";$("padB").value="1";$("padA").value="1";try{updFmt();markPreset();saveSet();}catch(e){}}
-function vzMake(items){var pl=vzPlan(),out=[],t=PM[L],n=pl.length;pl.forEach(function(p,i){var k=i+1;out.push({id:k,t:"Hey Viture",n:t.take+" "+k+"/"+n+" · "+p.cm+" "+t.cm+" · "+t.spd[p.sp]+" · "+t.vol[p.vo],f:"{S}_{C}_{G}_{A}_heyviture_"+(k<10?"0":"")+k+"_"+p.sp+"_"+p.vo+"_"+p.cm+"cm"});});return out;}
+function vzMake(items){var pl=vzPlan(),out=[],t=PM[L],n=pl.length;pl.forEach(function(p,i){var k=i+1;out.push({id:k,t:"Hey Viture",n:t.take+" "+k+"/"+n+" · "+p.cm+" "+t.cm+" · "+t.vol[p.vo],f:"{P}-{C}-{G}-"+(k<10?"0":"")+k});});return out;}
 function vzConv(items){return items;}
-function vzPreview(){var cur=script&&script[sidx]&&script[sidx].f?vzName(script[sidx].f):vzName("{S}_{C}_{G}_{A}_heyviture_01_n_n_15cm");$("vzPrev").textContent=PM[L].prev+cur+"."+($("fmt").value==="mp3"?"mp3":"wav");}
-function pmApplyLang(){var t=PM[L];$("pmH").textContent=t.h;$("pmP").textContent=t.p;$("vzLG").textContent=t.g;$("vzLA").textContent=t.a;$("vzLS").textContent=t.s;$("vzLC").textContent=t.c;$("vzLCo").textContent=t.co;$("vzLKw").textContent=t.kw;$("vzGen").textContent=t.gen;$("vzLM").textContent=t.m;$("vzPM").textContent=t.mp;$("vzLMf").textContent=t.mf;$("vzLMn").textContent=t.mn;$("vzLMm").textContent=t.mm;vzPreview();}
+function vzPreview(){var cur=script&&script[sidx]&&script[sidx].f?vzName(script[sidx].f):vzName("{P}-{C}-{G}-01");$("vzPrev").textContent=PM[L].prev+cur+"."+($("fmt").value==="mp3"?"mp3":"wav")+"\n"+PM[L].zip+vzZipBase()+".zip";}
+function pmApplyLang(){var t=PM[L];$("pmH").textContent=t.h;$("pmP").textContent=t.p;$("vzLS").textContent=t.s;$("vzLC").textContent=t.c;$("vzLG").textContent=t.g;$("vzLKw").textContent=t.kw;$("vzGen").textContent=t.gen;vzPreview();}
 function vzSave(){var o={};VZF.forEach(function(i){o[i]=$(i).value;});lsSet("vt_pm",JSON.stringify(o));}
 function vzLoad(){try{var o=JSON.parse(lsGet("vt_pm","{}"));VZF.forEach(function(i){if(o[i]!==undefined)$(i).value=o[i];});}catch(e){}}
 $("pmCard").addEventListener("input",function(){vzSave();vzPreview();showSentence();});
