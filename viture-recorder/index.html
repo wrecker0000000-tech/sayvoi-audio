@@ -545,7 +545,7 @@ async function saveZipParts(base){
   var z=new JSZip(),used={},fd=z.folder(base.replace(/_/g,"-"));
   groups[g].forEach(function(t){var n=cleanBase(t.base),f=n+"."+t.ext,c=1;while(used[f.toLowerCase()]){c++;f=n+"_"+c+"."+t.ext;}used[f.toLowerCase()]=1;fd.file(f,t.blob);});
   var blob=await z.generateAsync({type:"blob",compression:"STORE"});
-  saveBlob(blob,groups.length>1?base+"_part"+(g+1)+".zip":base+".zip",g>0);
+  saveBlob(blob,groups.length>1?base+"-part"+(g+1)+".zip":base+".zip",g>0);
  }}
 (function(){if(!pbIsIOS())return;var z=document.getElementById("zip");if(!z||!z.parentNode)return;var n=document.createElement("div");n.id="iosNote";n.style.cssText="margin:10px 0;padding:10px;border-radius:12px;background:#fff7e0;border:1px solid #f0d27a;font-size:.9em;line-height:1.6";
  function txt(){var ar=(typeof L!=="undefined"&&L==="ar");n.textContent=ar?"تنبيه للآيفون: تسجيلاتك محفوظة داخل Safari على هذا الجهاز. حمّل ملف ZIP بعد كل جلسة، ولا تتركها أكثر من أسبوع بدون تحميل، ولا تستخدم النافذة الخاصة، ولا تمسح بيانات المتصفح. بعد التحميل اختر «حفظ في الملفات».":"iPhone notice: your recordings are stored inside Safari on this device. Download the ZIP after every session, do not leave them more than a week without downloading, do not use a private tab, and do not clear browser data. After downloading, choose “Save to Files”.";}
@@ -651,7 +651,7 @@ function vzClean(x){return String(x||"").trim().replace(/[^A-Za-z0-9.\-]+/g,"");
 function vzCode(){return vzClean($("vzS").value)||"001";}
 function vzPre(){return vzCode();}
 function vzName(f){return String(f).replace("{P}",vzPre()).replace("{C}",$("vzC").value).replace("{G}",$("vzG").value);}
-function vzZipBase(){return vzCode()+"_"+$("vzC").value+"_"+$("vzG").value;}
+function vzZipBase(){return vzCode()+"-"+$("vzC").value+"-"+$("vzG").value;}
 function vzPlan(){var out=[];$("vzKw").value.split(/\r\n|\n|\r/).forEach(function(l){var a=l.split("|");if(a.length<2)return;var cm=parseInt(a[0],10),vo=a[1].trim().toLowerCase();if(!(cm>0)||vo.length!==1||"snl".indexOf(vo)<0)return;out.push({cm:cm,vo:vo});});return out;}
 function vzDefaults(){$("fmt").value="wav";$("rate").value="16000";$("ch").value="1";$("bits").value="16";$("padB").value="1";$("padA").value="1";try{updFmt();markPreset();saveSet();}catch(e){}}
 function vzMake(items){var pl=vzPlan(),out=[],t=PM[L],n=pl.length;pl.forEach(function(p,i){var k=i+1;out.push({id:k,t:"Hey Viture",n:t.take+" "+k+"/"+n+" · "+p.cm+" "+t.cm+" · "+t.vol[p.vo],f:"{P}-{C}-{G}-"+(k<10?"0":"")+k});});return out;}
