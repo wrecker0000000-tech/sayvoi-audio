@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Record your voice in the browser. Test room noise, choose WAV or MP3, 16, 24, 44.1 or 48 kHz, mono or stereo, 16 or 24-bit, add silence before and after, and download all takes as a ZIP. Free, no upload.">
+<meta name="description" content="Record your voice in the browser. Test room noise, choose WAV or MP3, 16, 24, 44.1 or 48 kHz, mono or stereo, 16, 24 or 32-bit, add silence before and after, and download all takes as a ZIP. Free, no upload.">
 <link rel="canonical" href="https://convert.sayvoi.com/voice-recorder/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sayvoi">
 <meta property="og:title" content="Online Voice Recorder with Noise Test and ZIP Export">
-<meta property="og:description" content="Record your voice in the browser. Test room noise, choose WAV or MP3, 16, 24, 44.1 or 48 kHz, mono or stereo, 16 or 24-bit, add silence before and after, and download all takes as a ZIP. Free, no upload.">
+<meta property="og:description" content="Record your voice in the browser. Test room noise, choose WAV or MP3, 16, 24, 44.1 or 48 kHz, mono or stereo, 16, 24 or 32-bit, add silence before and after, and download all takes as a ZIP. Free, no upload.">
 <meta property="og:url" content="https://convert.sayvoi.com/voice-recorder/">
 <meta property="og:image" content="https://convert.sayvoi.com/og.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -109,7 +109,7 @@
   <div class="col"><label for="fmt" data-i="oFmt"></label><select id="fmt"><option value="wav">WAV</option><option value="mp3">MP3</option><option value="m4a">M4A (AAC)</option><option value="opus">WebM / OGG (Opus)</option></select></div>
   <div class="col"><label for="rate" data-i="oRate"></label><select id="rate"><option value="16000">16 kHz</option><option value="24000">24 kHz</option><option value="44100">44.1 kHz</option><option value="48000" selected>48 kHz</option></select></div>
   <div class="col"><label for="ch" data-i="oCh"></label><select id="ch"><option value="1" data-k="mono"></option><option value="2" data-k="stereo"></option></select></div>
-  <div class="col"><label for="bits" data-i="oBits"></label><select id="bits"><option value="16">16-bit</option><option value="24">24-bit</option></select></div>
+  <div class="col"><label for="bits" data-i="oBits"></label><select id="bits"><option value="16">16-bit</option><option value="24">24-bit</option><option value="32f">32-bit float</option><option value="32">32-bit PCM (integer)</option></select></div>
   <div class="col"><label for="kbps" data-i="oKbps"></label><select id="kbps"><option>96</option><option selected>128</option><option>192</option><option>256</option><option>320</option></select></div>
  </div>
  <div class="box" id="fmtNote"></div>
@@ -397,7 +397,7 @@ function concat(idx){
  return out;}
 async function encodeTake(fmt){
  if(!chunks.length)return null;
- var sr=ctx.sampleRate,rate=parseInt($("rate").value,10),tch=parseInt($("ch").value,10),bits=parseInt($("bits").value,10),kbps=parseInt($("kbps").value,10),
+ var sr=ctx.sampleRate,rate=parseInt($("rate").value,10),tch=parseInt($("ch").value,10),bits=parseInt($("bits").value,10),flt=$("bits").value==="32f",kbps=parseInt($("kbps").value,10),
      padB=Math.max(0,Math.min(5,parseFloat($("padB").value)||0)),padA=Math.max(0,Math.min(5,parseFloat($("padA").value)||0)),
      left=concat(0),right=capCh===2?concat(1):null,len=left.length,i;
  var buf=ctx.createBuffer(capCh,len,sr);buf.getChannelData(0).set(left);if(right)buf.getChannelData(1).set(right);
@@ -412,17 +412,24 @@ async function encodeTake(fmt){
  var pk=0,sum=0,clip=0,d0=data[0];
  for(i=nb;i<nb+n;i++){var v=d0[i]<0?-d0[i]:d0[i];if(v>pk)pk=v;if(v>=0.999)clip++;sum+=v*v;}
  var sp=lmSpeech(d0,nb,nb+n,rate);
- var blob=fmt==="wav"?wavBlob(data,rate,bits):mp3Blob(data,rate,kbps);
- return {blob:blob,stats:{dur:tot/rate,peak:pk,rms:Math.sqrt(sum/Math.max(1,n)),clipped:clip,rate:rate,ch:data.length,bits:fmt==="wav"?bits:16,speech:sp.sp}};}
+ var blob=fmt==="wav"?wavBlob(data,rate,bits,flt):mp3Blob(data,rate,kbps);
+ return {blob:blob,stats:{dur:tot/rate,peak:pk,rms:Math.sqrt(sum/Math.max(1,n)),clipped:clip,rate:rate,ch:data.length,bits:fmt==="wav"?bits:16,flt:fmt==="wav"&&flt,speech:sp.sp}};}
 function ws(v,o,str){for(var i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i));}
-function wavBlob(data,rate,bits){
- var ch=data.length,n=data[0].length,bps=bits/8,ba=ch*bps,size=n*ba,buf=new ArrayBuffer(44+size),v=new DataView(buf);
- ws(v,0,"RIFF");v.setUint32(4,36+size,true);ws(v,8,"WAVE");ws(v,12,"fmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);
- v.setUint32(24,rate,true);v.setUint32(28,rate*ba,true);v.setUint16(32,ba,true);v.setUint16(34,bits,true);ws(v,36,"data");v.setUint32(40,size,true);
- var o=44,i,c,x,q;
+function wavBlob(data,rate,bits,flt){
+ var ch=data.length,n=data[0].length,bps=bits/8,ba=ch*bps,size=n*ba,hd=flt?58:44,buf=new ArrayBuffer(hd+size),v=new DataView(buf),o,i,c,x,q;
+ ws(v,0,"RIFF");v.setUint32(4,hd-8+size,true);ws(v,8,"WAVE");ws(v,12,"fmt ");
+ if(flt){
+  v.setUint32(16,18,true);v.setUint16(20,3,true);v.setUint16(22,ch,true);v.setUint32(24,rate,true);v.setUint32(28,rate*ba,true);v.setUint16(32,ba,true);v.setUint16(34,bits,true);v.setUint16(36,0,true);
+  ws(v,38,"fact");v.setUint32(42,4,true);v.setUint32(46,n,true);ws(v,50,"data");v.setUint32(54,size,true);
+ }else{
+  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,ch,true);v.setUint32(24,rate,true);v.setUint32(28,rate*ba,true);v.setUint16(32,ba,true);v.setUint16(34,bits,true);ws(v,36,"data");v.setUint32(40,size,true);
+ }
+ o=hd;
  for(i=0;i<n;i++){for(c=0;c<ch;c++){
   x=data[c][i];if(x>1)x=1;else if(x<-1)x=-1;
-  if(bits===16){v.setInt16(o,Math.round(x<0?x*32768:x*32767),true);o+=2;}
+  if(flt){v.setFloat32(o,x,true);o+=4;}
+  else if(bits===16){v.setInt16(o,Math.round(x<0?x*32768:x*32767),true);o+=2;}
+  else if(bits===32){v.setInt32(o,Math.round(x<0?x*2147483648:x*2147483647),true);o+=4;}
   else{q=Math.round(x<0?x*8388608:x*8388607);v.setUint8(o,q&255);v.setUint8(o+1,(q>>8)&255);v.setUint8(o+2,(q>>16)&255);o+=3;}}}
  return new Blob([buf],{type:"audio/wav"});}
 function toI16(f){var o=new Int16Array(f.length);for(var i=0;i<f.length;i++){var x=f[i];if(x>1)x=1;else if(x<-1)x=-1;o[i]=Math.round(x<0?x*32768:x*32767);}return o;}
@@ -478,7 +485,7 @@ async function addTake(blob,ext,stats,sid){
  showStore();}
 function statLine(t){
  var s=t.stats,x=[T[L].dur+": "+fmtT(s.dur*1000)];
- if(s.rate)x.push((s.rate/1000)+" kHz · "+(s.ch===1?T[L].mono:T[L].stereo)+" · "+s.bits+"-bit");
+ if(s.rate)x.push((s.rate/1000)+" kHz · "+(s.ch===1?T[L].mono:T[L].stereo)+" · "+s.bits+"-bit"+(s.flt?" float":""));
  if(s.speech!==undefined)x.push(T[L].lmSpk+": "+s.speech.toFixed(2)+" s");
  if(s.peak!==undefined)x.push(T[L].peak+": "+dB(s.peak).toFixed(1)+" dBFS · "+T[L].avg+": "+dB(s.rms).toFixed(1)+" dBFS");
  if(t.sid!==null&&t.sid!==undefined&&script[t.sid])x.push("“"+script[t.sid].t.slice(0,50)+(script[t.sid].t.length>50?"…":"")+"”");
