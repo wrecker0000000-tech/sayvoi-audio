@@ -208,3 +208,10 @@ function init(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
 })();
+(function(){try{
+ if(location.hostname!=="convert.sayvoi.com"&&location.hostname!=="convert.localhost")return;
+ if(document.querySelector('meta[name="robots"][content*="noindex"]'))return;
+ if(/^\/(call|project)-recorder/.test(location.pathname))return;
+ var s=document.createElement("script");s.type="module";s.src="https://static.cloudflareinsights.com/beacon.min.js";
+ s.setAttribute("data-cf-beacon",'{"token": "493dd0f6b70b4b0eb5e9eb6c4d787c12"}');document.head.appendChild(s);
+}catch(e){}})();
